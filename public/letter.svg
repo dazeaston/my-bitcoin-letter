@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Sealed letter and a separate metal plate</title>
+  <desc id="desc">A folded letter with a wax seal, kept apart from a small metal backup plate.</desc>
+  <rect width="640" height="520" rx="28" fill="#f6f4f1"/>
+  <rect x="78" y="86" width="300" height="348" rx="8" fill="#fffcf8" stroke="#d6d3d1" stroke-width="2"/>
+  <path d="M98 118h168" stroke="#e7e5e4" stroke-width="8" stroke-linecap="round"/>
+  <path d="M98 150h220" stroke="#e7e5e4" stroke-width="8" stroke-linecap="round"/>
+  <path d="M98 182h196" stroke="#e7e5e4" stroke-width="8" stroke-linecap="round"/>
+  <path d="M98 214h148" stroke="#e7e5e4" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="228" cy="318" r="36" fill="#f7931a"/>
+  <circle cx="228" cy="318" r="22" fill="none" stroke="#8f4b00" stroke-width="2"/>
+  <rect x="360" y="168" width="196" height="132" rx="6" fill="#e7e5e4" stroke="#a8a29e" stroke-width="2"/>
+  <rect x="376" y="188" width="164" height="10" rx="2" fill="#a8a29e"/>
+  <rect x="376" y="210" width="120" height="8" rx="2" fill="#d6d3d1"/>
+  <rect x="376" y="228" width="140" height="8" rx="2" fill="#d6d3d1"/>
+  <rect x="376" y="246" width="96" height="8" rx="2" fill="#d6d3d1"/>
+</svg>

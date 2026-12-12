@@ -1,0 +1,61 @@
+# Simple Metal Seed + Sealed Letter
+
+Complete the blank lines by hand after printing. Do not store this letter in the same place as your seed backup.
+
+This is the simplest setup. You keep one metal copy of your recovery seed, and you leave a sealed letter that tells one trusted person how to use it after you die. The letter explains where to look and what to do. It does not contain the seed words themselves.
+
+While you are alive, only you should be able to reach the metal plate. The letter can sit with your will, or with the person you have chosen, as long as it stays sealed.
+
+Bitcoin and any other crypto assets held in self-custody form part of the deceased’s estate. This letter is only to help with recovery. It does not remove any obligation to declare these assets to the relevant tax or estate authorities, or to follow the normal legal process in your country.
+
+## Letter of Instruction
+
+Complete the blank lines by hand after printing. Do not add the seed words, the wallet PIN, or any password. Seal the finished letter in an envelope marked "Open after my death".
+
+My name is [Your full name]. I hold Bitcoin in self-custody. This letter is for [Name of trusted person]. It is not the backup itself.
+
+The recovery words are stamped on a metal plate. That plate is stored at [Location of metal seed backup]. This letter is stored at [Location of sealed letter]. The wallet is a [Wallet type]. Use a Trezor (Safe 3 or Safe 5) or a BitBox02. Buy it only from the manufacturer's own website, not from a shop or an online marketplace. The PIN is not written in this document.
+
+After my death, buy a new Trezor (Safe 3 or Safe 5) or BitBox02 directly from the manufacturer's website. In a quiet place, restore the wallet onto that new device using the words on the metal plate. Follow the manufacturer's own restore steps. Check that the Bitcoin is there. Do not photograph the plate, and do not type the words into a website or an email.
+
+If you do not use the original hardware wallet, destroy it (for example by drilling through it or breaking it) so it cannot be used later by anyone who finds it.
+
+Once you have successfully restored the wallet on a new hardware wallet and confirmed the Bitcoin is there, it is good practice to move the Bitcoin to a second new hardware wallet that has a brand-new seed phrase that only you control. Buy that second wallet the same way, only from the manufacturer. This means you are no longer relying on the original seed phrase. Even if the original metal plate or old device is later found, the Bitcoin will already have been moved.
+
+If you need help restoring the wallet, only work with someone you already know and trust, or with the official support channels of the hardware wallet manufacturer (Trezor or BitBox).
+
+Never give anyone your seed words, PIN, or metal plate — not a Bitcoin advisor, not a family friend who "knows about crypto," and not anyone who contacts you. Once someone has the seed words and PIN they fully control the Bitcoin and can take it. A legitimate person can guide you through the official restore steps without ever seeing the words themselves.
+
+[Any other relevant details]
+
+## Where to store this letter
+
+Store this letter and the metal seed backup in different places. Do not keep them together.
+
+Common options for this letter are:
+
+- With your solicitor (alongside your will)
+- In a bank safe deposit box
+- In a home safe (only if the metal seed is stored somewhere else)
+
+The letter should only be accessible to the right people after your death. If someone finds this letter and also finds the metal seed, they could take the Bitcoin. Keep the two items separate and make sure the letter is stored securely.
+
+Tell [Name of trusted person], or your executor, that this letter exists and where it is stored. Do not give them the seed words, the PIN, or the metal plate.
+
+## Checklist
+
+- Use a Trezor (Safe 3 or Safe 5) or a BitBox02. Buy it only from the manufacturer's website.
+- Buy or use a metal backup made for seed words, not ordinary paper.
+- Stamp or engrave every seed word, in order, and check the spelling twice.
+- Store the plate at [Location of metal seed backup], where only you can reach it while you are alive.
+- Fill in this letter, leave the seed words out of it, and store it at [Location of sealed letter].
+- Tell [Name of trusted person], or your executor, that this letter exists and that it is stored at [Location of sealed letter]. Do not give them the seed.
+- Keep any wallet PIN in a second place, not on the metal plate and not in this document or the will.
+
+## UK wills
+
+In England and Wales a will can be ordered from the probate registry after a grant of probate, so other people may read it. Say in the will that Bitcoin, and any other crypto assets held in self-custody, form part of your estate, and that your executors may locate, access, and transfer them. Do not write seed words, PINs, passwords, or the precise hiding place in the will. The sealed letter stays outside the will.
+
+## Test with a small amount
+
+Before you rely on this, move a small amount of Bitcoin to the wallet, wipe or set aside a test device, and restore it from the metal plate alone. Confirm you can send that small amount back. If the restore fails, fix the backup now, while you can still read it.

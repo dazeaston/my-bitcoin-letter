@@ -1,0 +1,296 @@
+import { parseLetter, type LetterBlock } from "@/lib/letterContent";
+import {
+  letterKeepSentence,
+  recipientPhrase,
+  whoKnowsSentence,
+  type LetterChoices,
+} from "@/lib/letterChoices";
+import { applyJurisdiction, type Jurisdiction } from "@/lib/jurisdictions";
+import { substituteWallet, walletFieldValue, walletHost } from "@/lib/wallets";
+
+export type HandwriteBlock = {
+  type: "handwrite";
+  label: string;
+  hint?: string;
+  lines: number;
+};
+
+export type InlinePart = { type: "text"; text: string } | { type: "blank"; label: string };
+
+export type LetterNode =
+  | { type: "h1" | "h2"; text: string }
+  | { type: "p"; parts: InlinePart[] }
+  | { type: "ul"; items: InlinePart[][] }
+  | HandwriteBlock;
+
+export type LetterSection = {
+  id: string;
+  title: string;
+  part: "notes" | "letter";
+  nodes: LetterNode[];
+};
+
+export type LetterDocument = {
+  title: string;
+  handNote: string;
+  sections: LetterSection[];
+  checklist: string;
+};
+
+export const HAND_NOTE = "Complete the blank lines by hand. Don't type them into this file.";
+
+export const HANDWRITE_LINES: readonly HandwriteBlock[] = [
+  { type: "handwrite", label: "My full name", lines: 1 },
+  { type: "handwrite", label: "Full name of the person this letter is for", lines: 1 },
+  {
+    type: "handwrite",
+    label: "Where the metal backup is kept",
+    hint: "Write this by hand after printing. Don't type it anywhere.",
+    lines: 1,
+  },
+  { type: "handwrite", label: "Where this letter is kept", lines: 1 },
+  { type: "handwrite", label: "Anything else they should know", lines: 4 },
+  { type: "handwrite", label: "Signature and date", lines: 1 },
+];
+
+const NEUTRAL_RECIPIENT = "the person I trust";
+const DETAIL_MARK = "second new hardware wallet";
+
+export function buildLetter(
+  template: string,
+  choices: LetterChoices,
+  context: { jurisdiction: Jurisdiction; checklist: string; blank?: boolean },
+): LetterDocument {
+  const recipient = context.blank ? NEUTRAL_RECIPIENT : recipientPhrase(choices.recipient);
+  const writer = context.blank ? "the person you trust" : recipientPhrase(choices.recipient, "writer");
+  const keep = context.blank ? "Decide where the sealed letter will be kept before you store it." : letterKeepSentence(choices.letterKeep);
+  const knows = context.blank
+    ? "Decide who should be told that this letter exists."
+    : whoKnowsSentence(choices.whoKnows);
+  const walletName = walletFieldValue(choices.wallet);
+  const walletSentence = walletName ? `The wallet is a ${walletName}.` : "";
+
+  let markdown = substituteWallet(applyJurisdiction(template, context.jurisdiction), choices.wallet);
+  markdown = voiceForTrustedPerson(markdown, recipient, writer);
+  markdown = markdown
+    .replaceAll("This letter is for [Name of trusted person].", `This letter is for ${recipient}.`)
+    .replaceAll("[Name of trusted person]", recipient)
+    .replaceAll("[Your full name]", "[[blank:your full name]]")
+    .replaceAll("The wallet is a [Wallet type].", walletSentence)
+    .replaceAll("[Wallet type]", walletName || "the hardware wallet")
+    .replaceAll("[Location of metal seed backup]", "[[blank:where the metal backup is kept]]")
+    .replaceAll("[Location of sealed letter]", "[[blank:where this letter is kept]]")
+    .replaceAll("[Location of passphrase note]", "[[blank:where the passphrase note is kept]]")
+    .replaceAll("[Name of second person]", "[[blank:the second person's name]]")
+    .replaceAll("[Recovery method]", "[[blank:the recovery method]]")
+    .replaceAll("[Shares required, for example 2 of 3]", "[[blank:how many shares are required]]")
+    .replaceAll("[Location of share 1]", "[[blank:where share 1 is kept]]")
+    .replaceAll("[Location of share 2]", "[[blank:where share 2 is kept]]")
+    .replaceAll("[Location of share 3]", "[[blank:where share 3 is kept]]")
+    .replaceAll(
+      "[[blank:the second person's name]] knows where the passphrase note is kept, at [[blank:where the passphrase note is kept]].",
+      "The passphrase note is held by [[blank:the second person's name]]. It is stored here: [[blank:where the passphrase note is kept]].",
+    )
+    .replaceAll(
+      "Method: [[blank:the recovery method]]. Shares required: [[blank:how many shares are required]]. Share locations: [[blank:where share 1 is kept]], [[blank:where share 2 is kept]], [[blank:where share 3 is kept]].",
+      "The recovery method is written here: [[blank:the recovery method]]. The number of shares required is written here: [[blank:how many shares are required]]. Share 1 is stored here: [[blank:where share 1 is kept]]. Share 2 is stored here: [[blank:where share 2 is kept]]. Share 3 is stored here: [[blank:where share 3 is kept]].",
+    )
+    .replaceAll(
+      "This note belongs with the passphrase for [[blank:your full name]]'s Bitcoin.",
+      "This note belongs with the passphrase for this Bitcoin. The owner's name is [[blank:your full name]].",
+    )
+    .replaceAll(
+      "That plate is stored at [[blank:where the metal backup is kept]].",
+      "The metal plate is stored here: [[blank:where the metal backup is kept]].",
+    )
+    .replaceAll(
+      "This letter is stored at [[blank:where this letter is kept]].",
+      "This letter is stored here: [[blank:where this letter is kept]].",
+    )
+    .replaceAll(
+      "Note A, stored at [[blank:where this letter is kept]]:",
+      "Note A. This note is stored here: [[blank:where this letter is kept]].",
+    )
+    .replaceAll(
+      "The seed plate is at [[blank:where the metal backup is kept]].",
+      "The metal seed plate is stored here: [[blank:where the metal backup is kept]].",
+    )
+    .replaceAll(
+      "Note B, stored at [[blank:where the passphrase note is kept]] and known to [[blank:the second person's name]]:",
+      "Note B. This note is stored here: [[blank:where the passphrase note is kept]]. The person who knows about it is [[blank:the second person's name]].",
+    )
+    .replaceAll(
+      "The sealed letter at [[blank:where this letter is kept]] explains where the seed plate is.",
+      "The sealed letter explains where the seed plate is. That letter is stored here: [[blank:where this letter is kept]].",
+    )
+    .replaceAll(
+      "- Store the plate at [[blank:where the metal backup is kept]], where only you can reach it while you are alive.",
+      "- Store the metal plate where only you can reach it while you are alive. The place is written here: [[blank:where the metal backup is kept]].",
+    )
+    .replaceAll(
+      " and that it is stored at [[blank:where this letter is kept]].",
+      ". It is stored here: [[blank:where this letter is kept]].",
+    )
+    .replaceAll(
+      "- Put the seed words on a metal plate, in order, and store that plate at [[blank:where the metal backup is kept]].",
+      "- Put the seed words on a metal plate, in order. Store that plate here: [[blank:where the metal backup is kept]].",
+    )
+    .replaceAll(
+      "Store that note at [[blank:where the passphrase note is kept]], away from the plate.",
+      "Keep that note away from the plate. It is stored here: [[blank:where the passphrase note is kept]].",
+    )
+    .replaceAll(
+      "- Store each share at a different place: [[blank:where share 1 is kept]], [[blank:where share 2 is kept]], and [[blank:where share 3 is kept]].",
+      "- Store each share in a different place. Share 1 is stored here: [[blank:where share 1 is kept]]. Share 2 is stored here: [[blank:where share 2 is kept]]. Share 3 is stored here: [[blank:where share 3 is kept]].",
+    )
+    .replaceAll(
+      "- Choose how many shares you will create and write that number in [[blank:how many shares are required]].",
+      "- Choose how many shares you will create. Write that number here: [[blank:how many shares are required]].",
+    )
+    .replaceAll(
+      "- Leave a pointer to the official recovery steps for [[blank:the recovery method]], so your heir is not inventing a process.",
+      "- Leave a pointer to the official recovery steps, so your heir is not inventing a process. The method is written here: [[blank:the recovery method]].",
+    )
+    .replaceAll(
+      "- Ask [[blank:the second person's name]] to hold the passphrase note.",
+      "- Ask the second person to hold the passphrase note. Their name is written here: [[blank:the second person's name]].",
+    )
+    .replaceAll(
+      " and [[blank:the second person's name]] to follow the letter together.",
+      " and the second person to follow the letter together. The second person's name is written here: [[blank:the second person's name]].",
+    )
+    .replaceAll(
+      "It is stored here: [[blank:where this letter is kept]]. Do not give them the seed.",
+      "Do not give them the seed. It is stored here: [[blank:where this letter is kept]].",
+    )
+    .replaceAll(
+      "It is stored here: [[blank:where this letter is kept]]. Do not give them the seed or a share.",
+      "Do not give them the seed or a share. It is stored here: [[blank:where this letter is kept]].",
+    )
+    .replaceAll(
+      "Write this in your own words, then fill in the brackets. Do not add the seed words, the wallet PIN, or any password.",
+      "Do not add the seed words, the wallet PIN, or any password. Complete the blank lines by hand.",
+    )
+    .replaceAll("[Any other relevant details]", "");
+
+  const host = walletHost(choices.wallet);
+  let checklist = context.checklist;
+  if (host) {
+    checklist = checklist.replace(
+      "- The hardware wallet was bought directly from the manufacturer.",
+      `- The hardware wallet was bought directly from the manufacturer (${host}).`,
+    );
+  }
+
+  if (!context.blank && choices.tone === "plain") {
+    markdown = markdown
+      .split("\n")
+      .filter((line) => !line.includes(DETAIL_MARK))
+      .join("\n");
+  }
+
+  const parsed = parseLetter(markdown);
+  const title = parsed.find((block) => block.type === "h1")?.text ?? "Bitcoin inheritance letter";
+  const sections = toSections(parsed);
+  sections.unshift({
+    id: "choices",
+    title: "Based on your choices",
+    part: "notes",
+    nodes: [knows, keep].filter((line) => line.trim()).map((text) => ({ type: "p", parts: splitParts(text) })),
+  });
+  sections.push({
+    id: "handwrite",
+    title: "Write by hand",
+    part: "letter",
+    nodes: HANDWRITE_LINES.map((line) => ({ ...line })),
+  });
+  const ordered = [
+    ...sections.filter((section) => section.part === "notes"),
+    ...sections.filter((section) => section.part === "letter"),
+  ];
+
+  return {
+    title,
+    handNote: HAND_NOTE,
+    sections: ordered,
+    checklist,
+  };
+}
+
+function toSections(blocks: LetterBlock[]): LetterSection[] {
+  const sections: LetterSection[] = [];
+  let current: LetterSection = { id: "setup", title: "Setup", part: "notes", nodes: [] };
+
+  for (const block of blocks) {
+    if (block.type === "h1") continue;
+    if (block.type === "h2") {
+      if (current.nodes.length > 0) sections.push(current);
+      const id = sectionId(block.text);
+      current = { id, title: block.text, part: sectionPart(id, block.text), nodes: [] };
+      continue;
+    }
+    if (block.type === "p" && !block.text.trim()) continue;
+    current.nodes.push(toNode(block));
+  }
+  if (current.nodes.length > 0) sections.push(current);
+  return sections;
+}
+
+function sectionPart(id: string, title: string): "notes" | "letter" {
+  if (id === "letter-of-instruction" || title.toLowerCase().includes("letter of instruction")) return "letter";
+  return "notes";
+}
+
+function voiceForTrustedPerson(markdown: string, heir: string, writer: string): string {
+  const marker = "## Letter of Instruction";
+  const start = markdown.indexOf(marker);
+  if (start < 0) return markdown.replaceAll("[Name of trusted person]", heir);
+  const before = markdown.slice(0, start).replaceAll("[Name of trusted person]", writer);
+  const rest = markdown.slice(start);
+  const next = rest.indexOf("\n## ", marker.length);
+  if (next < 0) return before + rest.replaceAll("[Name of trusted person]", heir);
+  return before + rest.slice(0, next).replaceAll("[Name of trusted person]", heir) + rest.slice(next).replaceAll("[Name of trusted person]", writer);
+}
+
+function sectionId(title: string): string {
+  const lower = title.toLowerCase();
+  if (lower.includes("store")) return "store";
+  if (lower.includes("checklist")) return "checklist";
+  if (lower.includes("will")) return "wills";
+  if (lower.includes("test")) return "test";
+  return lower.replace(/[^a-z0-9]+/g, "-");
+}
+
+const BLANK = /\[\[blank:([^\]]+)\]\]/g;
+
+export function splitParts(text: string): InlinePart[] {
+  const parts: InlinePart[] = [];
+  let last = 0;
+  for (const match of text.matchAll(BLANK)) {
+    const index = match.index ?? 0;
+    if (index > last) parts.push({ type: "text", text: text.slice(last, index) });
+    parts.push({ type: "blank", label: match[1] });
+    last = index + match[0].length;
+  }
+  if (last < text.length) parts.push({ type: "text", text: text.slice(last) });
+  if (parts.length === 0) parts.push({ type: "text", text: "" });
+  return parts;
+}
+
+function toNode(block: LetterBlock): LetterNode {
+  if (block.type === "p") return { type: "p", parts: splitParts(block.text) };
+  if (block.type === "ul") return { type: "ul", items: block.items.map((item) => splitParts(item)) };
+  return block;
+}
+
+export function partsText(parts: InlinePart[]): string {
+  return parts.map((part) => (part.type === "text" ? part.text : "______")).join("");
+}
+
+export function paragraphText(document: LetterDocument): string {
+  return document.sections
+    .flatMap((section) => section.nodes)
+    .filter((node) => node.type === "p" || node.type === "ul")
+    .map((node) => (node.type === "p" ? partsText(node.parts) : node.type === "ul" ? node.items.map(partsText).join(" ") : ""))
+    .join("\n");
+}
