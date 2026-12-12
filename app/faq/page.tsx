@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import FaqList from "@/components/FaqList";
+import { SOURCE_CODE_URL } from "@/lib/site";
 import { primaryLinkClass } from "@/lib/ui";
 
 export const metadata: Metadata = {
@@ -56,6 +57,12 @@ const questions = [
     question: "How can I check this tool doesn't send my data?",
     answer:
       "The page can build the letter after it has loaded, even if you turn wifi off. Names, backup places and other private details are blank lines you write by hand. They are not typed into the site. Anonymous visit and click counts may be sent, and those counts do not include what you chose or typed.",
+  },
+  {
+    question: "Can I check how this tool works?",
+    answer:
+      "Yes. The full source code is public on GitHub, so anyone can review how the planner builds the letter and what leaves the browser.",
+    link: { href: SOURCE_CODE_URL, label: "View the source code on GitHub" },
   },
   {
     question: "What do I get when I create a letter?",

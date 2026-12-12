@@ -5,6 +5,9 @@ export const SITE_URL = "https://bitcoin-inheritance-planner.vercel.app";
 
 export const SITE_NAME = "Bitcoin Inheritance Planner";
 
+/** Public GitHub repository for source review. */
+export const SOURCE_CODE_URL = "https://github.com/dazeaston/bitcoin-inheritance-planner";
+
 /** Sample letter in the hero instead of the photograph. The other layout stays in the code. */
 export const HERO_VISUAL: "photo" | "sample" = "photo";
 

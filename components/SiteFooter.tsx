@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LETTER_DISCLAIMER } from "@/lib/letterContent";
+import { SOURCE_CODE_URL } from "@/lib/site";
 import { textLinkClass } from "@/lib/ui";
 
 export default function SiteFooter() {
@@ -14,6 +15,14 @@ export default function SiteFooter() {
           <Link href="/faq" className={textLinkClass}>
             Common questions
           </Link>
+          <a
+            href={SOURCE_CODE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={textLinkClass}
+          >
+            Source code
+          </a>
         </p>
       </div>
     </footer>

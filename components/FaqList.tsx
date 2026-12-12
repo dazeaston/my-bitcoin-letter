@@ -52,9 +52,20 @@ export default function FaqList({ questions }: { questions: Question[] }) {
                 <p className="leading-7 text-zinc-300">{item.answer}</p>
                 {item.link ? (
                   <p className="mt-3">
-                    <Link href={item.link.href} className={textLinkClass}>
-                      {item.link.label}
-                    </Link>
+                    {item.link.href.startsWith("http://") || item.link.href.startsWith("https://") ? (
+                      <a
+                        href={item.link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={textLinkClass}
+                      >
+                        {item.link.label}
+                      </a>
+                    ) : (
+                      <Link href={item.link.href} className={textLinkClass}>
+                        {item.link.label}
+                      </Link>
+                    )}
                   </p>
                 ) : null}
               </div>
