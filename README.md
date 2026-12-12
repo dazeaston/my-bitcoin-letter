@@ -1,5 +1,7 @@
 # Bitcoin Inheritance Planner
 
+Live site: [https://mybitcoinletter.com](https://mybitcoinletter.com)
+
 A guided, browser-based tool that helps someone with self-custodied Bitcoin leave a clear sealed letter so a trusted person can find and recover the coins after their death.
 
 It asks structured questions (multiple choice), builds a printable letter with blank lines for handwritten personal details, and includes a short checklist and next steps. Sensitive facts such as names, locations, seed words and PINs are meant to be written by hand on paper — not typed into the site.

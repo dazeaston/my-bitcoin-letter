@@ -1,7 +1,7 @@
 /** Single asset name. Change this if the product later covers more than Bitcoin. */
 export const ASSET_NAME = "Bitcoin";
 
-export const SITE_URL = "https://bitcoin-inheritance-planner.vercel.app";
+export const SITE_URL = "https://mybitcoinletter.com";
 
 export const SITE_NAME = "Bitcoin Inheritance Planner";
 
