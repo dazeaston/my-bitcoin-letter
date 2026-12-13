@@ -319,10 +319,10 @@ function toNode(block: LetterBlock): LetterNode {
   return block;
 }
 
-export function partsText(parts: InlinePart[]): string {
+export function partsText(parts: InlinePart[], blank = "______"): string {
   return parts
     .map((part) => {
-      if (part.type === "blank") return "______";
+      if (part.type === "blank") return blank;
       return part.text;
     })
     .join("");
@@ -334,4 +334,50 @@ export function paragraphText(document: LetterDocument): string {
     .filter((node) => node.type === "p" || node.type === "ul")
     .map((node) => (node.type === "p" ? partsText(node.parts) : node.type === "ul" ? node.items.map(partsText).join(" ") : ""))
     .join("\n");
+}
+
+/** Readable markdown for review packs: notes vs letter, preserved breaks, long blanks. */
+export function formatLetterReviewMarkdown(document: LetterDocument, blank = "________"): string {
+  const lines: string[] = [];
+
+  function emitNodes(nodes: LetterNode[]) {
+    for (const node of nodes) {
+      if (node.type === "h1" || node.type === "h2") {
+        lines.push("", `#### ${node.text}`, "");
+        continue;
+      }
+      if (node.type === "p") {
+        const text = partsText(node.parts, blank).trim();
+        if (text) lines.push(text, "");
+        continue;
+      }
+      if (node.type === "ul") {
+        for (const item of node.items) {
+          lines.push(`- ${partsText(item, blank)}`);
+        }
+        lines.push("");
+      }
+    }
+  }
+
+  const notes = document.sections.filter((section) => section.part === "notes");
+  const letter = document.sections.filter((section) => section.part === "letter");
+
+  lines.push("### Notes for you", "");
+  for (const section of notes) {
+    lines.push(`#### ${section.title}`, "");
+    emitNodes(section.nodes);
+  }
+
+  lines.push("### The letter", "");
+  lines.push(`#### ${document.title}`, "");
+  if (document.handNote) lines.push(document.handNote, "");
+  for (const section of letter) {
+    lines.push(`#### ${section.title}`, "");
+    emitNodes(section.nodes);
+  }
+
+  lines.push("#### Self-review checklist", "");
+  lines.push(document.checklist.trim(), "");
+  return lines.join("\n").replace(/\n{3,}/g, "\n\n");
 }

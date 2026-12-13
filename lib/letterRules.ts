@@ -149,7 +149,7 @@ export function applyPlannerLetterRules(
       )
       .replaceAll(
         "Stop and ask my executor or someone I trusted.",
-        "Stop and ask someone I trusted, or a solicitor/lawyer.",
+        `Stop and ask someone I trusted, or a ${professional}.`,
       );
   }
 
@@ -159,6 +159,12 @@ export function applyPlannerLetterRules(
       .replaceAll("Solicitor", "Lawyer")
       .replaceAll("solicitors", "lawyers");
   }
+
+  // Guard against a doubled professional title if replacements ever stack.
+  next = next
+    .replaceAll("lawyer/lawyer", "lawyer")
+    .replaceAll("solicitor/lawyer", professional)
+    .replaceAll("lawyer/solicitor", professional);
 
   void Professional;
   return next;

@@ -245,24 +245,52 @@ describe("heir instructions and backup tests", () => {
     const body = paragraphText(document);
     expect(body).toContain("Make sure the Bitcoin is dealt with as part of my estate");
     expect(body).not.toContain("Speak to my executor before moving the Bitcoin");
-    expect(body).toContain("Stop and ask someone I trusted, or a solicitor/lawyer");
+    expect(body).toContain("Stop and ask someone I trusted, or a solicitor");
+    expect(body).not.toContain("solicitor/lawyer");
+    expect(body).not.toContain("lawyer/lawyer");
     expect(body).toContain("My backup has ☐ 12 ☐ 24 words");
     expect(body).toMatch(/After my death, buy /);
   });
 
   it("uses lawyer wording for US letters and notes", () => {
-    const document = buildLetter(template("us", "path1"), { ...DEFAULT_CHOICES, wallet: "Trezor", whoKnows: "solicitor" }, {
-      jurisdiction: "us",
-      checklist: "- Check.",
-      answers: {
-        hardwareWallet: "Trezor",
-        backupWords: "12 or 24 words",
-        othersInvolved: "Yes, include my lawyer",
+    const document = buildLetter(
+      template("us", "path1"),
+      { ...DEFAULT_CHOICES, wallet: "Trezor", whoKnows: "solicitor", recipient: "executor" },
+      {
+        jurisdiction: "us",
+        checklist: "- Check.",
+        answers: {
+          hardwareWallet: "Trezor",
+          backupWords: "12 or 24 words",
+          othersInvolved: "Yes, include my lawyer",
+        },
       },
-    });
+    );
     const body = paragraphText(document);
     expect(body).toContain("lawyer");
+    expect(body).toContain("Stop and ask someone I trusted, or a lawyer");
     expect(body.toLowerCase()).not.toContain("solicitor");
+    expect(body).not.toContain("lawyer/lawyer");
+    expect(body).not.toContain("solicitor/lawyer");
+  });
+
+  it("never contains doubled professional titles", () => {
+    for (const region of ["uk", "us"] as const) {
+      for (const pathId of ["path1", "path2", "path3"] as const) {
+        const document = buildLetter(
+          template(region, pathId),
+          { ...DEFAULT_CHOICES, recipient: "executor", wallet: "Trezor" },
+          {
+            jurisdiction: region === "us" ? "us" : "england-wales",
+            checklist: "- Check.",
+            answers: { hardwareWallet: "Trezor", backupWords: "12 or 24 words" },
+          },
+        );
+        const body = `${paragraphText(document)}\n${document.checklist}`;
+        expect(body).not.toContain("lawyer/lawyer");
+        expect(body).not.toContain("solicitor/lawyer");
+      }
+    }
   });
 
   it("never tells the owner to wipe their only device", () => {
