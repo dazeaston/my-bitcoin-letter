@@ -5,7 +5,7 @@ import { primaryLinkClass } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Three ways to leave instructions",
-  description: "A simple comparison of a metal seed, a passphrase, and a basic threshold setup.",
+  description: "A simple comparison of a metal seed, a passphrase, and a Shamir backup on Trezor.",
   alternates: { canonical: "/approaches" },
 };
 
@@ -28,7 +28,7 @@ export default function ApproachesPage() {
           When you are ready, the questionnaire uses your answers to suggest one of these letters. Reading this page does not start or change that questionnaire.
         </p>
         <p className="mt-6 leading-7 text-zinc-300">
-          This tool is deliberately aimed at ordinary Bitcoin holders who want simple, practical instructions for a non-technical family member. More advanced setups exist (such as full multisig or collaborative custody), but they are usually harder for heirs to use correctly and are outside the scope of this tool.
+          This tool is deliberately aimed at ordinary Bitcoin holders who want simple, practical instructions for a non-technical family member. More advanced setups exist (such as full multisig, timelocked wallets like Liana, or collaborative custody), but they are usually harder for heirs to use correctly and are outside the scope of this tool.
         </p>
         <Link href="/planner" className={`mt-6 ${primaryLinkClass}`}>
           Create your letter

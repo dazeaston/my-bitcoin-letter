@@ -47,8 +47,6 @@ export function walletFieldValue(label: string | undefined): string {
 const WITH_A = "Trezor (Safe 3 or Safe 5) or a BitBox02";
 const WITHOUT_A = "Trezor (Safe 3 or Safe 5) or BitBox02";
 const SUPPORT_PAIR = "(Trezor or BitBox)";
-const SHAMIR_SENTENCE =
-  "Shamir backup is a Trezor feature on the models that offer it. BitBox02 uses its own backup. Liana is a separate setup that can use these wallets.";
 
 export function substituteWallet(markdown: string, label: string | undefined): string {
   const phrase = walletDevicePhrase(label);
@@ -58,10 +56,6 @@ export function substituteWallet(markdown: string, label: string | undefined): s
       : label === "Other"
         ? "(the manufacturer of that same wallet)"
         : `(${label})`;
-  const shamir =
-    label === "Trezor"
-      ? SHAMIR_SENTENCE
-      : "Shamir backup is a feature on some hardware wallets. Follow the manufacturer's official restore guide. Liana is a separate setup.";
 
   let next = markdown
     .split(WITH_A)
@@ -69,9 +63,7 @@ export function substituteWallet(markdown: string, label: string | undefined): s
     .split(WITHOUT_A)
     .join(phrase)
     .split(SUPPORT_PAIR)
-    .join(support)
-    .split(SHAMIR_SENTENCE)
-    .join(shamir);
+    .join(support);
 
   if (!label || label === NO_HARDWARE_WALLET) {
     const needle = "directly from the manufacturer's website";

@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildLetter, paragraphText } from "@/lib/letterTemplate";
 import { DEFAULT_CHOICES } from "@/lib/letterChoices";
+import { recommendPath } from "@/lib/pathLogic";
 
 function template(region: "uk" | "us", pathId: "path1" | "path2" | "path3") {
   return readFileSync(path.join(process.cwd(), "templates", region, `${pathId}.md`), "utf8");
@@ -58,6 +59,52 @@ describe("passphrase path notes", () => {
     expect(source).toContain(
       "We don't recommend keeping it only in a password manager",
     );
+  });
+});
+
+describe("Shamir path", () => {
+  it("never mentions Liana and never gives share-holders a copy of the letter", () => {
+    for (const region of ["uk", "us"] as const) {
+      const body = letterBody(region, "path3");
+      expect(body).not.toMatch(/Liana/i);
+      expect(body).not.toContain("plus a copy of this letter");
+      expect(body).toContain("Do not give a copy to any share-holder");
+      expect(body).toContain("Buy a new Trezor directly from trezor.io");
+      expect(body).toContain("Never type shares into any website or app other than the official one");
+      expect(body).toContain("It is useless on its own");
+      expect(body).toContain("Give each share-holder only their own short note");
+    }
+  });
+
+  it("never puts a location in a share-holder note", () => {
+    const body = letterBody("uk", "path3");
+    const notesStart = body.indexOf("Share-holder notes");
+    expect(notesStart).toBeGreaterThan(-1);
+    const notes = body.slice(notesStart);
+    expect(notes).not.toMatch(/stored (at|here)|sealed letter is|where share|Location of/i);
+    expect(notes).not.toContain("where this letter is kept");
+    expect(notes).toContain("give it only to");
+  });
+
+  it("never recommends Shamir for Ledger or a non-technical heir", () => {
+    expect(
+      recommendPath({
+        holdings: "More than 5 BTC",
+        setupPreference: "Open to a Shamir backup (Trezor)",
+        hardwareWallet: "Ledger",
+        comfort: "Can follow clear written instructions",
+        othersInvolved: "Yes, include my solicitor",
+      }),
+    ).not.toBe("path3");
+    expect(
+      recommendPath({
+        holdings: "More than 5 BTC",
+        setupPreference: "Open to a Shamir backup (Trezor)",
+        hardwareWallet: "Trezor",
+        comfort: "Not technical at all",
+        othersInvolved: "Yes, a second person",
+      }),
+    ).not.toBe("path3");
   });
 });
 

@@ -84,12 +84,19 @@ export function buildLetter(
     .replaceAll("[Name of second person]", "[[blank:the second person's name]]")
     .replaceAll("[Recovery method]", "[[blank:the recovery method]]")
     .replaceAll("[Shares required, for example 2 of 3]", "[[blank:how many shares are required]]")
+    .replaceAll("[Name of share-holder 1]", "[[blank:who holds share 1]]")
+    .replaceAll("[Name of share-holder 2]", "[[blank:who holds share 2]]")
+    .replaceAll("[Name of share-holder 3]", "[[blank:who holds share 3]]")
     .replaceAll("[Location of share 1]", "[[blank:where share 1 is kept]]")
     .replaceAll("[Location of share 2]", "[[blank:where share 2 is kept]]")
     .replaceAll("[Location of share 3]", "[[blank:where share 3 is kept]]")
     .replaceAll(
-      "Method: [[blank:the recovery method]]. Shares required: [[blank:how many shares are required]]. Share locations: [[blank:where share 1 is kept]], [[blank:where share 2 is kept]], [[blank:where share 3 is kept]].",
-      "The recovery method is written here: [[blank:the recovery method]]. The number of shares required is written here: [[blank:how many shares are required]]. Share 1 is stored here: [[blank:where share 1 is kept]]. Share 2 is stored here: [[blank:where share 2 is kept]]. Share 3 is stored here: [[blank:where share 3 is kept]].",
+      "Shares required: [[blank:how many shares are required]]. Share 1 is held by [[blank:who holds share 1]]. Share 2 is held by [[blank:who holds share 2]]. Share 3 is held by [[blank:who holds share 3]].",
+      "The number of shares required is written here: [[blank:how many shares are required]]. Share 1 is held by the person named here: [[blank:who holds share 1]]. Share 2 is held by the person named here: [[blank:who holds share 2]]. Share 3 is held by the person named here: [[blank:who holds share 3]].",
+    )
+    .replaceAll(
+      "This share belongs to [[blank:your full name]].",
+      "This share belongs to the owner named here: [[blank:your full name]].",
     )
     .replaceAll(
       "That plate is stored at [[blank:where the metal backup is kept]].",
@@ -132,8 +139,12 @@ export function buildLetter(
       "- Store each share in a different place. Share 1 is stored here: [[blank:where share 1 is kept]]. Share 2 is stored here: [[blank:where share 2 is kept]]. Share 3 is stored here: [[blank:where share 3 is kept]].",
     )
     .replaceAll(
-      "- Give Note B, with the passphrase written by hand, to [[blank:the second person's name]].",
-      "- Give Note B, with the passphrase written by hand, to the second person. Their name is written here: [[blank:the second person's name]].",
+      "Share 1 is held by [[blank:who holds share 1]]. Share 2 is held by [[blank:who holds share 2]]. Share 3 is held by [[blank:who holds share 3]].",
+      "Share 1 is held by the person named here: [[blank:who holds share 1]]. Share 2 is held by the person named here: [[blank:who holds share 2]]. Share 3 is held by the person named here: [[blank:who holds share 3]].",
+    )
+    .replaceAll(
+      "- Give Note B, with the passphrase filled in by hand, to [[blank:the second person's name]].",
+      "- Give Note B, with the passphrase filled in by hand, to the second person. Their name is written here: [[blank:the second person's name]].",
     )
     .replaceAll(
       "Choose a passphrase you can write down accurately. Give Note B, with the passphrase filled in by hand, to [[blank:the second person's name]].",

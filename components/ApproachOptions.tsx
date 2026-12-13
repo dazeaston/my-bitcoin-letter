@@ -96,37 +96,37 @@ const approaches: Approach[] = [
   },
   {
     id: "threshold",
-    title: "Basic threshold setup (Shamir or Liana-style)",
+    title: "Shamir backup (Trezor)",
     icon: Share2,
     summary:
-      "The backup is split into shares. You need a set number of them, for example 2 of 3, before the Bitcoin can be recovered.",
+      "The backup is split into shares on a Trezor. You need a set number of them, for example 2 of 3, before the Bitcoin can be recovered.",
     description:
-      "The backup is split into shares. One share is not enough. A set number must be brought together, for example 2 of 3, before the Bitcoin can be recovered. Shamir backup is a feature on some Trezor models. Liana is a separate setup where spending needs more than one key. The letter names the method you actually used and where the shares are kept. It does not contain the shares.",
+      "The backup is split into Shamir shares. One share is not enough. A set number must be brought together, for example 2 of 3, before the Bitcoin can be recovered. Shamir backup is a Trezor feature (Trezor Safe family and Model T). Ledger and most other brands do not offer it. The sealed letter names who holds each share. It does not contain the shares, and share-holders do not get a copy of that letter.",
     pros: [
       "No single share can move the Bitcoin on its own.",
-      "Shares can be kept with different people, or in different places.",
+      "Shares can be kept with different people.",
       "You can choose how many shares are required, so one lost share need not end access.",
     ],
     cons: [
       "There are more pieces to store, label, and explain.",
       "If too many shares are lost, the Bitcoin are gone.",
-      "Shamir and Liana are not the same. The person recovering the Bitcoin needs the restore steps for the method you chose, and the setup is easier to get wrong.",
+      "Only a Trezor that supports Shamir backups can restore the shares. This path is a poor fit for a non-technical heir.",
     ],
     suitable:
-      "People who already use a hardware wallet and are willing to follow a slightly longer method, including a practice restore before it matters.",
+      "People who already use a Trezor, have a comfortable heir, and are willing to follow a slightly longer method, including a practice restore before it matters.",
     setup: {
       intro:
-        "In a basic threshold setup, for example 2 of 3 Shamir shares or a simple Liana-style arrangement, the wallet creates multiple shares. You need a minimum number of those shares, for example any 2 of 3, to recover the Bitcoin. No single share is enough on its own.",
+        "In a Shamir backup, for example 2 of 3 shares, the Trezor creates multiple shares. You need a minimum number of those shares, for example any 2 of 3, to recover the Bitcoin. No single share is enough on its own.",
       steps: [
-        "Use a reputable hardware wallet that supports Shamir shares or a simple threshold setup.",
+        "Use a Trezor that supports Shamir backups, bought only from trezor.io.",
         "Generate the shares on the device. The device creates them. You do not invent the words yourself.",
-        "Write or stamp each share onto its own metal plate.",
-        "Store the plates in different secure locations so that no single person or place holds enough shares to recover the Bitcoin.",
+        "Write or stamp each share onto its own card or metal plate.",
+        "Give each share-holder only their own short note with their share. Do not tell them who else holds a share, or where the sealed letter is kept.",
+        "Keep the sealed letter with your solicitor or executor. It is the only document that lists who holds each share.",
         "Test the recovery process with a small amount before moving larger holdings.",
-        "The letter should explain that multiple shares are required, where each share is stored, and that the shares must never be kept together.",
       ],
       closing:
-        "This approach adds protection against a single lost or stolen backup, but it is more complex to set up and recover than a simple metal seed.",
+        "This approach adds protection against a single lost or stolen backup, but it is more complex to set up and recover than a simple metal seed. Timelocked wallets such as Liana are outside the scope of this tool.",
     },
   },
 ];
@@ -211,7 +211,7 @@ export default function ApproachOptions() {
                 ) : null}
                 {approach.setup ? (
                   <>
-                    <h3 className={headingClass}>How a basic threshold setup works</h3>
+                    <h3 className={headingClass}>How a Shamir backup works</h3>
                     <p className="mt-3 leading-7 text-zinc-300">{approach.setup.intro}</p>
                     <p className="mt-4 leading-7 text-zinc-300">Typical secure steps:</p>
                     <ol className="mt-3 list-decimal space-y-2 pl-5 leading-7 text-zinc-300">

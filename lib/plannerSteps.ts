@@ -89,7 +89,7 @@ export function buildSteps(jurisdiction: Jurisdiction | null): PlannerStep[] {
         "Would you prefer the absolute simplest setup, or are you open to a slightly stronger method if the instructions stay clear?",
       options: [
         "Keep it as simple as possible",
-        "Open to a basic threshold setup (Shamir or Liana-style)",
+        "Open to a Shamir backup (Trezor)",
       ].map(option),
     },
     {

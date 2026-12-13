@@ -14,7 +14,7 @@ const questions = [
   {
     question: "What is this tool for?",
     answer:
-      "It helps ordinary Bitcoin holders write simple, practical instructions for a non-technical family member, such as a spouse, an adult child, or another trusted person. The letter explains how to find the backup and restore the coins. You stay in control of the keys. More advanced setups, such as full multisig or collaborative custody, are usually harder for heirs to use correctly and are outside the scope of this tool.",
+      "It helps ordinary Bitcoin holders write simple, practical instructions for a non-technical family member, such as a spouse, an adult child, or another trusted person. The letter explains how to find the backup and restore the coins. You stay in control of the keys. More advanced setups, such as full multisig, timelocked wallets like Liana, or collaborative custody, are usually harder for heirs to use correctly and are outside the scope of this tool.",
   },
   {
     question: "Does this replace a will?",
@@ -34,7 +34,7 @@ const questions = [
   {
     question: "What is the difference between the three approaches?",
     answer:
-      "A simple metal seed is one metal copy of the recovery words, with a sealed letter that says where it is. A seed plus a separate passphrase needs both pieces before the coins can be moved. A basic threshold setup splits the backup into shares, and more than one share is required. None of these is right for everyone.",
+      "A simple metal seed is one metal copy of the recovery words, with a sealed letter that says where it is. A seed plus a separate passphrase needs both pieces before the coins can be moved. A Shamir backup on a Trezor splits the backup into shares, and more than one share is required. None of these is right for everyone.",
     link: { href: "/approaches", label: "Read a simple explanation of the options." },
   },
   {

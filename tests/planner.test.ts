@@ -43,20 +43,38 @@ describe("recommendPath", () => {
     expect(
       recommendPath({
         holdings: "0.1 – 1 BTC",
-        setupPreference: "Open to a basic threshold setup (Shamir or Liana-style)",
+        setupPreference: "Open to a Shamir backup (Trezor)",
         othersInvolved: "Yes, a second person",
         hardwareWallet: "I don't use one yet",
       }),
     ).toBe("path2");
   });
 
-  it("suggests a threshold setup only when a hardware wallet is already in use", () => {
+  it("suggests Shamir only for Trezor with a capable heir", () => {
     const shared = {
       holdings: "1 – 5 BTC",
-      setupPreference: "Open to a basic threshold setup (Shamir or Liana-style)",
+      setupPreference: "Open to a Shamir backup (Trezor)",
+      comfort: "Comfortable with apps and computers",
     };
     expect(recommendPath({ ...shared, hardwareWallet: "Trezor" })).toBe("path3");
+    expect(recommendPath({ ...shared, hardwareWallet: "Ledger" })).not.toBe("path3");
+    expect(recommendPath({ ...shared, hardwareWallet: "BitBox02" })).not.toBe("path3");
     expect(recommendPath({ ...shared, hardwareWallet: "I don't use one yet" })).not.toBe("path3");
+    expect(
+      recommendPath({
+        ...shared,
+        hardwareWallet: "Trezor",
+        comfort: "Not technical at all",
+        othersInvolved: "Yes, a second person",
+      }),
+    ).toBe("path2");
+    expect(
+      recommendPath({
+        ...shared,
+        hardwareWallet: "Ledger",
+        othersInvolved: "No, just one person",
+      }),
+    ).toBe("path1");
   });
 });
 

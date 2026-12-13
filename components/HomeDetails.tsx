@@ -87,7 +87,7 @@ const sections: { title: string; icon: typeof Users; body: ReactNode }[] = [
         <li>Fewer chances of a mistake, such as typing the seed into a website or throwing the plate away.</li>
         <li>You stay in control. No company or adviser holds your keys.</li>
         <li>Plain instructions for a non-technical family member.</li>
-        <li>More advanced setups, such as full multisig or collaborative custody, are usually harder for heirs to use correctly and are outside the scope of this tool.</li>
+        <li>More advanced setups, such as full multisig, timelocked wallets like Liana, or collaborative custody, are usually harder for heirs to use correctly and are outside the scope of this tool.</li>
       </ul>
     ),
   },

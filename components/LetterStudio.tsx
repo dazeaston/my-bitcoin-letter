@@ -16,7 +16,7 @@ import { buildLetter, type InlinePart, type LetterDocument, type LetterNode } fr
 import { jurisdictionNote, type Jurisdiction } from "@/lib/jurisdictions";
 import { getRecommendationReasons } from "@/lib/reasons";
 import { track } from "@/lib/track";
-import type { Answers } from "@/lib/pathLogic";
+import { getShamirFallbackNote, recommendPath, type Answers } from "@/lib/pathLogic";
 import { NO_HARDWARE_WALLET } from "@/lib/wallets";
 import { primaryButtonClass, secondaryButtonClass, textLinkClass } from "@/lib/ui";
 
@@ -63,6 +63,7 @@ export default function LetterStudio({
   const seen = useRef(new Set<string>());
   const reasons = getRecommendationReasons(answers);
   const note = jurisdictionNote(jurisdiction);
+  const shamirNote = getShamirFallbackNote(answers, recommendPath(answers));
   const letter = buildLetter(template, choices, { jurisdiction, checklist });
 
   function choose<K extends keyof LetterChoices>(key: K, value: LetterChoices[K]) {
@@ -139,6 +140,7 @@ export default function LetterStudio({
           </Link>
         </section>
       ) : null}
+      {shamirNote ? <p className="mt-4 text-sm leading-6 text-zinc-300">{shamirNote}</p> : null}
       {note ? <p className="mt-4 text-sm leading-6 text-zinc-300">{note}</p> : null}
       <p className="mt-4 text-sm leading-6 text-zinc-200">
         We never ask you to type anything sensitive. The private details are written by hand, so they never touch a computer.
