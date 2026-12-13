@@ -52,8 +52,8 @@ export default function NextSteps() {
 
   async function share() {
     const payload = {
-      title: "Bitcoin Inheritance Planner",
-      text: "A plain letter so a family member can recover self-custodied Bitcoin.",
+      title: "My Bitcoin Letter",
+      text: "A plain Bitcoin inheritance letter so a family member can recover self-custodied Bitcoin.",
       url: SITE_URL,
     };
     track("share_clicked");

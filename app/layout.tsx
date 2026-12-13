@@ -17,18 +17,18 @@ const geistMono = Geist_Mono({
 });
 
 const description =
-  "Create a plain-English sealed letter so your family can recover your self-custodied Bitcoin. Educational guidance only. No personal data collected.";
+  "A free, private Bitcoin inheritance planner. Answer a few questions and print a clear letter your family can follow to recover your Bitcoin. No sign-up, nothing sensitive typed.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Bitcoin Inheritance Planner – Simple Letter for Self-Custody",
+    default: "My Bitcoin Letter – Free Bitcoin inheritance letter for your family",
     template: `%s · ${SITE_NAME}`,
   },
   description,
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Bitcoin Inheritance Planner – Simple Letter for Self-Custody",
+    title: "My Bitcoin Letter – Free Bitcoin inheritance letter for your family",
     description,
     url: SITE_URL,
     siteName: SITE_NAME,
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bitcoin Inheritance Planner – Simple Letter for Self-Custody",
+    title: "My Bitcoin Letter – Free Bitcoin inheritance letter for your family",
     description,
   },
   robots: { index: true, follow: true },

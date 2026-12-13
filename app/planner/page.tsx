@@ -47,7 +47,7 @@ export default function PlannerPage() {
     <div className="min-h-full flex-1 bg-[#0c0c0c] p-8 text-zinc-100">
       <h1 className="text-2xl font-bold">
         <span className="mb-3 block h-1 w-12 rounded-full bg-[#f7931a]" />
-        Bitcoin Inheritance Planner
+        My Bitcoin Letter
       </h1>
       <p className="mt-2 text-zinc-300">
         A few short checks come first. If this letter fits, you choose where you are based and the planner follows.

@@ -144,7 +144,7 @@ export async function buildLetterDocx(letter: LetterDocument): Promise<Blob> {
   );
 
   const document = new Document({
-    creator: "Bitcoin Inheritance Planner",
+    creator: "My Bitcoin Letter",
     title,
     styles: {
       default: {
@@ -315,7 +315,7 @@ export async function buildExchangeListDocx(list: ExchangeListDocument): Promise
   ];
 
   const document = new Document({
-    creator: "Bitcoin Inheritance Planner",
+    creator: "My Bitcoin Letter",
     title: list.title,
     styles: {
       default: { document: { run: { font: FONT, size: BODY } } },

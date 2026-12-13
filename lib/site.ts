@@ -3,7 +3,7 @@ export const ASSET_NAME = "Bitcoin";
 
 export const SITE_URL = "https://mybitcoinletter.com";
 
-export const SITE_NAME = "Bitcoin Inheritance Planner";
+export const SITE_NAME = "My Bitcoin Letter";
 
 /** Public GitHub repository for source review. */
 export const SOURCE_CODE_URL = "https://github.com/dazeaston/bitcoin-inheritance-planner";

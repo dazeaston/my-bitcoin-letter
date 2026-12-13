@@ -38,7 +38,7 @@ export function buildReviewReminderIcs(date: Date, siteUrl = SITE_URL): string {
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Bitcoin Inheritance Planner//Review//EN",
+    "PRODID:-//My Bitcoin Letter//Review//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",
