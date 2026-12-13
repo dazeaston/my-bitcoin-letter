@@ -76,6 +76,12 @@ export function applyJurisdiction(markdown: string, id: Jurisdiction): string {
   if (id === "england-wales") {
     return normalized.replace("## UK wills", "## Wills in England & Wales");
   }
+  if (id === "us") {
+    return normalized
+      .replaceAll("solicitor", "lawyer")
+      .replaceAll("Solicitor", "Lawyer")
+      .replaceAll("solicitors", "lawyers");
+  }
   return normalized;
 }
 

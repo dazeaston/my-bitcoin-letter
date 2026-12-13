@@ -3,6 +3,8 @@ export type ExchangeLink = {
   name: string;
   bereavementUrl: string | null;
   verifiedOn: string | null;
+  /** Shown instead of the generic help-centre fallback when there is no official URL. */
+  fallbackNote?: string;
 };
 
 // Gemini and Bitstamp had no published deceased-account page on 2026-11-22.
@@ -29,9 +31,10 @@ export const EXCHANGES: readonly ExchangeLink[] = [
   {
     id: "crypto-com",
     name: "Crypto.com",
-    // TODO(Darren): verify the correct Crypto.com deceased-account / bereavement page.
     bereavementUrl: null,
     verifiedOn: null,
+    fallbackNote:
+      "Crypto.com doesn't publish a dedicated page. Contact them through the in-app chat or the help centre.",
   },
   { id: "gemini", name: "Gemini", bereavementUrl: null, verifiedOn: null },
   { id: "bitstamp", name: "Bitstamp", bereavementUrl: null, verifiedOn: null },

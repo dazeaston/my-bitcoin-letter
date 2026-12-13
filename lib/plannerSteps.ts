@@ -1,4 +1,10 @@
 import { JURISDICTIONS, jurisdictionById, type Jurisdiction } from "@/lib/jurisdictions";
+import {
+  OPEN_TO_SHAMIR,
+  OPEN_TO_STRONGER,
+  setupPreferenceOptions,
+  type Answers,
+} from "@/lib/pathLogic";
 import { ASSET_NAME } from "@/lib/site";
 import { WALLET_OPTIONS } from "@/lib/wallets";
 
@@ -12,7 +18,7 @@ export type PlannerStep = {
 const HOLDINGS_HELP =
   "This only helps us suggest how simple or robust your setup should be. Nothing is stored or sent.";
 
-export function buildSteps(jurisdiction: Jurisdiction | null): PlannerStep[] {
+export function buildSteps(jurisdiction: Jurisdiction | null, answers: Answers = {}): PlannerStep[] {
   const place = jurisdiction ? jurisdictionById(jurisdiction) : jurisdictionById("england-wales");
   return [
     {
@@ -98,10 +104,7 @@ export function buildSteps(jurisdiction: Jurisdiction | null): PlannerStep[] {
       id: "setupPreference",
       prompt:
         "Would you prefer the absolute simplest setup, or are you open to a slightly stronger method if the instructions stay clear?",
-      options: [
-        "Keep it as simple as possible",
-        "Open to a Shamir backup (Trezor)",
-      ].map(option),
+      options: setupPreferenceOptions(answers.hardwareWallet).map(option),
     },
     {
       id: "metalBackup",
@@ -138,10 +141,14 @@ export function minutesLeft(stepIndex: number): string {
 export function allowedAnswers(): Record<string, Set<string>> {
   const sets: Record<string, Set<string>> = {};
   for (const jurisdiction of ["england-wales", "scotland", "northern-ireland", "us"] as Jurisdiction[]) {
-    for (const step of buildSteps(jurisdiction)) {
-      sets[step.id] ??= new Set();
-      for (const item of step.options) sets[step.id].add(item.value);
+    for (const wallet of ["Trezor", "Ledger", undefined] as const) {
+      for (const step of buildSteps(jurisdiction, wallet ? { hardwareWallet: wallet } : {})) {
+        sets[step.id] ??= new Set();
+        for (const item of step.options) sets[step.id].add(item.value);
+      }
     }
   }
+  sets.setupPreference?.add(OPEN_TO_SHAMIR);
+  sets.setupPreference?.add(OPEN_TO_STRONGER);
   return sets;
 }

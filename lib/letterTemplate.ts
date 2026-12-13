@@ -17,7 +17,10 @@ export type HandwriteBlock = {
   lines: number;
 };
 
-export type InlinePart = { type: "text"; text: string } | { type: "blank"; label: string };
+export type InlinePart =
+  | { type: "text"; text: string }
+  | { type: "blank"; label: string }
+  | { type: "bold"; text: string };
 
 export type LetterNode =
   | { type: "h1" | "h2"; text: string }
@@ -64,10 +67,18 @@ export function buildLetter(
 ): LetterDocument {
   const recipient = context.blank ? NEUTRAL_RECIPIENT : recipientPhrase(choices.recipient);
   const writer = context.blank ? "the person you trust" : recipientPhrase(choices.recipient, "writer");
-  const keep = context.blank ? "Decide where the sealed letter will be kept before you store it." : letterKeepSentence(choices.letterKeep);
-  const knows = context.blank
+  const keepRaw = context.blank ? "Decide where the sealed letter will be kept before you store it." : letterKeepSentence(choices.letterKeep);
+  const knowsRaw = context.blank
     ? "Decide who should be told that this letter exists."
     : whoKnowsSentence(choices.whoKnows);
+  const keep =
+    context.jurisdiction === "us"
+      ? keepRaw.replaceAll("solicitor", "lawyer").replaceAll("Solicitor", "Lawyer")
+      : keepRaw;
+  const knows =
+    context.jurisdiction === "us"
+      ? knowsRaw.replaceAll("solicitor", "lawyer").replaceAll("Solicitor", "Lawyer")
+      : knowsRaw;
   const walletName = walletFieldValue(choices.wallet);
   const walletSentence = walletName
     ? `The wallet is a ${walletName}.`
@@ -85,6 +96,10 @@ export function buildLetter(
     .replaceAll("[Location of sealed letter]", "[[blank:where this letter is kept]]")
     .replaceAll("[Location of passphrase note]", "[[blank:where the passphrase note is kept]]")
     .replaceAll("[Name of second person]", "[[blank:the second person's name]]")
+    .replaceAll(
+      "[Handwrite name of person this letter is for]",
+      "[[blank:the name of the person this letter is for]]",
+    )
     .replaceAll("[Recovery method]", "[[blank:the recovery method]]")
     .replaceAll("[Shares required, for example 2 of 3]", "[[blank:how many shares are required]]")
     .replaceAll("[Name of share-holder 1]", "[[blank:who holds share 1]]")
@@ -183,7 +198,10 @@ export function buildLetter(
     )
     .replaceAll("[Any other relevant details]", "");
 
-  markdown = applyPlannerLetterRules(markdown, context.answers);
+  markdown = applyPlannerLetterRules(markdown, context.answers, {
+    recipient: context.blank ? null : choices.recipient,
+    jurisdiction: context.jurisdiction,
+  });
 
   const host = walletHost(choices.wallet);
   let checklist = context.checklist;
@@ -266,17 +284,31 @@ function sectionId(title: string): string {
 }
 
 const BLANK = /\[\[blank:([^\]]+)\]\]/g;
+const BOLD = /\*\*([^*]+)\*\*/g;
+
+function splitBold(text: string): InlinePart[] {
+  const parts: InlinePart[] = [];
+  let last = 0;
+  for (const match of text.matchAll(BOLD)) {
+    const index = match.index ?? 0;
+    if (index > last) parts.push({ type: "text", text: text.slice(last, index) });
+    parts.push({ type: "bold", text: match[1] });
+    last = index + match[0].length;
+  }
+  if (last < text.length) parts.push({ type: "text", text: text.slice(last) });
+  return parts;
+}
 
 export function splitParts(text: string): InlinePart[] {
   const parts: InlinePart[] = [];
   let last = 0;
   for (const match of text.matchAll(BLANK)) {
     const index = match.index ?? 0;
-    if (index > last) parts.push({ type: "text", text: text.slice(last, index) });
+    if (index > last) parts.push(...splitBold(text.slice(last, index)));
     parts.push({ type: "blank", label: match[1] });
     last = index + match[0].length;
   }
-  if (last < text.length) parts.push({ type: "text", text: text.slice(last) });
+  if (last < text.length) parts.push(...splitBold(text.slice(last)));
   if (parts.length === 0) parts.push({ type: "text", text: "" });
   return parts;
 }
@@ -288,7 +320,12 @@ function toNode(block: LetterBlock): LetterNode {
 }
 
 export function partsText(parts: InlinePart[]): string {
-  return parts.map((part) => (part.type === "text" ? part.text : "______")).join("");
+  return parts
+    .map((part) => {
+      if (part.type === "blank") return "______";
+      return part.text;
+    })
+    .join("");
 }
 
 export function paragraphText(document: LetterDocument): string {

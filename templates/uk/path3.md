@@ -16,11 +16,11 @@ My name is [Your full name]. This letter is for [Name of trusted person]. My Bit
 
 Shares required: [Shares required, for example 2 of 3]. Share 1 is held by [Name of share-holder 1]. Share 2 is held by [Name of share-holder 2]. Share 3 is held by [Name of share-holder 3]. The shares themselves are not written in this letter. This letter is stored at [Location of sealed letter].
 
-To recover the Bitcoin, collect the required number of shares from the people named above. Buy a new Trezor directly from trezor.io. Only a device that supports Shamir backups can restore these shares. You can enter the shares one at a time. Never type shares into any website or app other than the official one. Check that the Bitcoin is there.
-
-After the Bitcoin has been moved to a new wallet, reset the old device to factory settings using the manufacturer's app.
+To recover the Bitcoin, collect the required number of shares from the people named above. Buy a new Trezor directly from trezor.io. Only a device that supports Shamir backups can restore these shares. You can enter the shares one at a time. Never type shares into any website or app other than the official one. Check that the Bitcoin is there. **Speak to my executor before moving the Bitcoin.** It is part of my estate.
 
 Once you have successfully restored the wallet on a new hardware wallet and confirmed the Bitcoin is there, it is good practice to move the Bitcoin to a second new hardware wallet that has a brand-new seed phrase that only you control. Buy that second wallet the same way, only from the manufacturer. This means you are no longer relying on the original shares. Write down the new seed and keep it safe, because it is now your backup. Even if an original share or old device is later found, the Bitcoin will already have been moved.
+
+After the Bitcoin has been moved to a new wallet, reset the old device to factory settings using the manufacturer's app.
 
 If a share is missing and you still have enough of the others, you can continue. If you do not have enough shares, stop. Guessing will not work.
 
@@ -62,7 +62,7 @@ Common options for this letter are:
 
 The letter should only be accessible to the right people after your death. If someone finds this letter and also collects enough shares, they could take the Bitcoin. Keep the letter and the shares separate.
 
-Tell [Name of trusted person], or your executor, that this letter exists and where it is stored. Do not give them a share.
+Tell [Name of trusted person] that this letter exists and where it is stored. Do not give them a share.
 
 ## Checklist
 
@@ -71,7 +71,7 @@ Tell [Name of trusted person], or your executor, that this letter exists and whe
 - Create the shares with the Trezor's Shamir backup, using Trezor's own guide.
 - Give each share-holder only their own short note and their share. Share 1 is held by [Name of share-holder 1]. Share 2 is held by [Name of share-holder 2]. Share 3 is held by [Name of share-holder 3].
 - Fill in this sealed letter with who holds each share, but not the share data, and keep it at [Location of sealed letter].
-- Tell [Name of trusted person], or your executor, that this letter exists and that it is stored at [Location of sealed letter]. Do not give them a share.
+- Tell [Name of trusted person] that this letter exists and that it is stored at [Location of sealed letter]. Do not give them a share.
 - Tell [Name of trusted person] how many shares are needed and who to contact for each share.
 - Leave a pointer to the official recovery steps for [Recovery method], so your heir is not inventing a process.
 

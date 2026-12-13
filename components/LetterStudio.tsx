@@ -272,16 +272,16 @@ export function LetterView({ document }: { document: LetterDocument }) {
 }
 
 function Parts({ parts }: { parts: InlinePart[] }) {
-  return parts.map((part, index) =>
-    part.type === "text" ? (
-      <span key={index}>{part.text}</span>
-    ) : (
+  return parts.map((part, index) => {
+    if (part.type === "text") return <span key={index}>{part.text}</span>;
+    if (part.type === "bold") return <strong key={index}>{part.text}</strong>;
+    return (
       <span key={index} className="inline-block px-1 align-baseline">
         <span className="inline-block min-w-36 border-b border-dotted border-stone-600">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
         <sub className="ml-1 text-[0.7rem] text-stone-500">(write {part.label})</sub>
       </span>
-    ),
-  );
+    );
+  });
 }
 
 function NodeView({ node }: { node: LetterNode }) {

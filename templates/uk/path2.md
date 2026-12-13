@@ -16,11 +16,11 @@ Note A (the sealed letter for the heir), stored at [Location of sealed letter]:
 
 My name is [Your full name]. This letter is for [Name of trusted person]. The Bitcoin needs the metal seed and a separate passphrase. The passphrase is not written here. The metal seed plate is stored at [Location of metal seed backup]. Ask [Name of second person] for the passphrase, in person, after my death. Do not ask them where they keep it. The wallet is a [Wallet type]. Buy a new one only from the manufacturer's own website, not from a shop or an online marketplace. My backup has [[blank:how many backup words]].
 
-After my death, [[restore-device-instruction]]. Restore the wallet with the seed words. Then enter the passphrase exactly as written: capital letters, spaces and spelling must match. If you get it even slightly wrong, the wallet will open but show **zero**, with no error message. If you see zero, do not send anything. Stop and check the passphrase. **If the balance shows zero, don't panic and don't send anything.** It usually means a passphrase is needed, or the wrong app or account is open. Stop and ask my executor or someone I trusted. **Speak to my executor before moving the Bitcoin.** It is part of my estate. Do not photograph the plate, and do not type the words into a website or an email.
-
-After the Bitcoin has been moved to a new wallet, reset the old device to factory settings using the manufacturer's app.
+After my death, [[restore-device-instruction]]. Restore the wallet with the seed words. Then enter the passphrase exactly as written: capital letters, spaces and spelling must match. If you get it even slightly wrong, the wallet will open but show **zero**, with no error message. If you see zero, do not send anything. Stop and check the passphrase. Do not photograph the plate, and do not type the words into a website or an email. **Speak to my executor before moving the Bitcoin.** It is part of my estate.
 
 Once you have successfully restored the wallet on a new hardware wallet and confirmed the Bitcoin is there, it is good practice to move the Bitcoin to a second new hardware wallet that has a brand-new seed phrase that only you control. Buy that second wallet the same way, only from the manufacturer. This means you are no longer relying on the original seed phrase or passphrase. Write down the new seed and keep it safe, because it is now your backup. Even if the original metal plate, passphrase note, or old device is later found, the Bitcoin will already have been moved.
+
+After the Bitcoin has been moved to a new wallet, reset the old device to factory settings using the manufacturer's app.
 
 If you need help restoring the wallet, only work with someone you already know and trust, or with the official support channels of the hardware wallet manufacturer.
 
@@ -32,7 +32,7 @@ Note B (kept with the passphrase by the second person):
 
 Write the passphrase on this note only, by hand. Do not copy it into Note A or into any other document.
 
-This passphrase belongs to [Your full name]. It is useless on its own. After my death, give it only to [Name of trusted person] or my executor, and only in person.
+This passphrase belongs to [Your full name]. It is useless on its own. After my death, give it only to [Handwrite name of person this letter is for] or my executor, and only in person.
 
 ## Where to store this letter
 
@@ -46,7 +46,7 @@ Common options for Note A are:
 
 The letter should only be accessible to the right people after your death. If someone finds Note A and also finds the metal seed, they still need the passphrase. Keep the pieces separate.
 
-Tell [Name of trusted person], or your executor, that Note A exists and where it is stored. Do not give them the seed words, the PIN, or the metal plate.
+Tell [Name of trusted person] that Note A exists and where it is stored. Do not give them the seed words, the PIN, or the metal plate.
 
 ## Checklist
 
@@ -54,7 +54,7 @@ Tell [Name of trusted person], or your executor, that Note A exists and where it
 - Choose a passphrase you can write down accurately. Give Note B, with the passphrase filled in by hand, to [Name of second person].
 - Fill in Note A so it names who holds the passphrase, without saying where they keep it.
 - Buy the hardware wallet only from the manufacturer's website.
-- Tell [Name of trusted person], or your executor, that Note A exists and that it is stored at [Location of sealed letter]. Do not give them the seed.
+- Tell [Name of trusted person] that Note A exists and that it is stored at [Location of sealed letter]. Do not give them the seed.
 - Agree that [Name of trusted person] and [Name of second person] will meet in person after your death so the passphrase can be handed over safely.
 
 ## UK wills

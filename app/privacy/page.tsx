@@ -43,11 +43,15 @@ export default function PrivacyPage() {
 
         <h2 className="mt-10 text-lg font-semibold text-zinc-50">How to get in touch</h2>
         <p className="mt-3 leading-7 text-zinc-300">
-          TODO(Darren): contact route, e.g. GitHub issues or an email address. Until then, the{" "}
-          <a href={SOURCE_CODE_URL} target="_blank" rel="noopener noreferrer" className={textLinkClass}>
-            public source repository
-          </a>{" "}
-          is the place to review how the tool works.
+          Questions about privacy or this site: email{" "}
+          <a href="mailto:hello@eastonoperations.co.uk" className={textLinkClass}>
+            hello@eastonoperations.co.uk
+          </a>
+          . To report a bug or wording problem,{" "}
+          <a href={`${SOURCE_CODE_URL}/issues`} target="_blank" rel="noopener noreferrer" className={textLinkClass}>
+            open an issue on GitHub
+          </a>
+          . Never include seed words, PINs, passphrases or wallet details in an email or issue.
         </p>
       </main>
     </div>

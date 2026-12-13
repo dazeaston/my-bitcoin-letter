@@ -6,7 +6,7 @@ import { buildLetterDocx } from "@/lib/buildLetterDoc";
 import { applyJurisdiction } from "@/lib/jurisdictions";
 import { DEFAULT_CHOICES, RECIPIENTS } from "@/lib/letterChoices";
 import { buildLetter, paragraphText, partsText } from "@/lib/letterTemplate";
-import { recommendPath } from "@/lib/pathLogic";
+import { recommendPath, setupPreferenceOptions } from "@/lib/pathLogic";
 import { buildReviewReminderIcs } from "@/lib/ics";
 import { answerCurrentStep, type PlannerSession } from "@/lib/plannerSession";
 import { buildSteps } from "@/lib/plannerSteps";
@@ -55,11 +55,17 @@ describe("recommendPath", () => {
     expect(
       recommendPath({
         holdings: "0.1 – 1 BTC",
-        setupPreference: "Open to a Shamir backup (Trezor)",
+        setupPreference: "Open to a slightly stronger setup (adds a passphrase)",
         othersInvolved: "Yes, a second person",
         hardwareWallet: "I don't use one yet",
       }),
     ).toBe("path2");
+  });
+
+  it("only offers Shamir when the wallet is Trezor", () => {
+    expect(setupPreferenceOptions("Trezor")).toContain("Open to a Shamir backup (Trezor)");
+    expect(setupPreferenceOptions("Ledger")).toContain("Open to a slightly stronger setup (adds a passphrase)");
+    expect(setupPreferenceOptions("Ledger")).not.toContain("Open to a Shamir backup (Trezor)");
   });
 
   it("suggests Shamir only for Trezor with a capable heir", () => {

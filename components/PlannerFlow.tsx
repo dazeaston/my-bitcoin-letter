@@ -66,7 +66,7 @@ export default function PlannerFlow({
   }, [hydrated, finished, stepIndex]);
 
   const jurisdiction = (answers.country as Jurisdiction | undefined) ?? null;
-  const steps = buildSteps(jurisdiction);
+  const steps = buildSteps(jurisdiction, answers);
   const step = steps[stepIndex];
   const answered = steps.filter((item) => answers[item.id]);
 

@@ -1,4 +1,6 @@
+import type { RecipientId } from "@/lib/letterChoices";
 import type { Answers } from "@/lib/pathLogic";
+import type { Jurisdiction } from "@/lib/jurisdictions";
 import { NO_HARDWARE_WALLET } from "@/lib/wallets";
 
 export const BACKUP_12_24 = "12 or 24 words";
@@ -41,57 +43,68 @@ export function ownerNotesFromAnswers(answers: Answers | undefined): string[] {
   return notes;
 }
 
+export type LetterRuleContext = {
+  recipient?: RecipientId | null;
+  jurisdiction?: Jurisdiction;
+};
+
 /**
  * Apply planner-driven wording that must stay inside buildLetter so preview,
  * Word, PDF and print stay identical.
  */
-export function applyPlannerLetterRules(markdown: string, answers: Answers | undefined): string {
+export function applyPlannerLetterRules(
+  markdown: string,
+  answers: Answers | undefined,
+  context: LetterRuleContext = {},
+): string {
   let next = markdown;
   const backup = answers?.backupWords ?? "";
-  const backupBlank =
-    backup === BACKUP_12_24
-      ? "12 or 24"
-      : backup === BACKUP_20
-        ? "20"
-        : backup === BACKUP_SHARES
-          ? "several 20-word shares"
-          : "____";
+  const professional = context.jurisdiction === "us" ? "lawyer" : "solicitor";
+  const Professional = context.jurisdiction === "us" ? "Lawyer" : "Solicitor";
 
   if (answers) {
-    next = next.replaceAll(
-      "My backup has [[blank:how many backup words]].",
-      backup === BACKUP_UNSURE || !backup
-        ? "My backup has [[blank:how many backup words]]."
-        : `My backup has ${backupBlank} words.`,
-    );
+    if (backup === BACKUP_12_24) {
+      next = next.replaceAll(
+        "My backup has [[blank:how many backup words]].",
+        "My backup has ☐ 12 ☐ 24 words.",
+      );
+    } else if (backup === BACKUP_20) {
+      next = next.replaceAll("My backup has [[blank:how many backup words]].", "My backup has 20 words.");
+    } else if (backup === BACKUP_SHARES) {
+      next = next.replaceAll(
+        "My backup has [[blank:how many backup words]].",
+        "My backup has several 20-word shares.",
+      );
+    }
   }
 
   if (isSlip39Backup(backup)) {
     next = next.replaceAll(
       "[[restore-device-instruction]]",
-      "Restore it on a **Trezor**. Other brands may not accept this backup",
+      "restore it on a **Trezor**. Other brands may not accept this backup",
     );
   } else if (answers?.hardwareWallet === NO_HARDWARE_WALLET) {
     next = next.replaceAll(
       "[[restore-device-instruction]]",
-      "Buy a new device of the **same make** as the one I set up, written here: [[blank:the make of hardware wallet I set up]]",
+      "buy a new device of the **same make** as the one I set up, written here: [[blank:the make of hardware wallet I set up]]",
     );
   } else if (answers?.hardwareWallet && answers.hardwareWallet !== "Other") {
     next = next.replaceAll(
       "[[restore-device-instruction]]",
-      `Buy a new ${answers.hardwareWallet} only from the manufacturer's own website, not from a shop or an online marketplace`,
+      `buy a new ${answers.hardwareWallet} only from the manufacturer's own website, not from a shop or an online marketplace`,
     );
   } else {
     next = next.replaceAll(
       "[[restore-device-instruction]]",
-      "Buy a new device of the same make, only from the manufacturer's own website, not from a shop or an online marketplace",
+      "buy a new device of the same make, only from the manufacturer's own website, not from a shop or an online marketplace",
     );
   }
 
-  if (!answers) return next;
+  if (!answers && !context.recipient && !context.jurisdiction) return next;
 
-  if (answers.metalBackup === "Prefer paper for now") {
+  if (answers?.metalBackup === "Prefer paper for now") {
     next = next
+      .replaceAll("one metal copy of your recovery seed", "one paper copy of your recovery words")
       .replaceAll("stamped on a metal plate", "written on paper")
       .replaceAll("metal plate", "paper backup")
       .replaceAll("metal seed", "paper seed")
@@ -101,27 +114,52 @@ export function applyPlannerLetterRules(markdown: string, answers: Answers | und
       .replaceAll("Stamp or engrave every seed word", "Write every seed word clearly")
       .replaceAll(
         "Buy or use a metal backup made for seed words, not ordinary paper.",
-        "Write the words on paper for now. Keep them safe from fire and water.",
+        "Write the words on good-quality paper or card, in pen, not pencil.",
+      )
+      .replaceAll(
+        "Buy or use a paper backup made for seed words, not ordinary paper.",
+        "Write the words on good-quality paper or card, in pen, not pencil.",
       );
   }
 
   if (
-    answers.othersInvolved === "Yes, include my solicitor" ||
-    answers.othersInvolved === "Yes, include my lawyer"
+    answers?.othersInvolved === "Yes, include my solicitor" ||
+    answers?.othersInvolved === "Yes, include my lawyer"
   ) {
-    if (!next.includes("My solicitor, [[blank:solicitor name and firm]]")) {
+    const solicitorLine = `My ${professional}, [[blank:${professional} name and firm]], knows this letter exists.`;
+    if (!next.includes(`My ${professional}, [[blank:${professional} name and firm]]`)) {
       next = next.replace(
         "The PIN is not written in this document.",
-        "The PIN is not written in this document. My solicitor, [[blank:solicitor name and firm]], knows this letter exists.",
+        `The PIN is not written in this document. ${solicitorLine}`,
       );
-      if (!next.includes("My solicitor, [[blank:solicitor name and firm]]")) {
+      if (!next.includes(`My ${professional}, [[blank:${professional} name and firm]]`)) {
         next = next.replace(
           "This letter is stored here: [[blank:where this letter is kept]].",
-          "This letter is stored here: [[blank:where this letter is kept]]. My solicitor, [[blank:solicitor name and firm]], knows this letter exists.",
+          `This letter is stored here: [[blank:where this letter is kept]]. ${solicitorLine}`,
         );
       }
     }
   }
 
+  if (context.recipient === "executor") {
+    next = next
+      .replaceAll(
+        "**Speak to my executor before moving the Bitcoin.** It is part of my estate.",
+        "**Make sure the Bitcoin is dealt with as part of my estate.**",
+      )
+      .replaceAll(
+        "Stop and ask my executor or someone I trusted.",
+        "Stop and ask someone I trusted, or a solicitor/lawyer.",
+      );
+  }
+
+  if (context.jurisdiction === "us") {
+    next = next
+      .replaceAll("solicitor", "lawyer")
+      .replaceAll("Solicitor", "Lawyer")
+      .replaceAll("solicitors", "lawyers");
+  }
+
+  void Professional;
   return next;
 }

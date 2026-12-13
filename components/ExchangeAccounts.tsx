@@ -148,7 +148,9 @@ export default function ExchangeAccounts() {
                   <span aria-hidden="true">↗</span>
                 </a>
               ) : (
-                <p className="mt-1 text-sm leading-6 text-zinc-400">{EXCHANGE_PAGE.linksFallback}</p>
+                <p className="mt-1 text-sm leading-6 text-zinc-400">
+                  {exchange.fallbackNote ?? EXCHANGE_PAGE.linksFallback}
+                </p>
               )}
             </li>
           ))}

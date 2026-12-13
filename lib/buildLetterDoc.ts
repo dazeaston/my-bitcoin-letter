@@ -26,6 +26,9 @@ const PLACEHOLDER = /(\[[^\]]+\])/g;
 function partRuns(parts: InlinePart[], size = BODY) {
   return parts.flatMap((part) => {
     if (part.type === "text") return textRuns(part.text, size);
+    if (part.type === "bold") {
+      return [new TextRun({ text: part.text, font: FONT, size, bold: true })];
+    }
     return [
       new TextRun({
         text: "                    ",

@@ -50,6 +50,10 @@ export function getRecommendationReasons(answers: Answers): string[] {
     }
   }
 
+  if (answers.setupPreference === "Open to a slightly stronger setup (adds a passphrase)") {
+    reasons.push("You're open to a slightly stronger setup with a passphrase.");
+  }
+
   if (answers.holdings === "Under 0.1 BTC" || answers.holdings === "0.1 – 1 BTC") {
     reasons.push("The amount is under 1 BTC.");
   } else if (answers.holdings === "1 – 5 BTC" || answers.holdings === "More than 5 BTC") {

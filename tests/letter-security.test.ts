@@ -102,11 +102,11 @@ describe("Shamir path", () => {
       },
     });
     const body = paragraphText(document);
-    expect(body).toContain("Restore it on a");
-    expect(body).toContain("Trezor");
+    expect(body).toContain("restore it on a Trezor");
     expect(body).toContain("Other brands may not accept this backup");
     expect(body).toContain("My backup has 20 words");
     expect(body).toContain("I use a passphrase:");
+    expect(body).not.toContain("**");
   });
 
   it("tells people without a wallet yet to match the make they set up", () => {
@@ -174,7 +174,10 @@ describe("planner answers that shape the letter", () => {
     });
     const body = paragraphText(document);
     expect(body).toContain("written on paper");
+    expect(body).toContain("one paper copy of your recovery words");
+    expect(body).toContain("Write the words on good-quality paper or card, in pen, not pencil");
     expect(body).not.toContain("stamped on a metal plate");
+    expect(body).not.toContain("Buy or use a paper backup made for seed words");
     expect(body).toContain("Paper can burn or fade");
   });
 
@@ -214,8 +217,52 @@ describe("heir instructions and backup tests", () => {
     expect(body).toContain("Speak to my executor before moving the Bitcoin");
     expect(body).toContain("Write down the new seed and keep it safe");
     expect(body).toContain("reset the old device to factory settings");
+    expect(body.indexOf("move the Bitcoin to a second new hardware wallet")).toBeLessThan(
+      body.indexOf("reset the old device to factory settings"),
+    );
     expect(body).not.toContain("drilling through");
     expect(body).toContain("Your family will not need your PIN");
+    expect(body).not.toContain("**");
+    expect(body).not.toContain("Confirm you can send a small amount back");
+  });
+
+  it("never leaves markdown bold markers in letter output", () => {
+    for (const region of ["uk", "us"] as const) {
+      for (const pathId of ["path1", "path2", "path3"] as const) {
+        const body = letterBody(region, pathId);
+        expect(body).not.toContain("**");
+        expect(body).toMatch(/Check backup|second, spare device|zero|Trezor|same make|factory settings/);
+      }
+    }
+  });
+
+  it("uses executor-specific wording when the letter is for the executor", () => {
+    const document = buildLetter(template("uk", "path1"), { ...DEFAULT_CHOICES, recipient: "executor", wallet: "Trezor" }, {
+      jurisdiction: "england-wales",
+      checklist: "- Check.",
+      answers: { hardwareWallet: "Trezor", backupWords: "12 or 24 words" },
+    });
+    const body = paragraphText(document);
+    expect(body).toContain("Make sure the Bitcoin is dealt with as part of my estate");
+    expect(body).not.toContain("Speak to my executor before moving the Bitcoin");
+    expect(body).toContain("Stop and ask someone I trusted, or a solicitor/lawyer");
+    expect(body).toContain("My backup has ☐ 12 ☐ 24 words");
+    expect(body).toMatch(/After my death, buy /);
+  });
+
+  it("uses lawyer wording for US letters and notes", () => {
+    const document = buildLetter(template("us", "path1"), { ...DEFAULT_CHOICES, wallet: "Trezor", whoKnows: "solicitor" }, {
+      jurisdiction: "us",
+      checklist: "- Check.",
+      answers: {
+        hardwareWallet: "Trezor",
+        backupWords: "12 or 24 words",
+        othersInvolved: "Yes, include my lawyer",
+      },
+    });
+    const body = paragraphText(document);
+    expect(body).toContain("lawyer");
+    expect(body.toLowerCase()).not.toContain("solicitor");
   });
 
   it("never tells the owner to wipe their only device", () => {
