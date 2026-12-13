@@ -26,7 +26,7 @@ If a share is missing and you still have enough of the others, you can continue.
 
 If you need help restoring the wallet, only work with someone you already know and trust, or with the official support channels of the hardware wallet manufacturer (Trezor or BitBox).
 
-Never give anyone your seed words, PIN, shares, or metal plate — not a Bitcoin advisor, not a family friend who "knows about crypto," and not anyone who contacts you. Once someone has the seed words and PIN they fully control the Bitcoin and can take it. A legitimate person can guide you through the official restore steps without ever seeing the words themselves.
+Never give anyone your seed words, PIN, shares, or metal plate — not a Bitcoin advisor, not a family friend who "knows about crypto," and not anyone who contacts you. Anyone who collects enough shares can take the Bitcoin. They do not need the device or the PIN. A legitimate person can guide you through the official restore steps without ever seeing the words themselves.
 
 Give each share-holder only their own share, plus a copy of this letter with the share data left out.
 

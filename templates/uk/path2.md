@@ -30,7 +30,7 @@ Seal each note. Tell each person only about the piece they hold. Do not put eith
 
 If you need help restoring the wallet, only work with someone you already know and trust, or with the official support channels of the hardware wallet manufacturer (Trezor or BitBox).
 
-Never give anyone your seed words, PIN, passphrase, or metal plate — not a Bitcoin advisor, not a family friend who "knows about crypto," and not anyone who contacts you. Once someone has the seed words and PIN they fully control the Bitcoin and can take it. A legitimate person can guide you through the official restore steps without ever seeing the words themselves.
+Never give anyone your seed words, PIN, passphrase, or metal plate — not a Bitcoin advisor, not a family friend who "knows about crypto," and not anyone who contacts you. Anyone who has both the seed words and the passphrase can take the Bitcoin. They do not need the device or the PIN. A legitimate person can guide you through the official restore steps without ever seeing the words themselves.
 
 [Any other relevant details]
 
