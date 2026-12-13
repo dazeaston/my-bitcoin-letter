@@ -23,7 +23,12 @@ export default function SiteHeader() {
       }`}
     >
       <div className="mx-auto flex h-full max-w-5xl items-center justify-between gap-4 px-6 sm:px-10">
-        <Link href="/" className="whitespace-nowrap text-[clamp(0.875rem,2.6vw,1rem)] font-semibold text-white">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 whitespace-nowrap text-[clamp(0.875rem,2.6vw,1rem)] font-semibold text-white"
+        >
+          {/* Native img keeps the SVG crisp at 24px without next/image SVG limits. */}
+          <img src="/icon.svg" alt="" width={24} height={24} className="size-6 shrink-0" />
           My Bitcoin Letter
         </Link>
         <nav className="flex shrink-0 items-center gap-4 md:gap-6" aria-label="Site">

@@ -133,8 +133,20 @@ export default function HomeDetails() {
           <p className="mt-4 leading-7 text-zinc-300">
             I&apos;ve spent my career in investment management and custody operations, where moving assets safely from one person to another is the whole job. Bitcoin held in self-custody has no custodian to call when someone dies, so I built this to help families find it and recover it safely.
           </p>
+          <p className="mt-3 leading-7 text-zinc-300">
+            I&apos;m the founder of{" "}
+            <a
+              href="https://eastonoperations.co.uk"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={textLinkClass}
+            >
+              Easton Operations
+            </a>
+            , an operations and AI consultancy for wealth and investment firms.
+          </p>
           <p className="mt-3 text-sm leading-6 text-[#9ca3af]">
-            This is a personal, non-commercial project. It isn&apos;t connected to any firm I work with, it isn&apos;t financial advice, and it doesn&apos;t recommend buying, selling or holding Bitcoin or any other cryptoasset.
+            This tool is free to use. It isn&apos;t financial, legal or tax advice, it doesn&apos;t recommend buying, selling or holding Bitcoin or any other cryptoasset, and using it doesn&apos;t create a client relationship with me or Easton Operations.
           </p>
           <ul className="mt-4 flex flex-wrap gap-3">
             {AUTHOR.links.map((link) => (
