@@ -17,7 +17,7 @@ type Approach = {
   plate?: string;
   note?: {
     intro: string;
-    examples: string[];
+    guidance: string;
     closing: string;
     storage: {
       lead: string;
@@ -78,22 +78,19 @@ const approaches: Approach[] = [
       "People who want a stronger split than a single plate, have a larger holding, or want a second person involved, while keeping the explanation plain.",
     note: {
       intro:
-        "A strong passphrase adds an extra layer of protection. If someone finds your metal seed plate but does not know the passphrase, they cannot access the Bitcoin. A long, random passphrase is extremely difficult for a computer to guess, even with powerful hardware.",
-      examples: [
-        "Bad passphrase: “password”, “bitcoin”, “123456”, or a single common word.",
-        "Better passphrase: several random words, for example “correct horse battery staple”.",
-        "Longer mixed example: “Blue7River!Mountain42Tree”.",
-      ],
+        "A strong passphrase adds an extra layer of protection. If someone finds your metal seed plate but does not know the passphrase, they cannot access the Bitcoin.",
+      guidance:
+        "Use several random words, all lower case, separated by single spaces. Avoid symbols, capitals and anything personal. Your heir has to type it exactly, so make it easy to write and read, but impossible to guess.",
       closing:
-        "Store the passphrase securely, and separately from the metal plate. Never write it in the letter.",
+        "Store the passphrase securely, and separately from the metal plate. Never write it in the sealed letter (Note A).",
       storage: {
         lead: "The passphrase must be kept separately from the metal seed plate.",
         options: [
-          "Preferred option: write or stamp the passphrase on paper or a second metal plate and store it in a different secure location, for example a safe deposit box, or with a trusted person. Keep at least two copies in different places.",
-          "Alternative: store the passphrase in a password manager. This is acceptable because the seed itself stays offline. If you choose this, the letter must also explain how the heir can access the password manager.",
+          "Write the passphrase by hand on Note B and give that note to a second trusted person. Do not tell them where the seed plate or the sealed letter is kept.",
+          "We don't recommend keeping it only in a password manager: your heir would also need that account's master password, which brings back the same problem.",
         ],
         closing:
-          "The letter should say that a passphrase exists and where its backup is stored. It should never contain the actual passphrase.",
+          "Note A should say that a passphrase exists and who holds it. It should never contain the passphrase, and Note B should never say where the seed or the letter is kept.",
       },
     },
   },
@@ -200,11 +197,7 @@ export default function ApproachOptions() {
                   <>
                     <h3 className={headingClass}>Why a strong passphrase helps</h3>
                     <p className="mt-3 leading-7 text-zinc-300">{approach.note.intro}</p>
-                    <ul className={listClass}>
-                      {approach.note.examples.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
+                    <p className="mt-3 leading-7 text-zinc-300">{approach.note.guidance}</p>
                     <p className="mt-3 leading-7 text-zinc-300">{approach.note.closing}</p>
                     <h3 className={headingClass}>Where to store the passphrase</h3>
                     <p className="mt-3 leading-7 text-zinc-300">{approach.note.storage.lead}</p>

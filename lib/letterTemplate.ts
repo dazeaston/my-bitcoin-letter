@@ -88,16 +88,8 @@ export function buildLetter(
     .replaceAll("[Location of share 2]", "[[blank:where share 2 is kept]]")
     .replaceAll("[Location of share 3]", "[[blank:where share 3 is kept]]")
     .replaceAll(
-      "[[blank:the second person's name]] knows where the passphrase note is kept, at [[blank:where the passphrase note is kept]].",
-      "The passphrase note is held by [[blank:the second person's name]]. It is stored here: [[blank:where the passphrase note is kept]].",
-    )
-    .replaceAll(
       "Method: [[blank:the recovery method]]. Shares required: [[blank:how many shares are required]]. Share locations: [[blank:where share 1 is kept]], [[blank:where share 2 is kept]], [[blank:where share 3 is kept]].",
       "The recovery method is written here: [[blank:the recovery method]]. The number of shares required is written here: [[blank:how many shares are required]]. Share 1 is stored here: [[blank:where share 1 is kept]]. Share 2 is stored here: [[blank:where share 2 is kept]]. Share 3 is stored here: [[blank:where share 3 is kept]].",
-    )
-    .replaceAll(
-      "This note belongs with the passphrase for [[blank:your full name]]'s Bitcoin.",
-      "This note belongs with the passphrase for this Bitcoin. The owner's name is [[blank:your full name]].",
     )
     .replaceAll(
       "That plate is stored at [[blank:where the metal backup is kept]].",
@@ -108,20 +100,20 @@ export function buildLetter(
       "This letter is stored here: [[blank:where this letter is kept]].",
     )
     .replaceAll(
-      "Note A, stored at [[blank:where this letter is kept]]:",
-      "Note A. This note is stored here: [[blank:where this letter is kept]].",
+      "Note A (the sealed letter for the heir), stored at [[blank:where this letter is kept]]:",
+      "Note A (the sealed letter for the heir). This note is stored here: [[blank:where this letter is kept]].",
     )
     .replaceAll(
-      "The seed plate is at [[blank:where the metal backup is kept]].",
+      "The metal seed plate is stored at [[blank:where the metal backup is kept]].",
       "The metal seed plate is stored here: [[blank:where the metal backup is kept]].",
     )
     .replaceAll(
-      "Note B, stored at [[blank:where the passphrase note is kept]] and known to [[blank:the second person's name]]:",
-      "Note B. This note is stored here: [[blank:where the passphrase note is kept]]. The person who knows about it is [[blank:the second person's name]].",
+      "Ask [[blank:the second person's name]] for the passphrase, in person, after my death.",
+      "Ask the second person for the passphrase, in person, after my death. Their name is written here: [[blank:the second person's name]].",
     )
     .replaceAll(
-      "The sealed letter at [[blank:where this letter is kept]] explains where the seed plate is.",
-      "The sealed letter explains where the seed plate is. That letter is stored here: [[blank:where this letter is kept]].",
+      "This passphrase belongs to [[blank:your full name]].",
+      "This passphrase belongs to the owner named here: [[blank:your full name]].",
     )
     .replaceAll(
       "- Store the plate at [[blank:where the metal backup is kept]], where only you can reach it while you are alive.",
@@ -136,12 +128,16 @@ export function buildLetter(
       "- Put the seed words on a metal plate, in order. Store that plate here: [[blank:where the metal backup is kept]].",
     )
     .replaceAll(
-      "Store that note at [[blank:where the passphrase note is kept]], away from the plate.",
-      "Keep that note away from the plate. It is stored here: [[blank:where the passphrase note is kept]].",
-    )
-    .replaceAll(
       "- Store each share at a different place: [[blank:where share 1 is kept]], [[blank:where share 2 is kept]], and [[blank:where share 3 is kept]].",
       "- Store each share in a different place. Share 1 is stored here: [[blank:where share 1 is kept]]. Share 2 is stored here: [[blank:where share 2 is kept]]. Share 3 is stored here: [[blank:where share 3 is kept]].",
+    )
+    .replaceAll(
+      "- Give Note B, with the passphrase written by hand, to [[blank:the second person's name]].",
+      "- Give Note B, with the passphrase written by hand, to the second person. Their name is written here: [[blank:the second person's name]].",
+    )
+    .replaceAll(
+      "Choose a passphrase you can write down accurately. Give Note B, with the passphrase filled in by hand, to [[blank:the second person's name]].",
+      "Choose a passphrase you can write down accurately. Give Note B, with the passphrase filled in by hand, to the second person. Their name is written here: [[blank:the second person's name]].",
     )
     .replaceAll(
       "- Choose how many shares you will create and write that number in [[blank:how many shares are required]].",

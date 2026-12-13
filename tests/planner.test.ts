@@ -160,7 +160,8 @@ describe("letter wording", () => {
     const text = paragraphText(document);
     expect(text).toContain("The metal seed plate is stored here:");
     expect(text).toContain("The wallet is a BitBox02.");
-    expect(text).toContain("The person who knows about it is");
+    expect(text).toContain("Their name is written here:");
+    expect(text).toContain("Ask the second person for the passphrase");
     expect(text).not.toContain("The seed plate is at");
     expect(text).not.toContain("stored at");
     expect(document.checklist).toContain("bitbox.swiss");
