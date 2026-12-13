@@ -332,7 +332,9 @@ export function paragraphText(document: LetterDocument): string {
   return document.sections
     .flatMap((section) => section.nodes)
     .filter((node) => node.type === "p" || node.type === "ul")
-    .map((node) => (node.type === "p" ? partsText(node.parts) : node.type === "ul" ? node.items.map(partsText).join(" ") : ""))
+    .map((node) =>
+      node.type === "p" ? partsText(node.parts) : node.type === "ul" ? node.items.map((item) => partsText(item)).join(" ") : "",
+    )
     .join("\n");
 }
 

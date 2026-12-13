@@ -137,13 +137,17 @@ describe("letter wording", () => {
       .filter((section) => section.part === "letter")
       .flatMap((section) => section.nodes)
       .filter((node) => node.type === "p" || node.type === "ul")
-      .map((node) => (node.type === "p" ? partsText(node.parts) : node.type === "ul" ? node.items.map(partsText).join(" ") : ""))
+      .map((node) =>
+        node.type === "p" ? partsText(node.parts) : node.type === "ul" ? node.items.map((item) => partsText(item)).join(" ") : "",
+      )
       .join("\n");
     const notesText = wife.sections
       .filter((section) => section.part === "notes")
       .flatMap((section) => section.nodes)
       .filter((node) => node.type === "p" || node.type === "ul")
-      .map((node) => (node.type === "p" ? partsText(node.parts) : node.type === "ul" ? node.items.map(partsText).join(" ") : ""))
+      .map((node) =>
+        node.type === "p" ? partsText(node.parts) : node.type === "ul" ? node.items.map((item) => partsText(item)).join(" ") : "",
+      )
       .join("\n");
     expect(letterText).toContain("my wife");
     expect(letterText).not.toContain("your executor");
