@@ -299,6 +299,17 @@ describe("heir instructions and backup tests", () => {
     expect(body).toContain("Never wipe your only device");
     expect(body).not.toContain("wipe or set aside a test device");
   });
+
+  it("ends the heir letter with the official-site anti-scam line", () => {
+    for (const region of ["uk", "us"] as const) {
+      for (const pathId of ["path1", "path2", "path3"] as const) {
+        const body = letterBody(region, pathId);
+        expect(body).toContain(
+          "This letter was made with mybitcoinletter.com. That site never asks for seed words, PINs or passphrases, and nobody from it will ever contact you.",
+        );
+      }
+    }
+  });
 });
 
 describe("security statement", () => {

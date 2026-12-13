@@ -8,6 +8,7 @@ import {
 import { applyJurisdiction, type Jurisdiction } from "@/lib/jurisdictions";
 import { applyPlannerLetterRules, ownerNotesFromAnswers } from "@/lib/letterRules";
 import type { Answers } from "@/lib/pathLogic";
+import { LETTER_OFFICIAL_SITE_LINE } from "@/lib/site";
 import { substituteWallet, walletFieldValue, walletHost } from "@/lib/wallets";
 
 export type HandwriteBlock = {
@@ -196,7 +197,7 @@ export function buildLetter(
       "Write this in your own words, then fill in the brackets. Do not add the seed words, the wallet PIN, or any password.",
       "Do not add the seed words, the wallet PIN, or any password. Complete the blank lines by hand.",
     )
-    .replaceAll("[Any other relevant details]", "");
+    .replaceAll("[Any other relevant details]", LETTER_OFFICIAL_SITE_LINE);
 
   markdown = applyPlannerLetterRules(markdown, context.answers, {
     recipient: context.blank ? null : choices.recipient,

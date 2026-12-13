@@ -22,7 +22,7 @@ const heroButtonClass =
 
 export default function Home() {
   return (
-    <div className="flex flex-1 flex-col bg-[#0c0c0c] text-zinc-100">
+    <div className="flex flex-1 flex-col bg-[#0c0c0c] pb-[calc(5.5rem+env(safe-area-inset-bottom))] text-zinc-100 lg:pb-0">
       <main>
         <section id="hero" className="relative lg:min-h-[640px]">
           <div className="hero-rise relative z-10 mx-auto flex min-h-0 max-w-5xl flex-col justify-center px-6 py-10 sm:px-10 lg:min-h-[640px] lg:max-w-none lg:py-16 lg:pl-[max(2.5rem,calc((100vw-64rem)/2+2.5rem))] lg:pr-0">
@@ -106,7 +106,7 @@ export default function Home() {
 
         <HomeDetails />
 
-        <TrackedLink location="footer" className={`mt-10 ${primaryLinkClass}`}>
+        <TrackedLink id="final-cta" location="footer" className={`mt-10 ${primaryLinkClass}`}>
           Create your letter
         </TrackedLink>
         </div>

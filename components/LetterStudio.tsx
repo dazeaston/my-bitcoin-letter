@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import NextSteps from "@/components/NextSteps";
 import {
   LETTER_KEEPS,
@@ -62,12 +62,23 @@ export default function LetterStudio({
   const [pane, setPane] = useState<"choices" | "preview">("choices");
   const [showNext, setShowNext] = useState(false);
   const [flash, setFlash] = useState(false);
+  const [footerInView, setFooterInView] = useState(false);
   const seen = useRef(new Set<string>());
   const reasons = getRecommendationReasons(answers);
   const note = jurisdictionNote(jurisdiction);
   const shamirNote = getShamirFallbackNote(answers, recommendPath(answers));
   const letter = buildLetter(template, choices, { jurisdiction, checklist, answers });
   const needChildPick = needsChildRecipientPick(answers, choices.recipient);
+
+  useEffect(() => {
+    const footer = document.getElementById("site-footer");
+    if (!footer) return;
+    const observer = new IntersectionObserver(([entry]) => setFooterInView(entry.isIntersecting), {
+      threshold: 0,
+    });
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
   const recipientOptions = recipientOptionsForAnswers(answers);
 
   function choose<K extends keyof LetterChoices>(key: K, value: LetterChoices[K]) {
@@ -115,9 +126,15 @@ export default function LetterStudio({
       ? undefined
       : "Tick the acknowledgement before you download or print.";
 
+  const floatingVisible = !footerInView;
+
   return (
-    <div className="pb-36 lg:pb-0">
-      <div className="no-print fixed inset-x-0 bottom-0 z-30 border-t border-zinc-800 bg-[#0c0c0c]/95 p-3 lg:inset-x-auto lg:bottom-auto lg:right-6 lg:top-4 lg:w-72 lg:rounded-2xl lg:border">
+    <div className="pb-[calc(11rem+env(safe-area-inset-bottom))] lg:pb-0">
+      <div
+        className={`no-print fixed inset-x-0 bottom-0 z-30 border-t border-zinc-800 bg-[#0c0c0c]/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-opacity duration-200 motion-reduce:transition-none lg:inset-x-auto lg:bottom-auto lg:right-6 lg:top-4 lg:w-72 lg:rounded-2xl lg:border lg:pb-3 lg:opacity-100 ${
+          floatingVisible ? "opacity-100" : "pointer-events-none opacity-0 lg:pointer-events-auto lg:opacity-100"
+        }`}
+      >
         <div className="flex flex-col gap-2">
           <button type="button" className={primaryButtonClass} disabled={disabled} title={hint} onClick={() => download(false)}>
             {status === "working" ? "Preparing Word document..." : "Download Word"}

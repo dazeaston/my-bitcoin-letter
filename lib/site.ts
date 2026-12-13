@@ -5,6 +5,10 @@ export const SITE_URL = "https://mybitcoinletter.com";
 
 export const SITE_NAME = "My Bitcoin Letter";
 
+/** Closing line for the heir's letter — official site anti-scam notice. */
+export const LETTER_OFFICIAL_SITE_LINE =
+  "This letter was made with mybitcoinletter.com. That site never asks for seed words, PINs or passphrases, and nobody from it will ever contact you.";
+
 /** Public GitHub repository for source review. */
 export const SOURCE_CODE_URL = "https://github.com/dazeaston/my-bitcoin-letter";
 

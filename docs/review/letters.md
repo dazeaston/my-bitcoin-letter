@@ -1,6 +1,6 @@
 # Review letters
 
-Generated from `buildLetter` after the remaining Bitcoiner review fixes.
+Generated from `buildLetter` with the official-site anti-scam line.
 
 ## 1. Trezor, 12/24 words, spouse, can follow, keep simple, metal, one person
 
@@ -94,6 +94,8 @@ After the Bitcoin has been moved to a new wallet, reset the old device to factor
 If you need help restoring the wallet, only work with someone you already know and trust, or with the official support channels of the hardware wallet manufacturer (Trezor).
 
 Never give anyone your seed words, PIN, or metal plate — not a Bitcoin advisor, not a family friend who "knows about crypto," and not anyone who contacts you. Anyone who has the seed words can take the Bitcoin. They do not need the device or the PIN. A legitimate person can guide you through the official restore steps without ever seeing the words themselves.
+
+This letter was made with mybitcoinletter.com. That site never asks for seed words, PINs or passphrases, and nobody from it will ever contact you.
 
 #### Self-review checklist
 
@@ -217,6 +219,8 @@ If you need help restoring the wallet, only work with someone you already know a
 
 Never give anyone your seed words, PIN, or metal plate — not a Bitcoin advisor, not a family friend who "knows about crypto," and not anyone who contacts you. Anyone who has the seed words can take the Bitcoin. They do not need the device or the PIN. A legitimate person can guide you through the official restore steps without ever seeing the words themselves.
 
+This letter was made with mybitcoinletter.com. That site never asks for seed words, PINs or passphrases, and nobody from it will ever contact you.
+
 #### Self-review checklist
 
 # Self-review checklist
@@ -336,6 +340,8 @@ After the Bitcoin has been moved to a new wallet, reset the old device to factor
 If you need help restoring the wallet, only work with someone you already know and trust, or with the official support channels of the hardware wallet manufacturer.
 
 Never give anyone your seed words, PIN, passphrase, or metal plate — not a Bitcoin advisor, not a family friend who "knows about crypto," and not anyone who contacts you. Anyone who has both the seed words and the passphrase can take the Bitcoin. They do not need the device or the PIN. A legitimate person can guide you through the official restore steps without ever seeing the words themselves.
+
+This letter was made with mybitcoinletter.com. That site never asks for seed words, PINs or passphrases, and nobody from it will ever contact you.
 
 Note B (kept with the passphrase by the second person):
 
@@ -463,6 +469,8 @@ After the Bitcoin has been moved to a new wallet, reset the old device to factor
 If you need help restoring the wallet, only work with someone you already know and trust, or with the official support channels of the hardware wallet manufacturer.
 
 Never give anyone your seed words, PIN, passphrase, or metal plate — not a Bitcoin advisor, not a family friend who "knows about crypto," and not anyone who contacts you. Anyone who has both the seed words and the passphrase can take the Bitcoin. They do not need the device or the PIN. A legitimate person can guide you through the official restore steps without ever seeing the words themselves.
+
+This letter was made with mybitcoinletter.com. That site never asks for seed words, PINs or passphrases, and nobody from it will ever contact you.
 
 Note B (kept with the passphrase by the second person):
 
@@ -593,6 +601,8 @@ If a share is missing and you still have enough of the others, you can continue.
 If you need help restoring the wallet, only work with someone you already know and trust, or with the official support channels of the hardware wallet manufacturer (Trezor).
 
 Never give anyone your seed words, PIN, shares, or metal plate — not a Bitcoin advisor, not a family friend who "knows about crypto," and not anyone who contacts you. Anyone who collects enough shares can take the Bitcoin. They do not need the device or the PIN. A legitimate person can guide you through the official restore steps without ever seeing the words themselves.
+
+This letter was made with mybitcoinletter.com. That site never asks for seed words, PINs or passphrases, and nobody from it will ever contact you.
 
 Share-holder notes (give each person only their own note, with their share written on it by hand):
 
@@ -740,6 +750,8 @@ After the Bitcoin has been moved to a new wallet, reset the old device to factor
 If you need help restoring the wallet, only work with someone you already know and trust, or with the official support channels of the hardware wallet manufacturer (Trezor or BitBox, as examples).
 
 Never give anyone your seed words, PIN, or paper backup — not a Bitcoin advisor, not a family friend who "knows about crypto," and not anyone who contacts you. Anyone who has the seed words can take the Bitcoin. They do not need the device or the PIN. A legitimate person can guide you through the official restore steps without ever seeing the words themselves.
+
+This letter was made with mybitcoinletter.com. That site never asks for seed words, PINs or passphrases, and nobody from it will ever contact you.
 
 #### Self-review checklist
 

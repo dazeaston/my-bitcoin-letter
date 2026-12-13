@@ -54,6 +54,11 @@ const questions = [
       "Yes, for the coins you hold yourself. This letter is about self-custody. Coins left on an exchange are held by that company, and your family would follow that company’s own process for the account. The letter does not cover those exchange balances.",
   },
   {
+    question: "How do I know I'm on the real site?",
+    answer:
+      "The only official address is mybitcoinletter.com. Check the address bar before you start. This site never asks you to type seed words, PINs or passphrases, and nobody connected to it will ever message you first. If a copy of this site asks for any of those, close it and report it on GitHub.",
+  },
+  {
     question: "How can I check this tool doesn't send my data?",
     answer:
       "The page can build the letter after it has loaded, even if you turn wifi off. Names, backup places and other private details are blank lines you write by hand. They are not typed into the site. We count anonymous page visits, which planner step people reach, and which type of letter was suggested. We never record your answers or anything you'd write by hand.",

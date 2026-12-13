@@ -30,6 +30,7 @@ const sections: { title: string; icon: typeof Users; body: ReactNode }[] = [
     icon: Shield,
     body: (
       <ul className="list-disc space-y-2 pl-5">
+        <li>The only official site is mybitcoinletter.com. It will never ask you to type your seed words, PIN or passphrase. If any site, message or person does, it is a scam.</li>
         <li>No sign-up and no personal data collected.</li>
         <li>You never type names, locations, seed words or PINs into this site. Those are written by hand on paper.</li>
         <li>We count anonymous page visits and button clicks to improve the tool.</li>
@@ -131,7 +132,7 @@ export default function HomeDetails() {
             </div>
           </div>
           <p className="mt-4 leading-7 text-zinc-300">
-            I&apos;ve spent my career in investment management and custody operations, where moving assets safely from one person to another is the whole job. Bitcoin held in self-custody has no custodian to call when someone dies, so I built this to help families find it and recover it safely.
+            I&apos;ve spent my career in investment management, custody operations and fintech, including co-creating Castellum, a custody platform, where moving assets safely from one person to another is the whole job. Bitcoin held in self-custody has no custodian to call when someone dies, so I built this to help families find it and recover it safely.
           </p>
           <p className="mt-3 leading-7 text-zinc-300">
             I&apos;m the founder of{" "}

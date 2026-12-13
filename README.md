@@ -49,4 +49,5 @@ This project is **educational only**. It is not legal, tax or financial advice. 
 
 ## Rights
 
-All rights reserved. The source is published so anyone can review how the tool works.
+© 2026 Darren Easton. All rights reserved.
+The source is published so anyone can review how the tool works.
