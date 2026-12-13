@@ -86,6 +86,42 @@ describe("Shamir path", () => {
     expect(notes).toContain("give it only to");
   });
 
+  it("requires Trezor restore wording for 20-word backups", () => {
+    const document = buildLetter(template("uk", "path1"), { ...DEFAULT_CHOICES, wallet: "Trezor" }, {
+      jurisdiction: "england-wales",
+      checklist: "- Check.",
+      answers: {
+        hardwareWallet: "Trezor",
+        backupWords: "20 words (one card)",
+      },
+    });
+    const body = paragraphText(document);
+    expect(body).toContain("Restore it on a");
+    expect(body).toContain("Trezor");
+    expect(body).toContain("Other brands may not accept this backup");
+    expect(body).toContain("My backup has 20 words");
+    expect(body).toContain("I use a passphrase:");
+  });
+
+  it("tells people without a wallet yet to match the make they set up", () => {
+    const document = buildLetter(template("uk", "path1"), { ...DEFAULT_CHOICES, wallet: "I don't use one yet" }, {
+      jurisdiction: "england-wales",
+      checklist: "- Check.",
+      answers: {
+        hardwareWallet: "I don't use one yet",
+        backupWords: "Not sure",
+      },
+    });
+    const body = paragraphText(document);
+    expect(body).toContain("same make");
+    expect(body).toContain(
+      "Come back and make your letter after you've set up your wallet, so it matches your backup.",
+    );
+    expect(body).toContain(
+      "Check how many words your backup has before you rely on this letter. It decides which device your family can use.",
+    );
+  });
+
   it("never recommends Shamir for Ledger or a non-technical heir", () => {
     expect(
       recommendPath({

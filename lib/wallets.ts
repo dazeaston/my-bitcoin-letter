@@ -65,12 +65,5 @@ export function substituteWallet(markdown: string, label: string | undefined): s
     .split(SUPPORT_PAIR)
     .join(support);
 
-  if (!label || label === NO_HARDWARE_WALLET) {
-    const needle = "directly from the manufacturer's website";
-    next = next.replace(
-      needle,
-      `${needle} (Trezor and BitBox02 are examples, not requirements)`,
-    );
-  }
   return next;
 }

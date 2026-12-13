@@ -54,6 +54,17 @@ export function buildSteps(jurisdiction: Jurisdiction | null): PlannerStep[] {
       options: WALLET_OPTIONS.map((item) => option(item.label)),
     },
     {
+      id: "backupWords",
+      prompt: "How many words is your backup?",
+      help: "This only decides which device your family can restore on. Nothing is stored or sent.",
+      options: [
+        "12 or 24 words",
+        "20 words (one card)",
+        "Several 20-word cards (shares)",
+        "Not sure",
+      ].map(option),
+    },
+    {
       id: "heir",
       prompt: `Who is the main person you want to be able to recover the ${ASSET_NAME}?`,
       options: [

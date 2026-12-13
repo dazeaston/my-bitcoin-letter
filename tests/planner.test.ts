@@ -79,14 +79,12 @@ describe("recommendPath", () => {
 });
 
 describe("letter wording", () => {
-  it("inserts the chosen wallet and keeps an example when there is no wallet yet", () => {
+  it("inserts the chosen wallet without treating brands as interchangeable", () => {
     expect(substituteWallet("Use a Trezor (Safe 3 or Safe 5) or a BitBox02.", "Ledger")).toContain("Ledger");
     expect(substituteWallet("Use a Trezor (Safe 3 or Safe 5) or a BitBox02.", "Ledger")).not.toContain("http");
-    expect(substituteWallet(letter, "I don't use one yet")).toContain(
-      "directly from the manufacturer's website (Trezor and BitBox02 are examples, not requirements)",
-    );
+    expect(substituteWallet(letter, "I don't use one yet")).not.toContain("examples, not requirements");
     expect(substituteWallet(letter, "Trezor")).not.toContain("examples, not requirements");
-    expect(substituteWallet(letter, "Other")).toContain("same make");
+    expect(substituteWallet("Use a Trezor (Safe 3 or Safe 5) or a BitBox02.", "Other")).toContain("same make");
   });
 
   it("keeps England & Wales will wording and marks the other UK jurisdictions", () => {
@@ -266,18 +264,16 @@ describe("recommendation reasons and reminder", () => {
     expect(getRecommendationReasons({})).toEqual([]);
   });
 
-  it("names each chosen wallet and leaves the example wording for people without one", () => {
+  it("names each chosen wallet without treating brands as interchangeable", () => {
+    const sample = "Use a Trezor (Safe 3 or Safe 5) or a BitBox02. Support (Trezor or BitBox).";
     for (const wallet of WALLET_OPTIONS) {
-      const text = substituteWallet(letter, wallet.label);
-      if (wallet.label === "I don't use one yet") {
-        expect(text).toContain("examples, not requirements");
-      } else if (wallet.label === "Other") {
+      const text = substituteWallet(sample, wallet.label);
+      expect(text).not.toContain("examples, not requirements");
+      if (wallet.label === "Other") {
         expect(text).toContain("same make");
-        expect(text).not.toContain("examples, not requirements");
         expect(text).not.toContain("http");
-      } else {
+      } else if (wallet.label !== "I don't use one yet") {
         expect(text).toContain(wallet.label);
-        expect(text).not.toContain("examples, not requirements");
         expect(text).not.toContain("http");
       }
     }
@@ -299,7 +295,7 @@ describe("recommendation reasons and reminder", () => {
     expect(text.toLowerCase()).not.toContain("second person");
   });
 
-  it("answers all 13 steps and keeps those answers for the result", () => {
+  it("answers all planner steps and keeps those answers for the result", () => {
     const values = [
       "Yes",
       "Yes",
@@ -307,6 +303,7 @@ describe("recommendation reasons and reminder", () => {
       "england-wales",
       "0.1 – 1 BTC",
       "Trezor",
+      "12 or 24 words",
       "Spouse / partner",
       "Can follow clear written instructions",
       "Yes",
@@ -323,9 +320,9 @@ describe("recommendation reasons and reminder", () => {
       expect(result.blocked).toBeNull();
       session = result.session;
     }
-    expect(values).toHaveLength(13);
+    expect(values).toHaveLength(14);
     expect(session.finished).toBe(true);
-    expect(session.step).toBe(12);
+    expect(session.step).toBe(13);
     expect(session.answers.hardwareWallet).toBe("Trezor");
     expect(session.answers.othersInvolved).toBe("No, just one person");
     expect(session.answers.holdings).toBe("0.1 – 1 BTC");

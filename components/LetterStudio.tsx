@@ -64,7 +64,7 @@ export default function LetterStudio({
   const reasons = getRecommendationReasons(answers);
   const note = jurisdictionNote(jurisdiction);
   const shamirNote = getShamirFallbackNote(answers, recommendPath(answers));
-  const letter = buildLetter(template, choices, { jurisdiction, checklist });
+  const letter = buildLetter(template, choices, { jurisdiction, checklist, answers });
 
   function choose<K extends keyof LetterChoices>(key: K, value: LetterChoices[K]) {
     setChoices((current) => ({ ...current, [key]: value }));
@@ -80,7 +80,9 @@ export default function LetterStudio({
     setStatus("working");
     try {
       const { buildLetterDocx } = await import("@/lib/buildLetterDoc");
-      const document = blank ? buildLetter(template, choices, { jurisdiction, checklist, blank: true }) : letter;
+      const document = blank
+        ? buildLetter(template, choices, { jurisdiction, checklist, blank: true, answers })
+        : letter;
       saveFile(await buildLetterDocx(document), blank ? BLANK_FILENAME : LETTER_FILENAME);
       track("export", { format: blank ? "docx_blank" : "docx" });
       setStatus("ready");

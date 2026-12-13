@@ -14,9 +14,9 @@ Write two notes. The sealed letter (Note A) never contains the passphrase. The p
 
 Note A (the sealed letter for the heir), stored at [Location of sealed letter]:
 
-My name is [Your full name]. This letter is for [Name of trusted person]. The Bitcoin needs the metal seed and a separate passphrase. The passphrase is not written here. The metal seed plate is stored at [Location of metal seed backup]. Ask [Name of second person] for the passphrase, in person, after my death. Do not ask them where they keep it. The wallet is a [Wallet type]. Buy a new one only from the manufacturer's own website, not from a shop or an online marketplace.
+My name is [Your full name]. This letter is for [Name of trusted person]. The Bitcoin needs the metal seed and a separate passphrase. The passphrase is not written here. The metal seed plate is stored at [Location of metal seed backup]. Ask [Name of second person] for the passphrase, in person, after my death. Do not ask them where they keep it. The wallet is a [Wallet type]. Buy a new one only from the manufacturer's own website, not from a shop or an online marketplace. My backup has [[blank:how many backup words]].
 
-Buy a new device of the same make, directly from the manufacturer's website. Restore the wallet with the seed words. Then enter the passphrase exactly as written: capital letters, spaces and spelling must match. If you get it even slightly wrong, the wallet will open but show **zero**, with no error message. If you see zero, do not send anything. Stop and check the passphrase. Do not photograph the plate, and do not type the words into a website or an email.
+After my death, [[restore-device-instruction]]. Restore the wallet with the seed words. Then enter the passphrase exactly as written: capital letters, spaces and spelling must match. If you get it even slightly wrong, the wallet will open but show **zero**, with no error message. If you see zero, do not send anything. Stop and check the passphrase. Do not photograph the plate, and do not type the words into a website or an email.
 
 If you do not use the original hardware wallet, destroy it (for example by drilling through it or breaking it) so it cannot be used later by anyone who finds it.
 

@@ -14,9 +14,9 @@ Complete the blank lines by hand after printing. Do not add the seed words, the 
 
 My name is [Your full name]. I hold Bitcoin in self-custody. This letter is for [Name of trusted person]. It is not the backup itself.
 
-The recovery words are stamped on a metal plate. That plate is stored at [Location of metal seed backup]. This letter is stored at [Location of sealed letter]. The wallet is a [Wallet type]. Use a Trezor (Safe 3 or Safe 5) or a BitBox02. Buy it only from the manufacturer's own website, not from a shop or an online marketplace. The PIN is not written in this document.
+The recovery words are stamped on a metal plate. That plate is stored at [Location of metal seed backup]. This letter is stored at [Location of sealed letter]. The wallet is a [Wallet type]. Buy a new one only from the manufacturer's own website, not from a shop or an online marketplace. My backup has [[blank:how many backup words]]. I use a passphrase: ☐ Yes ☐ No. The PIN is not written in this document.
 
-After my death, buy a new Trezor (Safe 3 or Safe 5) or BitBox02 directly from the manufacturer's website. In a quiet place, restore the wallet onto that new device using the words on the metal plate. Follow the manufacturer's own restore steps. Check that the Bitcoin is there. Do not photograph the plate, and do not type the words into a website or an email.
+After my death, [[restore-device-instruction]]. In a quiet place, restore the wallet onto that new device using the words on the metal plate. Follow the manufacturer's own restore steps. Check that the Bitcoin is there. Do not photograph the plate, and do not type the words into a website or an email.
 
 If you do not use the original hardware wallet, destroy it (for example by drilling through it or breaking it) so it cannot be used later by anyone who finds it.
 
@@ -44,7 +44,7 @@ Tell [Name of trusted person], or your executor, that this letter exists and whe
 
 ## Checklist
 
-- Use a Trezor (Safe 3 or Safe 5) or a BitBox02. Buy it only from the manufacturer's website.
+- Buy the hardware wallet only from the manufacturer's website.
 - Buy or use a metal backup made for seed words, not ordinary paper.
 - Stamp or engrave every seed word, in order, and check the spelling twice.
 - Store the plate at [Location of metal seed backup], where only you can reach it while you are alive.

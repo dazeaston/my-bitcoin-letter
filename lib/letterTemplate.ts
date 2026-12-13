@@ -6,6 +6,8 @@ import {
   type LetterChoices,
 } from "@/lib/letterChoices";
 import { applyJurisdiction, type Jurisdiction } from "@/lib/jurisdictions";
+import { applyPlannerLetterRules, ownerNotesFromAnswers } from "@/lib/letterRules";
+import type { Answers } from "@/lib/pathLogic";
 import { substituteWallet, walletFieldValue, walletHost } from "@/lib/wallets";
 
 export type HandwriteBlock = {
@@ -59,7 +61,7 @@ const DETAIL_MARK = "second new hardware wallet";
 export function buildLetter(
   template: string,
   choices: LetterChoices,
-  context: { jurisdiction: Jurisdiction; checklist: string; blank?: boolean },
+  context: { jurisdiction: Jurisdiction; checklist: string; blank?: boolean; answers?: Answers },
 ): LetterDocument {
   const recipient = context.blank ? NEUTRAL_RECIPIENT : recipientPhrase(choices.recipient);
   const writer = context.blank ? "the person you trust" : recipientPhrase(choices.recipient, "writer");
@@ -68,7 +70,9 @@ export function buildLetter(
     ? "Decide who should be told that this letter exists."
     : whoKnowsSentence(choices.whoKnows);
   const walletName = walletFieldValue(choices.wallet);
-  const walletSentence = walletName ? `The wallet is a ${walletName}.` : "";
+  const walletSentence = walletName
+    ? `The wallet is a ${walletName}.`
+    : "The make of the wallet is written here: [[blank:the make of hardware wallet I set up]].";
 
   let markdown = substituteWallet(applyJurisdiction(template, context.jurisdiction), choices.wallet);
   markdown = voiceForTrustedPerson(markdown, recipient, writer);
@@ -180,6 +184,8 @@ export function buildLetter(
     )
     .replaceAll("[Any other relevant details]", "");
 
+  markdown = applyPlannerLetterRules(markdown, context.answers);
+
   const host = walletHost(choices.wallet);
   let checklist = context.checklist;
   if (host) {
@@ -199,11 +205,16 @@ export function buildLetter(
   const parsed = parseLetter(markdown);
   const title = parsed.find((block) => block.type === "h1")?.text ?? "Bitcoin inheritance letter";
   const sections = toSections(parsed);
+  const choiceNotes = [
+    knows,
+    keep,
+    ...ownerNotesFromAnswers(context.blank ? undefined : context.answers),
+  ].filter((line) => line.trim());
   sections.unshift({
     id: "choices",
     title: "Based on your choices",
     part: "notes",
-    nodes: [knows, keep].filter((line) => line.trim()).map((text) => ({ type: "p", parts: splitParts(text) })),
+    nodes: choiceNotes.map((text) => ({ type: "p", parts: splitParts(text) })),
   });
   sections.push({
     id: "handwrite",
