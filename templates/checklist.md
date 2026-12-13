@@ -19,5 +19,5 @@ Work through this list after you have filled in your letter. Tick a point only w
 
 ## After recovery
 
-- If the original device is not used, it will be destroyed.
+- After the Bitcoin has been moved, the old device will be reset to factory settings.
 - The plan is to move the funds to a new seed controlled only by the heir after recovery.
