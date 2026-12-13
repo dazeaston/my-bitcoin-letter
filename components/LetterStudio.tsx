@@ -4,20 +4,23 @@ import Link from "next/link";
 import { useRef, useState, type ReactNode } from "react";
 import NextSteps from "@/components/NextSteps";
 import {
-  DEFAULT_CHOICES,
   LETTER_KEEPS,
-  RECIPIENTS,
   TONES,
   WALLET_CHOICES,
   WHO_KNOWS,
   type LetterChoices,
+  type RecipientId,
 } from "@/lib/letterChoices";
+import {
+  initialLetterChoices,
+  needsChildRecipientPick,
+  recipientOptionsForAnswers,
+} from "@/lib/initialLetterChoices";
 import { buildLetter, type InlinePart, type LetterDocument, type LetterNode } from "@/lib/letterTemplate";
 import { jurisdictionNote, type Jurisdiction } from "@/lib/jurisdictions";
 import { getRecommendationReasons } from "@/lib/reasons";
 import { track } from "@/lib/track";
 import { getShamirFallbackNote, recommendPath, type Answers } from "@/lib/pathLogic";
-import { NO_HARDWARE_WALLET } from "@/lib/wallets";
 import { primaryButtonClass, secondaryButtonClass, textLinkClass } from "@/lib/ui";
 
 const LETTER_FILENAME = "bitcoin-letter-of-instruction.docx";
@@ -51,10 +54,7 @@ export default function LetterStudio({
   title: string;
   onBack: () => void;
 }) {
-  const [choices, setChoices] = useState<LetterChoices>(() => ({
-    ...DEFAULT_CHOICES,
-    wallet: walletLabel && WALLET_CHOICES.includes(walletLabel) ? walletLabel : NO_HARDWARE_WALLET,
-  }));
+  const [choices, setChoices] = useState<LetterChoices>(() => initialLetterChoices(answers, walletLabel));
   const [acknowledged, setAcknowledged] = useState(false);
   const [status, setStatus] = useState<"idle" | "working" | "ready" | "error" | "print">("idle");
   const [pane, setPane] = useState<"choices" | "preview">("choices");
@@ -65,6 +65,8 @@ export default function LetterStudio({
   const note = jurisdictionNote(jurisdiction);
   const shamirNote = getShamirFallbackNote(answers, recommendPath(answers));
   const letter = buildLetter(template, choices, { jurisdiction, checklist, answers });
+  const needChildPick = needsChildRecipientPick(answers, choices.recipient);
+  const recipientOptions = recipientOptionsForAnswers(answers);
 
   function choose<K extends keyof LetterChoices>(key: K, value: LetterChoices[K]) {
     setChoices((current) => ({ ...current, [key]: value }));
@@ -104,8 +106,12 @@ export default function LetterStudio({
     window.setTimeout(() => document.getElementById("next-steps")?.scrollIntoView({ behavior: "smooth" }), 50);
   }
 
-  const disabled = !acknowledged || status === "working";
-  const hint = acknowledged ? undefined : "Tick the acknowledgement before you download or print.";
+  const disabled = !acknowledged || status === "working" || needChildPick;
+  const hint = needChildPick
+    ? "Choose My son or My daughter before you download or print."
+    : acknowledged
+      ? undefined
+      : "Tick the acknowledgement before you download or print.";
 
   return (
     <div className="pb-36 lg:pb-0">
@@ -168,7 +174,16 @@ export default function LetterStudio({
       <div className="mt-4 grid gap-6 lg:grid-cols-2">
         <form className={`no-print flex flex-col gap-5 rounded-2xl border border-zinc-700 bg-zinc-900 p-5 ${pane === "preview" ? "hidden lg:block" : ""}`}>
           <h3 className="text-lg font-semibold text-zinc-50">Tailor your letter</h3>
-          <ChoiceGroup legend="Who is the letter for?" name="recipient" value={choices.recipient} options={RECIPIENTS.map((item) => ({ value: item.id, label: item.label }))} onChange={(value) => choose("recipient", value)} />
+          <ChoiceGroup
+            legend="Who is the letter for?"
+            name="recipient"
+            value={choices.recipient ?? ""}
+            options={recipientOptions.map((item) => ({ value: item.id, label: item.label }))}
+            onChange={(value) => choose("recipient", value as RecipientId)}
+          />
+          {needChildPick ? (
+            <p className="text-sm leading-6 text-amber-200">Tap My son or My daughter so the letter names the right person.</p>
+          ) : null}
           <ChoiceGroup legend="Hardware wallet" name="wallet" value={choices.wallet} options={WALLET_CHOICES.map((label) => ({ value: label, label }))} onChange={(value) => choose("wallet", value)} />
           <ChoiceGroup legend="Where the sealed letter will be kept" name="letterKeep" value={choices.letterKeep} options={LETTER_KEEPS.map((item) => ({ value: item.id, label: item.label }))} onChange={(value) => choose("letterKeep", value)} />
           <ChoiceGroup legend="Who else knows the letter exists" name="whoKnows" value={choices.whoKnows} options={WHO_KNOWS.map((item) => ({ value: item.id, label: item.label }))} onChange={(value) => choose("whoKnows", value)} />

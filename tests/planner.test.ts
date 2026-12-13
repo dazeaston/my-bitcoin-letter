@@ -39,6 +39,18 @@ describe("recommendPath", () => {
     ).toBe("path1");
   });
 
+  it("never overrides keep it as simple as possible", () => {
+    expect(
+      recommendPath({
+        holdings: "More than 5 BTC",
+        setupPreference: "Keep it as simple as possible",
+        othersInvolved: "Yes, a second person",
+        hardwareWallet: "BitBox02",
+        comfort: "Comfortable with apps and computers",
+      }),
+    ).toBe("path1");
+  });
+
   it("uses the passphrase path when they want a stronger setup and a second person", () => {
     expect(
       recommendPath({

@@ -4,6 +4,12 @@ import { describe, expect, it } from "vitest";
 import { buildLetter, paragraphText } from "@/lib/letterTemplate";
 import { DEFAULT_CHOICES } from "@/lib/letterChoices";
 import { recommendPath } from "@/lib/pathLogic";
+import {
+  initialLetterChoices,
+  needsChildRecipientPick,
+  recipientFromHeir,
+} from "@/lib/initialLetterChoices";
+import { reasonsMatchPath } from "@/lib/reasons";
 
 function template(region: "uk" | "us", pathId: "path1" | "path2" | "path3") {
   return readFileSync(path.join(process.cwd(), "templates", region, `${pathId}.md`), "utf8");
@@ -141,6 +147,62 @@ describe("Shamir path", () => {
         othersInvolved: "Yes, a second person",
       }),
     ).not.toBe("path3");
+  });
+});
+
+describe("planner answers that shape the letter", () => {
+  it("maps heir answers onto the right recipient defaults", () => {
+    expect(recipientFromHeir("Spouse / partner")).toBe("partner");
+    expect(recipientFromHeir("Adult child")).toBeNull();
+    expect(recipientFromHeir("Other trusted family member")).toBe("another");
+    expect(recipientFromHeir("Lawyer / Solicitor / professional executor")).toBe("executor");
+    expect(recipientFromHeir("Solicitor / professional executor")).toBe("executor");
+    const adult = initialLetterChoices({ heir: "Adult child" }, "Trezor");
+    expect(needsChildRecipientPick({ heir: "Adult child" }, adult.recipient)).toBe(true);
+    expect(needsChildRecipientPick({ heir: "Adult child" }, "son")).toBe(false);
+  });
+
+  it("uses paper wording when they prefer paper for now", () => {
+    const document = buildLetter(template("uk", "path1"), { ...DEFAULT_CHOICES, wallet: "Trezor" }, {
+      jurisdiction: "england-wales",
+      checklist: "- Check.",
+      answers: {
+        metalBackup: "Prefer paper for now",
+        hardwareWallet: "Trezor",
+        backupWords: "12 or 24 words",
+      },
+    });
+    const body = paragraphText(document);
+    expect(body).toContain("written on paper");
+    expect(body).not.toContain("stamped on a metal plate");
+    expect(body).toContain("Paper can burn or fade");
+  });
+
+  it("reflects include my solicitor in the letter and who-knows default", () => {
+    const choices = initialLetterChoices(
+      { heir: "Spouse / partner", othersInvolved: "Yes, include my solicitor" },
+      "Ledger",
+    );
+    expect(choices.whoKnows).toBe("solicitor");
+    const document = buildLetter(template("uk", "path1"), choices, {
+      jurisdiction: "england-wales",
+      checklist: "- Check.",
+      answers: { othersInvolved: "Yes, include my solicitor", hardwareWallet: "Ledger", backupWords: "12 or 24 words" },
+    });
+    expect(paragraphText(document)).toContain("My solicitor,");
+    expect(paragraphText(document)).toContain("knows this letter exists");
+  });
+
+  it("keeps Why this fits bullets honest for Shamir", () => {
+    const answers = {
+      holdings: "1 – 5 BTC",
+      setupPreference: "Open to a Shamir backup (Trezor)",
+      hardwareWallet: "Trezor",
+      comfort: "Not technical at all",
+      othersInvolved: "Yes, a second person",
+    };
+    expect(recommendPath(answers)).not.toBe("path3");
+    expect(reasonsMatchPath({ ...answers, comfort: "Comfortable with apps and computers" })).toBe(true);
   });
 });
 

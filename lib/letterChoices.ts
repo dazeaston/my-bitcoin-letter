@@ -6,7 +6,8 @@ export type WhoKnowsId = "nobody" | "executor" | "solicitor" | "recipient";
 export type ToneId = "plain" | "detailed";
 
 export type LetterChoices = {
-  recipient: RecipientId;
+  /** Null until the user taps a recipient (required for Adult child). */
+  recipient: RecipientId | null;
   wallet: string;
   letterKeep: LetterKeepId;
   whoKnows: WhoKnowsId;
@@ -61,7 +62,8 @@ export const TONES: readonly { id: ToneId; label: string }[] = [
 
 export const WALLET_CHOICES = WALLET_OPTIONS.map((option) => option.label);
 
-export function recipientPhrase(id: RecipientId, voice: "heir" | "writer" = "heir"): string {
+export function recipientPhrase(id: RecipientId | null, voice: "heir" | "writer" = "heir"): string {
+  if (!id) return voice === "heir" ? "the person I trust" : "the person you trust";
   const phrase = RECIPIENTS.find((item) => item.id === id)?.phrase ?? "the person I trust";
   if (voice === "heir") return phrase;
   if (phrase === "the person I trust") return "the person you trust";

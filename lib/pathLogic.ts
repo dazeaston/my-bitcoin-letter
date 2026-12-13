@@ -22,11 +22,9 @@ function wantsShamir(answers: Answers): boolean {
 /**
  * Pick a recovery path from questionnaire answers.
  *
+ * path1 wins whenever they asked to keep it as simple as possible.
  * path3: open to Shamir, already on Trezor, and the heir is at least able to follow instructions.
- * path2: a second person or a solicitor/lawyer, 1 BTC or more, or they wanted Shamir but
- *        cannot use it (wrong wallet / non-technical heir) and still want a second person.
- * path1: they asked to keep it as simple as possible, under 1 BTC, or Shamir was requested
- *        without a second person and without a Trezor-ready setup.
+ * path2: a second person or solicitor/lawyer, 1 BTC or more, or Shamir requested without a Trezor-ready setup.
  */
 export function recommendPath(answers: Answers): PathId {
   const holdings = answers.holdings ?? "";
@@ -41,6 +39,10 @@ export function recommendPath(answers: Answers): PathId {
     answers.othersInvolved === "Yes, include my solicitor" ||
     answers.othersInvolved === "Yes, include my lawyer";
 
+  if (wantsSimplest) {
+    return "path1";
+  }
+
   if (openToShamir && isTrezor && !nonTechnical) {
     return "path3";
   }
@@ -49,15 +51,11 @@ export function recommendPath(answers: Answers): PathId {
     return wantsAnotherPerson ? "path2" : "path1";
   }
 
-  if (underOneBtc && nonTechnical && wantsSimplest) {
-    return "path1";
-  }
-
   if (onePlusBtc || wantsAnotherPerson) {
     return "path2";
   }
 
-  if (wantsSimplest || underOneBtc) {
+  if (underOneBtc) {
     return "path1";
   }
 
