@@ -148,15 +148,8 @@ describe("letter wording", () => {
     expect(paragraphText(detailed)).toContain("second new hardware wallet");
     expect(paragraphText(plain)).toContain("second new hardware wallet");
     expect(paragraphText(plain)).toContain("Write down the new seed and keep it safe");
-    const labels = coldcard.sections.flatMap((section) => section.nodes).filter((node) => node.type === "handwrite").map((node) => node.type === "handwrite" ? node.label : "");
-    expect(labels).toEqual([
-      "My full name",
-      "Full name of the person this letter is for",
-      "Where the metal backup is kept",
-      "Where this letter is kept",
-      "Anything else they should know",
-      "Signature and date",
-    ]);
+    expect(coldcard.sections.some((section) => section.id === "handwrite")).toBe(false);
+    expect(paragraphText(coldcard)).toContain("The metal plate is stored here:");
     expect(paragraphText(coldcard)).not.toContain("[Your full name]");
     const body = paragraphText(coldcard);
     expect(body).not.toContain("written by hand");

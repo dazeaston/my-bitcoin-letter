@@ -45,6 +45,7 @@ export default function LetterStudio({
   answers,
   title,
   onBack,
+  onStartAgain,
 }: {
   template: string;
   checklist: string;
@@ -53,6 +54,7 @@ export default function LetterStudio({
   answers: Answers;
   title: string;
   onBack: () => void;
+  onStartAgain: () => void;
 }) {
   const [choices, setChoices] = useState<LetterChoices>(() => initialLetterChoices(answers, walletLabel));
   const [acknowledged, setAcknowledged] = useState(false);
@@ -226,7 +228,14 @@ export default function LetterStudio({
         <input type="checkbox" className="mt-1 size-4 accent-[#f7931a]" checked={acknowledged} onChange={(event) => setAcknowledged(event.target.checked)} />
         I understand this is educational guidance, not legal, financial or tax advice.
       </label>
-      <button type="button" onClick={onBack} className={`no-print mt-4 ${secondaryButtonClass}`}>Back</button>
+      <div className="no-print mt-4 flex flex-wrap gap-3">
+        <button type="button" onClick={onBack} className={secondaryButtonClass}>
+          Back
+        </button>
+        <button type="button" onClick={onStartAgain} className={textLinkClass}>
+          Start again
+        </button>
+      </div>
       {status === "error" ? <p className="mt-3 text-sm text-red-300">The Word document could not be created. Please try again.</p> : null}
       {showNext ? <NextSteps /> : null}
 

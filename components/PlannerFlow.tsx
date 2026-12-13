@@ -116,6 +116,7 @@ export default function PlannerFlow({
         onBack={() => {
           saveChoices(PLANNER_STEP_COUNT - 1, answers, false);
         }}
+        onStartAgain={startAgain}
       />
     );
   }

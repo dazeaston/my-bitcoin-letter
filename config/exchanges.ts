@@ -29,8 +29,9 @@ export const EXCHANGES: readonly ExchangeLink[] = [
   {
     id: "crypto-com",
     name: "Crypto.com",
-    bereavementUrl: "https://help.crypto.com/en/articles/17601545-can-i-add-a-beneficiary-to-my-account",
-    verifiedOn: "2026-11-22",
+    // TODO(Darren): verify the correct Crypto.com deceased-account / bereavement page.
+    bereavementUrl: null,
+    verifiedOn: null,
   },
   { id: "gemini", name: "Gemini", bereavementUrl: null, verifiedOn: null },
   { id: "bitstamp", name: "Bitstamp", bereavementUrl: null, verifiedOn: null },

@@ -15,6 +15,9 @@ export default function SiteFooter() {
           <Link href="/faq" className={textLinkClass}>
             Common questions
           </Link>
+          <Link href="/privacy" className={textLinkClass}>
+            Privacy
+          </Link>
           <a
             href={SOURCE_CODE_URL}
             target="_blank"

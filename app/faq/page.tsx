@@ -40,7 +40,7 @@ const questions = [
   {
     question: "Is this legal, financial, or tax advice?",
     answer:
-      "No. This is educational guidance only. No professional or advisory relationship is created by using this tool. Laws and rules differ by country and can change. You are responsible for your own decisions. Consult a qualified solicitor or lawyer, and a tax adviser if needed, in your jurisdiction before relying on the letter. We count anonymous page visits and button clicks to improve the tool. We never ask you to type names, locations or anything sensitive. Those details are written by hand on paper.",
+      "No. This is educational guidance only. No professional or advisory relationship is created by using this tool. Laws and rules differ by country and can change. You are responsible for your own decisions. Consult a qualified solicitor or lawyer, and a tax adviser if needed, in your jurisdiction before relying on the letter. We count anonymous page visits, which planner step people reach, and which type of letter was suggested. We never record your answers or anything you'd write by hand.",
   },
   {
     question: "My Bitcoin is on an exchange. Can this tool help?",
@@ -56,7 +56,7 @@ const questions = [
   {
     question: "How can I check this tool doesn't send my data?",
     answer:
-      "The page can build the letter after it has loaded, even if you turn wifi off. Names, backup places and other private details are blank lines you write by hand. They are not typed into the site. Anonymous visit and click counts may be sent, and those counts do not include what you chose or typed.",
+      "The page can build the letter after it has loaded, even if you turn wifi off. Names, backup places and other private details are blank lines you write by hand. They are not typed into the site. We count anonymous page visits, which planner step people reach, and which type of letter was suggested. We never record your answers or anything you'd write by hand.",
   },
   {
     question: "Can I check how this tool works?",

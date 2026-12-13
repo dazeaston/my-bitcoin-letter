@@ -55,7 +55,7 @@ const sections: { title: string; icon: typeof Users; body: ReactNode }[] = [
     body: (
       <>
         <p>
-          <span className="font-medium text-[#f7931a]">Not your keys, not your Bitcoin.</span> The coins are yours while you control the keys. If your family cannot find those keys, or does not know what to do with them, the Bitcoin can be lost.
+          <span className="font-medium text-[#f7931a]">Your keys, your responsibility.</span> The coins are yours while you control the keys. If your family cannot find those keys, or does not know what to do with them, the Bitcoin can be lost.
         </p>
         <p className="mt-3 rounded-xl border border-[#f7931a] bg-[#2a2116] px-4 py-3 text-sm leading-6">
           In 2017, research by the blockchain analysis firm Chainalysis,{" "}
@@ -119,7 +119,7 @@ export default function HomeDetails() {
         </ul>
       </details>
       {SHOW_AUTHOR_SECTION ? (
-        <section className="rounded-2xl border border-zinc-700 bg-zinc-900 px-5 py-5">
+        <section id="who-built-this" className="rounded-2xl border border-zinc-700 bg-zinc-900 px-5 py-5">
           <h2 className="text-lg font-semibold">Who built this</h2>
           <div className="mt-4 flex items-center gap-3 max-[240px]:flex-col max-[240px]:items-start">
             <AuthorPortrait />

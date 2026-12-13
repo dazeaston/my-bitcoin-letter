@@ -208,12 +208,6 @@ export function buildLetter(
     part: "notes",
     nodes: choiceNotes.map((text) => ({ type: "p", parts: splitParts(text) })),
   });
-  sections.push({
-    id: "handwrite",
-    title: "Write by hand",
-    part: "letter",
-    nodes: HANDWRITE_LINES.map((line) => ({ ...line })),
-  });
   const ordered = [
     ...sections.filter((section) => section.part === "notes"),
     ...sections.filter((section) => section.part === "letter"),

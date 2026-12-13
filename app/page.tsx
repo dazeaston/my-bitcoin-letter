@@ -95,7 +95,7 @@ export default function Home() {
         {HERO_VISUAL === "photo" ? (
           <section className="mt-14">
             <h2 className="text-2xl font-semibold">See what you&apos;ll get</h2>
-            <p className="mt-2 max-w-xl text-zinc-300">A sample letter with fictional names. Yours stays on this device.</p>
+            <p className="mt-2 max-w-xl text-zinc-300">A sample letter. Yours stays on this device.</p>
             <div className="mt-6">
               <SampleLetter />
             </div>
