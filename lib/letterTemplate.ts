@@ -56,7 +56,6 @@ export const HANDWRITE_LINES: readonly HandwriteBlock[] = [
 ];
 
 const NEUTRAL_RECIPIENT = "the person I trust";
-const DETAIL_MARK = "second new hardware wallet";
 
 export function buildLetter(
   template: string,
@@ -193,13 +192,6 @@ export function buildLetter(
       "- The hardware wallet was bought directly from the manufacturer.",
       `- The hardware wallet was bought directly from the manufacturer (${host}).`,
     );
-  }
-
-  if (!context.blank && choices.tone === "plain") {
-    markdown = markdown
-      .split("\n")
-      .filter((line) => !line.includes(DETAIL_MARK))
-      .join("\n");
   }
 
   const parsed = parseLetter(markdown);

@@ -18,9 +18,9 @@ Shares required: [Shares required, for example 2 of 3]. Share 1 is held by [Name
 
 To recover the Bitcoin, collect the required number of shares from the people named above. Buy a new Trezor directly from trezor.io. Only a device that supports Shamir backups can restore these shares. You can enter the shares one at a time. Never type shares into any website or app other than the official one. Check that the Bitcoin is there.
 
-If you do not use the original hardware wallet, destroy it (for example by drilling through it or breaking it) so it cannot be used later by anyone who finds it.
+After the Bitcoin has been moved to a new wallet, reset the old device to factory settings using the manufacturer's app.
 
-Once you have successfully restored the wallet on a new hardware wallet and confirmed the Bitcoin is there, it is good practice to move the Bitcoin to a second new hardware wallet that has a brand-new seed phrase that only you control. Buy that second wallet the same way, only from the manufacturer. This means you are no longer relying on the original shares. Even if an original share or old device is later found, the Bitcoin will already have been moved.
+Once you have successfully restored the wallet on a new hardware wallet and confirmed the Bitcoin is there, it is good practice to move the Bitcoin to a second new hardware wallet that has a brand-new seed phrase that only you control. Buy that second wallet the same way, only from the manufacturer. This means you are no longer relying on the original shares. Write down the new seed and keep it safe, because it is now your backup. Even if an original share or old device is later found, the Bitcoin will already have been moved.
 
 If a share is missing and you still have enough of the others, you can continue. If you do not have enough shares, stop. Guessing will not work.
 

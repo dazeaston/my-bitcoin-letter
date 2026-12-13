@@ -16,11 +16,11 @@ My name is [Your full name]. I hold Bitcoin in self-custody. This letter is for 
 
 The recovery words are stamped on a metal plate. That plate is stored at [Location of metal seed backup]. This letter is stored at [Location of sealed letter]. The wallet is a [Wallet type]. Buy a new one only from the manufacturer's own website, not from a shop or an online marketplace. My backup has [[blank:how many backup words]]. I use a passphrase: ☐ Yes ☐ No. The PIN is not written in this document.
 
-After my death, [[restore-device-instruction]]. In a quiet place, restore the wallet onto that new device using the words on the metal plate. Follow the manufacturer's own restore steps. Check that the Bitcoin is there. Do not photograph the plate, and do not type the words into a website or an email.
+After my death, [[restore-device-instruction]]. Install the manufacturer's official app, downloaded only from their own website. The app I use is written here: [[blank:the official app I use]]. In a quiet place, restore the wallet onto that new device using the words on the metal plate. Follow the manufacturer's own restore steps. Check that the Bitcoin is there. **If the balance shows zero, don't panic and don't send anything.** It usually means a passphrase is needed, or the wrong app or account is open. Stop and ask my executor or someone I trusted. **Speak to my executor before moving the Bitcoin.** It is part of my estate. Do not photograph the plate, and do not type the words into a website or an email.
 
-If you do not use the original hardware wallet, destroy it (for example by drilling through it or breaking it) so it cannot be used later by anyone who finds it.
+After the Bitcoin has been moved to a new wallet, reset the old device to factory settings using the manufacturer's app.
 
-Once you have successfully restored the wallet on a new hardware wallet and confirmed the Bitcoin is there, it is good practice to move the Bitcoin to a second new hardware wallet that has a brand-new seed phrase that only you control. Buy that second wallet the same way, only from the manufacturer. This means you are no longer relying on the original seed phrase. Even if the original metal plate or old device is later found, the Bitcoin will already have been moved.
+Once you have successfully restored the wallet on a new hardware wallet and confirmed the Bitcoin is there, it is good practice to move the Bitcoin to a second new hardware wallet that has a brand-new seed phrase that only you control. Buy that second wallet the same way, only from the manufacturer. This means you are no longer relying on the original seed phrase. Write down the new seed and keep it safe, because it is now your backup. Even if the original metal plate or old device is later found, the Bitcoin will already have been moved.
 
 If you need help restoring the wallet, only work with someone you already know and trust, or with the official support channels of the hardware wallet manufacturer (Trezor or BitBox).
 
@@ -50,7 +50,7 @@ Tell [Name of trusted person], or your executor, that this letter exists and whe
 - Store the plate at [Location of metal seed backup], where only you can reach it while you are alive.
 - Fill in this letter, leave the seed words out of it, and store it at [Location of sealed letter].
 - Tell [Name of trusted person], or your executor, that this letter exists and that it is stored at [Location of sealed letter]. Do not give them the seed.
-- Keep any wallet PIN in a second place, not on the metal plate and not in this document or the will.
+- Your family will not need your PIN. Don't write it down with anything else.
 
 ## US wills
 
@@ -58,4 +58,4 @@ In the United States a will is usually filed with the probate court and can beco
 
 ## Test with a small amount
 
-Before you rely on this, move a small amount of Bitcoin to the wallet, wipe or set aside a test device, and restore it from the metal plate alone. Confirm you can send that small amount back. If the restore fails, fix the backup now, while you can still read it.
+Check your backup without wiping anything. Trezor devices have a **Check backup** feature in Trezor Suite that confirms the words match, without resetting the device. For other wallets, restore the backup onto a **second, spare device** and check the same balance appears. Never wipe your only device until you've confirmed the backup works. Confirm you can send a small amount back. If the restore fails, fix the backup now, while you can still read it.

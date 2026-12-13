@@ -146,7 +146,8 @@ describe("letter wording", () => {
     const detailed = buildLetter(letter, { ...DEFAULT_CHOICES, tone: "detailed" }, context);
     const plain = buildLetter(letter, { ...DEFAULT_CHOICES, tone: "plain" }, context);
     expect(paragraphText(detailed)).toContain("second new hardware wallet");
-    expect(paragraphText(plain)).not.toContain("second new hardware wallet");
+    expect(paragraphText(plain)).toContain("second new hardware wallet");
+    expect(paragraphText(plain)).toContain("Write down the new seed and keep it safe");
     const labels = coldcard.sections.flatMap((section) => section.nodes).filter((node) => node.type === "handwrite").map((node) => node.type === "handwrite" ? node.label : "");
     expect(labels).toEqual([
       "My full name",

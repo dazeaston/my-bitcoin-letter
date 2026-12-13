@@ -69,22 +69,22 @@ export function applyPlannerLetterRules(markdown: string, answers: Answers | und
   if (isSlip39Backup(backup)) {
     next = next.replaceAll(
       "[[restore-device-instruction]]",
-      "Restore it on a **Trezor**. Other brands may not accept this backup.",
+      "Restore it on a **Trezor**. Other brands may not accept this backup",
     );
   } else if (answers?.hardwareWallet === NO_HARDWARE_WALLET) {
     next = next.replaceAll(
       "[[restore-device-instruction]]",
-      "Buy a new device of the **same make** as the one I set up, written here: [[blank:the make of hardware wallet I set up]].",
+      "Buy a new device of the **same make** as the one I set up, written here: [[blank:the make of hardware wallet I set up]]",
     );
   } else if (answers?.hardwareWallet && answers.hardwareWallet !== "Other") {
     next = next.replaceAll(
       "[[restore-device-instruction]]",
-      `Buy a new ${answers.hardwareWallet} only from the manufacturer's own website, not from a shop or an online marketplace.`,
+      `Buy a new ${answers.hardwareWallet} only from the manufacturer's own website, not from a shop or an online marketplace`,
     );
   } else {
     next = next.replaceAll(
       "[[restore-device-instruction]]",
-      "Buy a new device of the same make, only from the manufacturer's own website, not from a shop or an online marketplace.",
+      "Buy a new device of the same make, only from the manufacturer's own website, not from a shop or an online marketplace",
     );
   }
 

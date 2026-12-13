@@ -206,6 +206,26 @@ describe("planner answers that shape the letter", () => {
   });
 });
 
+describe("heir instructions and backup tests", () => {
+  it("includes default restore guidance for a non-technical heir", () => {
+    const body = letterBody("uk", "path1");
+    expect(body).toContain("Install the manufacturer's official app");
+    expect(body).toContain("If the balance shows zero");
+    expect(body).toContain("Speak to my executor before moving the Bitcoin");
+    expect(body).toContain("Write down the new seed and keep it safe");
+    expect(body).toContain("reset the old device to factory settings");
+    expect(body).not.toContain("drilling through");
+    expect(body).toContain("Your family will not need your PIN");
+  });
+
+  it("never tells the owner to wipe their only device", () => {
+    const body = letterBody("uk", "path1");
+    expect(body).toContain("Check your backup without wiping anything");
+    expect(body).toContain("Never wipe your only device");
+    expect(body).not.toContain("wipe or set aside a test device");
+  });
+});
+
 describe("security statement", () => {
   it("never claims the PIN is required with the seed", () => {
     for (const region of ["uk", "us"] as const) {
