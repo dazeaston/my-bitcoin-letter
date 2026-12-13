@@ -39,7 +39,7 @@ npm run lint    # eslint
 
 ## Report problems
 
-Use [GitHub Issues](https://github.com/dazeaston/bitcoin-inheritance-planner/issues) for bugs, wording fixes and feature ideas.
+Use [GitHub Issues](https://github.com/dazeaston/my-bitcoin-letter/issues) for bugs, wording fixes and feature ideas.
 
 **Never post seed words, PINs, wallet details, or other secrets in an issue.** See [SECURITY.md](./SECURITY.md).
 

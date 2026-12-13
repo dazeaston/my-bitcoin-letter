@@ -6,7 +6,7 @@ export const SITE_URL = "https://mybitcoinletter.com";
 export const SITE_NAME = "My Bitcoin Letter";
 
 /** Public GitHub repository for source review. */
-export const SOURCE_CODE_URL = "https://github.com/dazeaston/bitcoin-inheritance-planner";
+export const SOURCE_CODE_URL = "https://github.com/dazeaston/my-bitcoin-letter";
 
 /** Sample letter in the hero instead of the photograph. The other layout stays in the code. */
 export const HERO_VISUAL: "photo" | "sample" = "photo";

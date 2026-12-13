@@ -42,7 +42,7 @@ export function buildReviewReminderIcs(date: Date, siteUrl = SITE_URL): string {
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",
-    `UID:review-${stamp}@bitcoin-inheritance-planner`,
+    `UID:review-${stamp}@my-bitcoin-letter`,
     `DTSTAMP:${stamp}`,
     `DTSTART:${formatLocal(start)}`,
     "RRULE:FREQ=YEARLY",
