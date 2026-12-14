@@ -320,6 +320,20 @@ function NodeView({ node }: { node: LetterNode }) {
       </ul>
     );
   }
+  if (node.type === "callout") {
+    return (
+      <aside className="letter-callout mt-4 rounded-md border-2 border-stone-800 bg-stone-100 px-4 py-3 text-stone-900">
+        <p className="text-base font-bold tracking-tight">{node.title}</p>
+        <ol className="mt-2 list-decimal space-y-2 pl-5 text-[0.95em] leading-7">
+          {node.items.map((item, index) => (
+            <li key={index}>
+              <Parts parts={item} />
+            </li>
+          ))}
+        </ol>
+      </aside>
+    );
+  }
   if (node.type === "h1" || node.type === "h2") return <h5 className="mt-4 text-lg font-semibold">{node.text}</h5>;
   if (node.type !== "handwrite") return null;
   return (

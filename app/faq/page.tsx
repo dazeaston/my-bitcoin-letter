@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import FaqList from "@/components/FaqList";
+import { neverDoItems } from "@/lib/letterContent";
 import { SOURCE_CODE_URL } from "@/lib/site";
 import { primaryLinkClass } from "@/lib/ui";
 
@@ -54,6 +55,12 @@ const questions = [
       "Yes, for the coins you hold yourself. This letter is about self-custody. Coins left on an exchange are held by that company, and your family would follow that company’s own process for the account. The letter does not cover those exchange balances.",
   },
   {
+    question: "What should my family never do?",
+    answer:
+      "The letter includes a highlighted box with these warnings for whoever opens it:",
+    bullets: neverDoItems("words"),
+  },
+  {
     question: "How do I know I'm on the real site?",
     answer:
       "The only official address is mybitcoinletter.com. Check the address bar before you start. This site never asks you to type seed words, PINs or passphrases, and nobody connected to it will ever message you first. If a copy of this site asks for any of those, close it and report it on GitHub.",
@@ -83,7 +90,12 @@ export default function FaqPage() {
     mainEntity: questions.map((item) => ({
       "@type": "Question",
       name: item.question,
-      acceptedAnswer: { "@type": "Answer", text: item.answer },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.bullets?.length
+          ? [item.answer, ...item.bullets.map((bullet, index) => `${index + 1}. ${bullet}`)].filter(Boolean).join(" ")
+          : item.answer,
+      },
     })),
   };
 

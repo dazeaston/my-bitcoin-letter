@@ -1,6 +1,6 @@
 # Review letters
 
-Generated from `buildLetter` with the official-site anti-scam line.
+Generated from `buildLetter` with the Never do these things heir warning.
 
 ## 1. Trezor, 12/24 words, spouse, can follow, keep simple, metal, one person
 
@@ -83,9 +83,19 @@ Complete the blank lines by hand after printing. Do not add the seed words, the 
 
 My name is ________. I hold Bitcoin in self-custody. This letter is for my partner. It is not the backup itself.
 
+#### Never do these things
+
+- Never type the recovery words into any website, app, email or message. The only place they should ever be entered is the new hardware wallet itself.
+- Never photograph or scan them, or store them on a phone, computer or cloud service.
+- Never trust anyone who contacts you offering help, including people claiming to be from the wallet maker, an exchange, the police or a "recovery" service. Genuine companies never ask for recovery words.
+- Services that promise to "recover" Bitcoin for a fee are a common scam.
+- Never download a wallet app from a link someone sends you, an advert or a search result. Type the manufacturer's website address yourself.
+- Never use a hardware wallet that arrives already set up, comes with words already printed on a card, or was bought second-hand.
+- Don't rush. Nothing needs to happen quickly, and anyone pushing you to hurry is a warning sign.
+
 The recovery words are stamped on a metal plate. The metal plate is stored here: ________. This letter is stored here: ________. The wallet is a Trezor. Buy a new one only from the manufacturer's own website, not from a shop or an online marketplace. My backup has ☐ 12 ☐ 24 words. I use a passphrase: ☐ Yes ☐ No. The PIN is not written in this document.
 
-After my death, buy a new Trezor only from the manufacturer's own website, not from a shop or an online marketplace. Install the manufacturer's official app, downloaded only from their own website. The app I use is written here: ________. In a quiet place, restore the wallet onto that new device using the words on the metal plate. Follow the manufacturer's own restore steps. Check that the Bitcoin is there. If the balance shows zero, don't panic and don't send anything. It usually means a passphrase is needed, or the wrong app or account is open. Stop and ask my executor or someone I trusted. Speak to my executor before moving the Bitcoin. It is part of my estate. Do not photograph the plate, and do not type the words into a website or an email.
+After my death, buy a new Trezor only from the manufacturer's own website, not from a shop or an online marketplace. Install the manufacturer's official app, downloaded only from their own website. The app I use is written here: ________. In a quiet place, restore the wallet onto that new device using the words on the metal plate. Follow the manufacturer's own restore steps. Check that the Bitcoin is there. If the balance shows zero, don't panic and don't send anything. It usually means a passphrase is needed, or the wrong app or account is open. Stop and ask my executor or someone I trusted. Speak to my executor before moving the Bitcoin. It is part of my estate.
 
 Once you have successfully restored the wallet on a new hardware wallet and confirmed the Bitcoin is there, it is good practice to move the Bitcoin to a second new hardware wallet that has a brand-new seed phrase that only you control. Buy that second wallet the same way, only from the manufacturer. This means you are no longer relying on the original seed phrase. Write down the new seed and keep it safe, because it is now your backup. Even if the original metal plate or old device is later found, the Bitcoin will already have been moved.
 
@@ -207,9 +217,19 @@ Complete the blank lines by hand after printing. Do not add the seed words, the 
 
 My name is ________. I hold Bitcoin in self-custody. This letter is for my son. It is not the backup itself.
 
+#### Never do these things
+
+- Never type the recovery words into any website, app, email or message. The only place they should ever be entered is the new hardware wallet itself.
+- Never photograph or scan them, or store them on a phone, computer or cloud service.
+- Never trust anyone who contacts you offering help, including people claiming to be from the wallet maker, an exchange, the police or a "recovery" service. Genuine companies never ask for recovery words.
+- Services that promise to "recover" Bitcoin for a fee are a common scam.
+- Never download a wallet app from a link someone sends you, an advert or a search result. Type the manufacturer's website address yourself.
+- Never use a hardware wallet that arrives already set up, comes with words already printed on a card, or was bought second-hand.
+- Don't rush. Nothing needs to happen quickly, and anyone pushing you to hurry is a warning sign.
+
 The recovery words are stamped on a metal plate. The metal plate is stored here: ________. This letter is stored here: ________. The wallet is a Trezor. Buy a new one only from the manufacturer's own website, not from a shop or an online marketplace. My backup has 20 words. I use a passphrase: ☐ Yes ☐ No. The PIN is not written in this document.
 
-After my death, restore it on a Trezor. Other brands may not accept this backup. Install the manufacturer's official app, downloaded only from their own website. The app I use is written here: ________. In a quiet place, restore the wallet onto that new device using the words on the metal plate. Follow the manufacturer's own restore steps. Check that the Bitcoin is there. If the balance shows zero, don't panic and don't send anything. It usually means a passphrase is needed, or the wrong app or account is open. Stop and ask my executor or someone I trusted. Speak to my executor before moving the Bitcoin. It is part of my estate. Do not photograph the plate, and do not type the words into a website or an email.
+After my death, restore it on a Trezor. Other brands may not accept this backup. Install the manufacturer's official app, downloaded only from their own website. The app I use is written here: ________. In a quiet place, restore the wallet onto that new device using the words on the metal plate. Follow the manufacturer's own restore steps. Check that the Bitcoin is there. If the balance shows zero, don't panic and don't send anything. It usually means a passphrase is needed, or the wrong app or account is open. Stop and ask my executor or someone I trusted. Speak to my executor before moving the Bitcoin. It is part of my estate.
 
 Once you have successfully restored the wallet on a new hardware wallet and confirmed the Bitcoin is there, it is good practice to move the Bitcoin to a second new hardware wallet that has a brand-new seed phrase that only you control. Buy that second wallet the same way, only from the manufacturer. This means you are no longer relying on the original seed phrase. Write down the new seed and keep it safe, because it is now your backup. Even if the original metal plate or old device is later found, the Bitcoin will already have been moved.
 
@@ -331,7 +351,17 @@ Note A (the sealed letter for the heir). This note is stored here: ________.
 
 My name is ________. This letter is for my partner. The Bitcoin needs the metal seed and a separate passphrase. The passphrase is not written here. The metal seed plate is stored here: ________. Ask the second person for the passphrase, in person, after my death. Their name is written here: ________. Do not ask them where they keep it. The wallet is a BitBox02. Buy a new one only from the manufacturer's own website, not from a shop or an online marketplace. My backup has ☐ 12 ☐ 24 words.
 
-After my death, buy a new BitBox02 only from the manufacturer's own website, not from a shop or an online marketplace. Restore the wallet with the seed words. Then enter the passphrase exactly as written: capital letters, spaces and spelling must match. If you get it even slightly wrong, the wallet will open but show zero, with no error message. If you see zero, do not send anything. Stop and check the passphrase. Do not photograph the plate, and do not type the words into a website or an email. Speak to my executor before moving the Bitcoin. It is part of my estate.
+#### Never do these things
+
+- Never type the recovery words or passphrase into any website, app, email or message. The only place they should ever be entered is the new hardware wallet itself.
+- Never photograph or scan them, or store them on a phone, computer or cloud service.
+- Never trust anyone who contacts you offering help, including people claiming to be from the wallet maker, an exchange, the police or a "recovery" service. Genuine companies never ask for recovery words or a passphrase.
+- Services that promise to "recover" Bitcoin for a fee are a common scam.
+- Never download a wallet app from a link someone sends you, an advert or a search result. Type the manufacturer's website address yourself.
+- Never use a hardware wallet that arrives already set up, comes with words already printed on a card, or was bought second-hand.
+- Don't rush. Nothing needs to happen quickly, and anyone pushing you to hurry is a warning sign.
+
+After my death, buy a new BitBox02 only from the manufacturer's own website, not from a shop or an online marketplace. Restore the wallet with the seed words. Then enter the passphrase exactly as written: capital letters, spaces and spelling must match. If you get it even slightly wrong, the wallet will open but show zero, with no error message. If you see zero, do not send anything. Stop and check the passphrase. Speak to my executor before moving the Bitcoin. It is part of my estate.
 
 Once you have successfully restored the wallet on a new hardware wallet and confirmed the Bitcoin is there, it is good practice to move the Bitcoin to a second new hardware wallet that has a brand-new seed phrase that only you control. Buy that second wallet the same way, only from the manufacturer. This means you are no longer relying on the original seed phrase or passphrase. Write down the new seed and keep it safe, because it is now your backup. Even if the original metal plate, passphrase note, or old device is later found, the Bitcoin will already have been moved.
 
@@ -460,7 +490,17 @@ Note A (the sealed letter for the heir). This note is stored here: ________.
 
 My name is ________. This letter is for my daughter. The Bitcoin needs the metal seed and a separate passphrase. The passphrase is not written here. The metal seed plate is stored here: ________. Ask the second person for the passphrase, in person, after my death. Their name is written here: ________. Do not ask them where they keep it. The wallet is a Ledger. Buy a new one only from the manufacturer's own website, not from a shop or an online marketplace. My backup has ☐ 12 ☐ 24 words.
 
-After my death, buy a new Ledger only from the manufacturer's own website, not from a shop or an online marketplace. Restore the wallet with the seed words. Then enter the passphrase exactly as written: capital letters, spaces and spelling must match. If you get it even slightly wrong, the wallet will open but show zero, with no error message. If you see zero, do not send anything. Stop and check the passphrase. Do not photograph the plate, and do not type the words into a website or an email. Speak to my executor before moving the Bitcoin. It is part of my estate.
+#### Never do these things
+
+- Never type the recovery words or passphrase into any website, app, email or message. The only place they should ever be entered is the new hardware wallet itself.
+- Never photograph or scan them, or store them on a phone, computer or cloud service.
+- Never trust anyone who contacts you offering help, including people claiming to be from the wallet maker, an exchange, the police or a "recovery" service. Genuine companies never ask for recovery words or a passphrase.
+- Services that promise to "recover" Bitcoin for a fee are a common scam.
+- Never download a wallet app from a link someone sends you, an advert or a search result. Type the manufacturer's website address yourself.
+- Never use a hardware wallet that arrives already set up, comes with words already printed on a card, or was bought second-hand.
+- Don't rush. Nothing needs to happen quickly, and anyone pushing you to hurry is a warning sign.
+
+After my death, buy a new Ledger only from the manufacturer's own website, not from a shop or an online marketplace. Restore the wallet with the seed words. Then enter the passphrase exactly as written: capital letters, spaces and spelling must match. If you get it even slightly wrong, the wallet will open but show zero, with no error message. If you see zero, do not send anything. Stop and check the passphrase. Speak to my executor before moving the Bitcoin. It is part of my estate.
 
 Once you have successfully restored the wallet on a new hardware wallet and confirmed the Bitcoin is there, it is good practice to move the Bitcoin to a second new hardware wallet that has a brand-new seed phrase that only you control. Buy that second wallet the same way, only from the manufacturer. This means you are no longer relying on the original seed phrase or passphrase. Write down the new seed and keep it safe, because it is now your backup. Even if the original metal plate, passphrase note, or old device is later found, the Bitcoin will already have been moved.
 
@@ -588,9 +628,19 @@ Complete the blank lines by hand after printing. Do not type share data into thi
 
 My name is ________. This letter is for my partner. My Bitcoin backup is a Shamir backup on a Trezor, not a single seed plate.
 
+#### Never do these things
+
+- Never type the shares into any website, app, email or message. The only place they should ever be entered is the new hardware wallet itself.
+- Never photograph or scan them, or store them on a phone, computer or cloud service.
+- Never trust anyone who contacts you offering help, including people claiming to be from the wallet maker, an exchange, the police or a "recovery" service. Genuine companies never ask for shares.
+- Services that promise to "recover" Bitcoin for a fee are a common scam.
+- Never download a wallet app from a link someone sends you, an advert or a search result. Type the manufacturer's website address yourself.
+- Never use a hardware wallet that arrives already set up, comes with words already printed on a card, or was bought second-hand.
+- Don't rush. Nothing needs to happen quickly, and anyone pushing you to hurry is a warning sign.
+
 The number of shares required is written here: ________. Share 1 is held by the person named here: ________. Share 2 is held by the person named here: ________. Share 3 is held by the person named here: ________. The shares themselves are not written in this letter. This letter is stored here: ________.
 
-To recover the Bitcoin, collect the required number of shares from the people named above. Buy a new Trezor directly from trezor.io. Only a device that supports Shamir backups can restore these shares. You can enter the shares one at a time. Never type shares into any website or app other than the official one. Check that the Bitcoin is there. Speak to my executor before moving the Bitcoin. It is part of my estate.
+To recover the Bitcoin, collect the required number of shares from the people named above. Buy a new Trezor directly from trezor.io. Only a device that supports Shamir backups can restore these shares. You can enter the shares one at a time on that new device. Check that the Bitcoin is there. Speak to my executor before moving the Bitcoin. It is part of my estate.
 
 Once you have successfully restored the wallet on a new hardware wallet and confirmed the Bitcoin is there, it is good practice to move the Bitcoin to a second new hardware wallet that has a brand-new seed phrase that only you control. Buy that second wallet the same way, only from the manufacturer. This means you are no longer relying on the original shares. Write down the new seed and keep it safe, because it is now your backup. Even if an original share or old device is later found, the Bitcoin will already have been moved.
 
@@ -739,9 +789,19 @@ Complete the blank lines by hand after printing. Do not add the seed words, the 
 
 My name is ________. I hold Bitcoin in self-custody. This letter is for my executor. It is not the backup itself.
 
+#### Never do these things
+
+- Never type the recovery words into any website, app, email or message. The only place they should ever be entered is the new hardware wallet itself.
+- Never photograph or scan them, or store them on a phone, computer or cloud service.
+- Never trust anyone who contacts you offering help, including people claiming to be from the wallet maker, an exchange, the police or a "recovery" service. Genuine companies never ask for recovery words.
+- Services that promise to "recover" Bitcoin for a fee are a common scam.
+- Never download a wallet app from a link someone sends you, an advert or a search result. Type the manufacturer's website address yourself.
+- Never use a hardware wallet that arrives already set up, comes with words already printed on a card, or was bought second-hand.
+- Don't rush. Nothing needs to happen quickly, and anyone pushing you to hurry is a warning sign.
+
 The recovery words are written on paper. The paper backup is stored here: ________. This letter is stored here: ________. The make of the wallet is written here: ________. Buy a new one only from the manufacturer's own website, not from a shop or an online marketplace. My backup has ________. I use a passphrase: ☐ Yes ☐ No. The PIN is not written in this document.
 
-After my death, buy a new device of the same make as the one I set up, written here: ________. Install the manufacturer's official app, downloaded only from their own website. The app I use is written here: ________. In a quiet place, restore the wallet onto that new device using the words on the paper backup. Follow the manufacturer's own restore steps. Check that the Bitcoin is there. If the balance shows zero, don't panic and don't send anything. It usually means a passphrase is needed, or the wrong app or account is open. Stop and ask someone I trusted, or a lawyer. Make sure the Bitcoin is dealt with as part of my estate. Do not photograph the paper, and do not type the words into a website or an email.
+After my death, buy a new device of the same make as the one I set up, written here: ________. Install the manufacturer's official app, downloaded only from their own website. The app I use is written here: ________. In a quiet place, restore the wallet onto that new device using the words on the paper backup. Follow the manufacturer's own restore steps. Check that the Bitcoin is there. If the balance shows zero, don't panic and don't send anything. It usually means a passphrase is needed, or the wrong app or account is open. Stop and ask someone I trusted, or a lawyer. Make sure the Bitcoin is dealt with as part of my estate.
 
 Once you have successfully restored the wallet on a new hardware wallet and confirmed the Bitcoin is there, it is good practice to move the Bitcoin to a second new hardware wallet that has a brand-new seed phrase that only you control. Buy that second wallet the same way, only from the manufacturer. This means you are no longer relying on the original seed phrase. Write down the new seed and keep it safe, because it is now your backup. Even if the original paper backup or old device is later found, the Bitcoin will already have been moved.
 

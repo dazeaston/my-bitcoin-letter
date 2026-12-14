@@ -14,9 +14,19 @@ Complete the blank lines by hand after printing. Do not type share data into thi
 
 My name is [Your full name]. This letter is for [Name of trusted person]. My Bitcoin backup is a Shamir backup on a Trezor, not a single seed plate.
 
+### Never do these things
+
+- Never type the shares into any website, app, email or message. The only place they should ever be entered is the new hardware wallet itself.
+- Never photograph or scan them, or store them on a phone, computer or cloud service.
+- Never trust anyone who contacts you offering help, including people claiming to be from the wallet maker, an exchange, the police or a "recovery" service. Genuine companies never ask for shares.
+- Services that promise to "recover" Bitcoin for a fee are a common scam.
+- Never download a wallet app from a link someone sends you, an advert or a search result. Type the manufacturer's website address yourself.
+- Never use a hardware wallet that arrives already set up, comes with words already printed on a card, or was bought second-hand.
+- Don't rush. Nothing needs to happen quickly, and anyone pushing you to hurry is a warning sign.
+
 Shares required: [Shares required, for example 2 of 3]. Share 1 is held by [Name of share-holder 1]. Share 2 is held by [Name of share-holder 2]. Share 3 is held by [Name of share-holder 3]. The shares themselves are not written in this letter. This letter is stored at [Location of sealed letter].
 
-To recover the Bitcoin, collect the required number of shares from the people named above. Buy a new Trezor directly from trezor.io. Only a device that supports Shamir backups can restore these shares. You can enter the shares one at a time. Never type shares into any website or app other than the official one. Check that the Bitcoin is there. **Speak to my executor before moving the Bitcoin.** It is part of my estate.
+To recover the Bitcoin, collect the required number of shares from the people named above. Buy a new Trezor directly from trezor.io. Only a device that supports Shamir backups can restore these shares. You can enter the shares one at a time on that new device. Check that the Bitcoin is there. **Speak to my executor before moving the Bitcoin.** It is part of my estate.
 
 Once you have successfully restored the wallet on a new hardware wallet and confirmed the Bitcoin is there, it is good practice to move the Bitcoin to a second new hardware wallet that has a brand-new seed phrase that only you control. Buy that second wallet the same way, only from the manufacturer. This means you are no longer relying on the original shares. Write down the new seed and keep it safe, because it is now your backup. Even if an original share or old device is later found, the Bitcoin will already have been moved.
 

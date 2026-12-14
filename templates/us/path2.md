@@ -16,7 +16,17 @@ Note A (the sealed letter for the heir), stored at [Location of sealed letter]:
 
 My name is [Your full name]. This letter is for [Name of trusted person]. The Bitcoin needs the metal seed and a separate passphrase. The passphrase is not written here. The metal seed plate is stored at [Location of metal seed backup]. Ask [Name of second person] for the passphrase, in person, after my death. Do not ask them where they keep it. The wallet is a [Wallet type]. Buy a new one only from the manufacturer's own website, not from a shop or an online marketplace. My backup has [[blank:how many backup words]].
 
-After my death, [[restore-device-instruction]]. Restore the wallet with the seed words. Then enter the passphrase exactly as written: capital letters, spaces and spelling must match. If you get it even slightly wrong, the wallet will open but show **zero**, with no error message. If you see zero, do not send anything. Stop and check the passphrase. Do not photograph the plate, and do not type the words into a website or an email. **Speak to my executor before moving the Bitcoin.** It is part of my estate.
+### Never do these things
+
+- Never type the recovery words or passphrase into any website, app, email or message. The only place they should ever be entered is the new hardware wallet itself.
+- Never photograph or scan them, or store them on a phone, computer or cloud service.
+- Never trust anyone who contacts you offering help, including people claiming to be from the wallet maker, an exchange, the police or a "recovery" service. Genuine companies never ask for recovery words or a passphrase.
+- Services that promise to "recover" Bitcoin for a fee are a common scam.
+- Never download a wallet app from a link someone sends you, an advert or a search result. Type the manufacturer's website address yourself.
+- Never use a hardware wallet that arrives already set up, comes with words already printed on a card, or was bought second-hand.
+- Don't rush. Nothing needs to happen quickly, and anyone pushing you to hurry is a warning sign.
+
+After my death, [[restore-device-instruction]]. Restore the wallet with the seed words. Then enter the passphrase exactly as written: capital letters, spaces and spelling must match. If you get it even slightly wrong, the wallet will open but show **zero**, with no error message. If you see zero, do not send anything. Stop and check the passphrase. **Speak to my executor before moving the Bitcoin.** It is part of my estate.
 
 Once you have successfully restored the wallet on a new hardware wallet and confirmed the Bitcoin is there, it is good practice to move the Bitcoin to a second new hardware wallet that has a brand-new seed phrase that only you control. Buy that second wallet the same way, only from the manufacturer. This means you are no longer relying on the original seed phrase or passphrase. Write down the new seed and keep it safe, because it is now your backup. Even if the original metal plate, passphrase note, or old device is later found, the Bitcoin will already have been moved.
 

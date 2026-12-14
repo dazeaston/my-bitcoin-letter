@@ -27,6 +27,7 @@ export type LetterNode =
   | { type: "h1" | "h2"; text: string }
   | { type: "p"; parts: InlinePart[] }
   | { type: "ul"; items: InlinePart[][] }
+  | { type: "callout"; title: string; items: InlinePart[][] }
   | HandwriteBlock;
 
 export type LetterSection = {
@@ -243,18 +244,42 @@ export function buildLetter(
 function toSections(blocks: LetterBlock[]): LetterSection[] {
   const sections: LetterSection[] = [];
   let current: LetterSection = { id: "setup", title: "Setup", part: "notes", nodes: [] };
+  let pendingCallout: string | null = null;
+
+  function flushPendingCalloutAsHeading() {
+    if (!pendingCallout) return;
+    current.nodes.push({ type: "h2", text: pendingCallout });
+    pendingCallout = null;
+  }
 
   for (const block of blocks) {
     if (block.type === "h1") continue;
     if (block.type === "h2") {
+      flushPendingCalloutAsHeading();
       if (current.nodes.length > 0) sections.push(current);
       const id = sectionId(block.text);
       current = { id, title: block.text, part: sectionPart(id, block.text), nodes: [] };
       continue;
     }
+    if (block.type === "h3") {
+      flushPendingCalloutAsHeading();
+      pendingCallout = block.text;
+      continue;
+    }
+    if (block.type === "ul" && pendingCallout) {
+      current.nodes.push({
+        type: "callout",
+        title: pendingCallout,
+        items: block.items.map((item) => splitParts(item)),
+      });
+      pendingCallout = null;
+      continue;
+    }
+    flushPendingCalloutAsHeading();
     if (block.type === "p" && !block.text.trim()) continue;
     current.nodes.push(toNode(block));
   }
+  flushPendingCalloutAsHeading();
   if (current.nodes.length > 0) sections.push(current);
   return sections;
 }
@@ -317,6 +342,7 @@ export function splitParts(text: string): InlinePart[] {
 function toNode(block: LetterBlock): LetterNode {
   if (block.type === "p") return { type: "p", parts: splitParts(block.text) };
   if (block.type === "ul") return { type: "ul", items: block.items.map((item) => splitParts(item)) };
+  if (block.type === "h3") return { type: "h2", text: block.text };
   return block;
 }
 
@@ -332,11 +358,20 @@ export function partsText(parts: InlinePart[], blank = "______"): string {
 export function paragraphText(document: LetterDocument): string {
   return document.sections
     .flatMap((section) => section.nodes)
-    .filter((node) => node.type === "p" || node.type === "ul")
-    .map((node) =>
-      node.type === "p" ? partsText(node.parts) : node.type === "ul" ? node.items.map((item) => partsText(item)).join(" ") : "",
-    )
+    .filter((node) => node.type === "p" || node.type === "ul" || node.type === "callout")
+    .map((node) => {
+      if (node.type === "p") return partsText(node.parts);
+      if (node.type === "ul") return node.items.map((item) => partsText(item)).join(" ");
+      return `${node.title}\n${node.items.map((item) => partsText(item)).join("\n")}`;
+    })
     .join("\n");
+}
+
+/** Count Never-do callouts in a letter (should be exactly one per path). */
+export function neverDoCalloutCount(document: LetterDocument): number {
+  return document.sections
+    .flatMap((section) => section.nodes)
+    .filter((node) => node.type === "callout" && node.title === "Never do these things").length;
 }
 
 /** Readable markdown for review packs: notes vs letter, preserved breaks, long blanks. */
@@ -355,6 +390,14 @@ export function formatLetterReviewMarkdown(document: LetterDocument, blank = "__
         continue;
       }
       if (node.type === "ul") {
+        for (const item of node.items) {
+          lines.push(`- ${partsText(item, blank)}`);
+        }
+        lines.push("");
+        continue;
+      }
+      if (node.type === "callout") {
+        lines.push("", `#### ${node.title}`, "");
         for (const item of node.items) {
           lines.push(`- ${partsText(item, blank)}`);
         }

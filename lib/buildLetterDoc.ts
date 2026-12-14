@@ -221,6 +221,41 @@ function nodeParagraphs(node: LetterNode): Paragraph[] {
         }),
     );
   }
+  if (node.type === "callout") {
+    const border = {
+      top: { style: BorderStyle.SINGLE, size: 12, color: "1C1917", space: 8 },
+      bottom: { style: BorderStyle.SINGLE, size: 12, color: "1C1917", space: 8 },
+      left: { style: BorderStyle.SINGLE, size: 12, color: "1C1917", space: 10 },
+      right: { style: BorderStyle.SINGLE, size: 12, color: "1C1917", space: 10 },
+    };
+    const shade = { type: ShadingType.CLEAR, fill: "F5F5F4" as const };
+    return [
+      new Paragraph({
+        shading: shade,
+        border,
+        spacing: { before: 200, after: 60 },
+        children: [new TextRun({ text: node.title, bold: true, font: FONT, size: 24 })],
+      }),
+      ...node.items.map(
+        (item, index) =>
+          new Paragraph({
+            shading: shade,
+            border: {
+              left: border.left,
+              right: border.right,
+              bottom: index === node.items.length - 1 ? border.bottom : { style: BorderStyle.NIL, size: 0, color: "FFFFFF", space: 0 },
+              top: { style: BorderStyle.NIL, size: 0, color: "FFFFFF", space: 0 },
+            },
+            spacing: { after: index === node.items.length - 1 ? 200 : 40 },
+            indent: { left: 288 },
+            children: [
+              new TextRun({ text: `${index + 1}. `, bold: true, font: FONT, size: BODY }),
+              ...partRuns(item),
+            ],
+          }),
+      ),
+    ];
+  }
   if (node.type === "h1" || node.type === "h2") {
     return [
       new Paragraph({

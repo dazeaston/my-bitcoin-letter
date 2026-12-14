@@ -4,11 +4,41 @@ export const LETTER_DISCLAIMER =
 export const SHORT_DISCLAIMER =
   "Educational guidance only — not legal, financial, or tax advice. You are responsible for your own decisions. Never put seed phrases in a will or any document that could become public.";
 
+export const NEVER_DO_HEADING = "Never do these things";
+
+export type NeverDoKind = "words" | "passphrase" | "shares";
+
+/** Heir warnings shared by the letter callout and the FAQ. */
+export function neverDoItems(kind: NeverDoKind = "words"): string[] {
+  const secret =
+    kind === "passphrase" ? "recovery words or passphrase" : kind === "shares" ? "shares" : "recovery words";
+  const askFor =
+    kind === "passphrase"
+      ? "recovery words or a passphrase"
+      : kind === "shares"
+        ? "shares"
+        : "recovery words";
+  return [
+    `Never type the ${secret} into any website, app, email or message. The only place they should ever be entered is the new hardware wallet itself.`,
+    `Never photograph or scan them, or store them on a phone, computer or cloud service.`,
+    `Never trust anyone who contacts you offering help, including people claiming to be from the wallet maker, an exchange, the police or a "recovery" service. Genuine companies never ask for ${askFor}.`,
+    `Services that promise to "recover" Bitcoin for a fee are a common scam.`,
+    `Never download a wallet app from a link someone sends you, an advert or a search result. Type the manufacturer's website address yourself.`,
+    `Never use a hardware wallet that arrives already set up, comes with words already printed on a card, or was bought second-hand.`,
+    `Don't rush. Nothing needs to happen quickly, and anyone pushing you to hurry is a warning sign.`,
+  ];
+}
+
+export function neverDoMarkdown(kind: NeverDoKind): string {
+  return [`### ${NEVER_DO_HEADING}`, "", ...neverDoItems(kind).map((item) => `- ${item}`)].join("\n");
+}
+
 export type { Jurisdiction as Country } from "@/lib/jurisdictions";
 
 export type LetterBlock =
   | { type: "h1"; text: string }
   | { type: "h2"; text: string }
+  | { type: "h3"; text: string }
   | { type: "p"; text: string }
   | { type: "ul"; items: string[] };
 
@@ -46,6 +76,12 @@ export function parseLetter(markdown: string): LetterBlock[] {
       flushParagraph();
       flushList();
       blocks.push({ type: "h2", text: line.slice(3) });
+      continue;
+    }
+    if (line.startsWith("### ")) {
+      flushParagraph();
+      flushList();
+      blocks.push({ type: "h3", text: line.slice(4) });
       continue;
     }
     if (line.startsWith("- ")) {

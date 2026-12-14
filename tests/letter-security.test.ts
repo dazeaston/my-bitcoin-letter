@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildLetter, paragraphText } from "@/lib/letterTemplate";
+import { buildLetter, neverDoCalloutCount, paragraphText } from "@/lib/letterTemplate";
 import { DEFAULT_CHOICES } from "@/lib/letterChoices";
 import { recommendPath } from "@/lib/pathLogic";
 import {
@@ -76,7 +76,7 @@ describe("Shamir path", () => {
       expect(body).not.toContain("plus a copy of this letter");
       expect(body).toContain("Do not give a copy to any share-holder");
       expect(body).toContain("Buy a new Trezor directly from trezor.io");
-      expect(body).toContain("Never type shares into any website or app other than the official one");
+      expect(body).toContain("Never type the shares into any website, app, email or message");
       expect(body).toContain("It is useless on its own");
       expect(body).toContain("Give each share-holder only their own short note");
     }
@@ -307,6 +307,30 @@ describe("heir instructions and backup tests", () => {
         expect(body).toContain(
           "This letter was made with mybitcoinletter.com. That site never asks for seed words, PINs or passphrases, and nobody from it will ever contact you.",
         );
+      }
+    }
+  });
+
+  it("includes the Never do these things box exactly once in each path", () => {
+    for (const region of ["uk", "us"] as const) {
+      for (const pathId of ["path1", "path2", "path3"] as const) {
+        const document = buildLetter(template(region, pathId), { ...DEFAULT_CHOICES, wallet: "Trezor" }, {
+          jurisdiction: region === "us" ? "us" : "england-wales",
+          checklist: "- Check.",
+          answers: { hardwareWallet: "Trezor", backupWords: "12 or 24 words" },
+        });
+        expect(neverDoCalloutCount(document)).toBe(1);
+        const body = paragraphText(document);
+        expect(body).toContain("Never do these things");
+        expect(body).not.toContain("Do not photograph the plate, and do not type the words into a website or an email");
+        expect(body).not.toContain("Do not photograph the paper, and do not type the words into a website or an email");
+        if (pathId === "path1") {
+          expect(body).toContain("Never type the recovery words into any website");
+        } else if (pathId === "path2") {
+          expect(body).toContain("Never type the recovery words or passphrase into any website");
+        } else {
+          expect(body).toContain("Never type the shares into any website");
+        }
       }
     }
   });

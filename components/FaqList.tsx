@@ -7,6 +7,7 @@ import { textLinkClass } from "@/lib/ui";
 type Question = {
   question: string;
   answer: string;
+  bullets?: string[];
   link?: { href: string; label: string };
 };
 
@@ -49,7 +50,14 @@ export default function FaqList({ questions }: { questions: Question[] }) {
             </h2>
             {expanded ? (
               <div id={panelId} className="px-4 pb-5 sm:px-5">
-                <p className="leading-7 text-zinc-300">{item.answer}</p>
+                {item.answer ? <p className="leading-7 text-zinc-300">{item.answer}</p> : null}
+                {item.bullets?.length ? (
+                  <ol className={`list-decimal space-y-2 pl-5 leading-7 text-zinc-300 ${item.answer ? "mt-3" : ""}`}>
+                    {item.bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ol>
+                ) : null}
                 {item.link ? (
                   <p className="mt-3">
                     {item.link.href.startsWith("http://") || item.link.href.startsWith("https://") ? (
