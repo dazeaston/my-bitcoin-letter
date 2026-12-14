@@ -137,19 +137,28 @@ export async function buildLetterDocx(letter: LetterDocument): Promise<Blob> {
     );
     for (const node of section.nodes) children.push(...nodeChildren(node));
   }
-  children.push(
-    new Paragraph({
-      heading: HeadingLevel.HEADING_2,
-      spacing: { before: 280, after: 120 },
-      children: textRuns("Self-review checklist", 26),
-    }),
-  );
-  for (const node of parseLetter(letter.checklist)) {
-    children.push(
-      ...nodeChildren(
-        node.type === "h1" || node.type === "h2" ? { type: "p", parts: splitParts(node.text) } : toLetterNode(node),
-      ),
-    );
+  for (const block of parseLetter(letter.checklist)) {
+    if (block.type === "h1") {
+      children.push(
+        new Paragraph({
+          heading: HeadingLevel.HEADING_2,
+          spacing: { before: 280, after: 120 },
+          children: textRuns(block.text, 26),
+        }),
+      );
+      continue;
+    }
+    if (block.type === "h2") {
+      children.push(
+        new Paragraph({
+          heading: HeadingLevel.HEADING_3,
+          spacing: { before: 200, after: 80 },
+          children: textRuns(block.text, 24),
+        }),
+      );
+      continue;
+    }
+    children.push(...nodeChildren(toLetterNode(block)));
   }
   children.push(
     new Paragraph({
@@ -192,6 +201,15 @@ export async function buildLetterDocx(letter: LetterDocument): Promise<Blob> {
           quickFormat: true,
           run: { font: FONT, size: 26, bold: true, color: "1C1917" },
           paragraph: { spacing: { before: 280, after: 120 } },
+        },
+        {
+          id: "Heading3",
+          name: "Heading 3",
+          basedOn: "Normal",
+          next: "Normal",
+          quickFormat: true,
+          run: { font: FONT, size: 24, bold: true, color: "1C1917" },
+          paragraph: { spacing: { before: 200, after: 80 } },
         },
       ],
     },

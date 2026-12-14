@@ -589,6 +589,36 @@ describe("heir instructions and backup tests", () => {
     expect(panelTopBelowHeader(64, 16)).toBe(80);
     expect(panelTopBelowHeader(72, 16)).toBe(88);
   });
+
+  it("renders the self-review checklist once with subheadings in Word", async () => {
+    const { readFileSync } = await import("node:fs");
+    const checklist = readFileSync(path.join(process.cwd(), "templates", "checklist.md"), "utf8");
+    expect(checklist).toContain(
+      "You have checked your backup using the steps in 'Test your backup', without wiping your only device.",
+    );
+    expect(checklist).not.toContain("You have tested restoring a small amount");
+    expect(checklist.split("# Self-review checklist").length - 1).toBe(1);
+
+    const document = buildLetter(template("uk", "path1"), { ...DEFAULT_CHOICES, wallet: "Trezor" }, {
+      jurisdiction: "england-wales",
+      checklist,
+    });
+    const { writeFileSync, mkdtempSync } = await import("node:fs");
+    const { tmpdir } = await import("node:os");
+    const { join } = await import("node:path");
+    const { execFileSync } = await import("node:child_process");
+    const blob = await buildLetterDocx(document);
+    const dir = mkdtempSync(join(tmpdir(), "letter-docx-checklist-"));
+    const docxPath = join(dir, "letter.docx");
+    writeFileSync(docxPath, Buffer.from(await blob.arrayBuffer()));
+    const xml = execFileSync("unzip", ["-p", docxPath, "word/document.xml"], { encoding: "utf8" });
+    expect(xml.split("Self-review checklist").length - 1).toBe(1);
+    const heading3Texts = [...xml.matchAll(/w:val="Heading3"[\s\S]*?<w:t[^>]*>([^<]*)<\/w:t>/g)].map(
+      (match) => match[1],
+    );
+    expect(heading3Texts).toEqual(["Storage", "People", "The wallet", "After recovery"]);
+    expect(xml).toContain("without wiping your only device");
+  });
 });
 
 describe("security statement", () => {

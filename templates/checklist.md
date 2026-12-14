@@ -15,7 +15,7 @@ Work through this list after you have filled in your letter. Tick a point only w
 ## The wallet
 
 - The hardware wallet was bought directly from the manufacturer.
-- You have tested restoring a small amount, or you have a plan to do that test.
+- You have checked your backup using the steps in 'Test your backup', without wiping your only device.
 
 ## After recovery
 

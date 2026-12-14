@@ -476,7 +476,24 @@ export function formatLetterReviewMarkdown(document: LetterDocument, blank = "__
     emitNodes(section.nodes);
   }
 
-  lines.push("#### Self-review checklist", "");
-  lines.push(document.checklist.trim(), "");
+  for (const block of parseLetter(document.checklist)) {
+    if (block.type === "h1") {
+      lines.push("", `#### ${block.text}`, "");
+      continue;
+    }
+    if (block.type === "h2") {
+      lines.push("", `##### ${block.text}`, "");
+      continue;
+    }
+    if (block.type === "p") {
+      const text = block.text.trim();
+      if (text) lines.push(text, "");
+      continue;
+    }
+    if (block.type === "ul") {
+      for (const item of block.items) lines.push(`- ${item}`);
+      lines.push("");
+    }
+  }
   return lines.join("\n").replace(/\n{3,}/g, "\n\n");
 }

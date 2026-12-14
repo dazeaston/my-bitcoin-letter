@@ -23,6 +23,7 @@ import {
   type LetterDocument,
   type LetterNode,
 } from "@/lib/letterTemplate";
+import { parseLetter, type LetterBlock } from "@/lib/letterContent";
 import { jurisdictionNote, type Jurisdiction } from "@/lib/jurisdictions";
 import { getRecommendationReasons } from "@/lib/reasons";
 import { track } from "@/lib/track";
@@ -252,13 +253,16 @@ export default function LetterStudio({
           <p className="text-sm leading-6 text-zinc-300">Keep the letter and the metal backup in different places. The letter only records the general kind of place. The exact spot is written by hand.</p>
         </Section>
         <Section id="section-checklist" title="Checklist">
-          <pre className="whitespace-pre-wrap text-sm leading-6 text-zinc-300">{letter.checklist}</pre>
+          <ChecklistView markdown={letter.checklist} tone="screen" />
         </Section>
         <Section id="section-wills" title="Wills note">
           <p className="text-sm leading-6 text-zinc-300">{note ?? "Do not put seed words, PINs, or the precise hiding place in a will. A will can become public."}</p>
         </Section>
         <Section id="section-test" title="Test your backup">
-          <p className="text-sm leading-6 text-zinc-300">Before you rely on the backup, restore a small amount and confirm you can send it back.</p>
+          <p className="text-sm leading-6 text-zinc-300">
+            Check your backup without wiping anything. The full steps are in the &apos;Test your backup&apos; section of your
+            letter.
+          </p>
         </Section>
       </div>
 
@@ -279,12 +283,65 @@ export default function LetterStudio({
 
       <div className="print-sheet hidden print:block">
         <LetterView document={letter} />
-        <h2 className="mt-8 text-xl font-semibold">Self-review checklist</h2>
-        <pre className="mt-3 whitespace-pre-wrap text-sm">{letter.checklist}</pre>
+        <ChecklistView markdown={letter.checklist} tone="print" />
         <p className="print-footer">Do not store this letter with your seed backup.</p>
       </div>
     </div>
   );
+}
+
+function ChecklistView({ markdown, tone }: { markdown: string; tone: "screen" | "print" }) {
+  const blocks = parseLetter(markdown);
+  if (tone === "screen") {
+    return (
+      <div className="text-sm leading-6 text-zinc-300">
+        {blocks.map((block, index) => (
+          <ChecklistBlock key={index} block={block} tone="screen" />
+        ))}
+      </div>
+    );
+  }
+  return (
+    <div className="mt-8 font-serif text-[17px] leading-8 text-stone-900">
+      {blocks.map((block, index) => (
+        <ChecklistBlock key={index} block={block} tone="print" />
+      ))}
+    </div>
+  );
+}
+
+function ChecklistBlock({ block, tone }: { block: LetterBlock; tone: "screen" | "print" }) {
+  if (block.type === "h1") {
+    return (
+      <h3 className={tone === "screen" ? "text-base font-semibold text-zinc-50" : "text-2xl font-semibold"}>
+        {block.text}
+      </h3>
+    );
+  }
+  if (block.type === "h2") {
+    return (
+      <h4
+        className={
+          tone === "screen" ? "mt-4 text-sm font-semibold text-zinc-100" : "mt-4 text-xl font-semibold"
+        }
+      >
+        {block.text}
+      </h4>
+    );
+  }
+  if (block.type === "p") {
+    return <p className="mt-3">{block.text}</p>;
+  }
+  if (block.type === "ul") {
+    return (
+      <ul className={tone === "screen" ? "mt-3 list-disc space-y-2 pl-5" : "mt-3 list-disc pl-5"}>
+        {block.items.map((item, index) => (
+          <li key={index}>{item}</li>
+        ))}
+      </ul>
+    );
+  }
+  return null;
 }
 
 export function LetterView({ document }: { document: LetterDocument }) {
