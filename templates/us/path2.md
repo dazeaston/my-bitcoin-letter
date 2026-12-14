@@ -16,6 +16,9 @@ Note A (the sealed letter for the heir), stored at [Location of sealed letter]:
 
 My name is [Your full name]. This letter is for [Name of trusted person]. The Bitcoin needs the metal seed and a separate passphrase. The passphrase is not written here. The metal seed plate is stored at [Location of metal seed backup]. Ask [Name of second person] for the passphrase, in person, after my death. Do not ask them where they keep it. The wallet is a [Wallet type]. Buy a new one only from the manufacturer's own website, not from a shop or an online marketplace. My backup has [[blank:how many backup words]].
 
+This letter was written on [[blank:date]]. Checked and still correct on:
+[[blank:date]] [[blank:date]] [[blank:date]]
+
 ### Who to call first
 
 Before you do anything with the wallet, call [[blank:name of person to call first]] on [[blank:their phone number]]. I have told them this letter exists. They can help you through it, but they should never ask to see the recovery words or passphrase.
@@ -74,6 +77,7 @@ Tell [Name of trusted person] that Note A exists and where it is stored. Do not 
 - Buy the hardware wallet only from the manufacturer's website.
 - Tell [Name of trusted person] that Note A exists and that it is stored at [Location of sealed letter]. Do not give them the seed.
 - Tell the person under 'Who to call first' that they're named in this letter, and check the phone number is still right each year.
+- Each year, check the whole letter is still correct and write the date under 'Checked and still correct on'.
 - Agree that [Name of trusted person] and [Name of second person] will meet in person after your death so the passphrase can be handed over safely.
 
 ## US wills
@@ -83,3 +87,14 @@ In the United States a will is usually filed with the probate court, so it is a 
 ## Test your backup
 
 Send a small amount of Bitcoin to this wallet. Restore on a spare device. Check that the coins appear only when you enter the passphrase, and that an empty wallet appears without it. Then send the small amount back. If you can open it with the seed alone, the passphrase was not saved, and the backup is not the one you meant to leave.
+
+## Practice run with your heir (optional)
+
+The best way to find gaps in this letter is to watch someone follow it. Use a practice wallet, never your real one.
+
+- Set up a spare hardware wallet with brand-new practice words. Never use your main device or your real recovery words for this.
+- Give the practice wallet its own practice passphrase too, so your heir sees the wallet look empty without it.
+- Write the practice words on a card clearly marked PRACTICE. Send the practice wallet a tiny amount of Bitcoin, then reset the spare device.
+- Give your heir the practice card and an unfilled printout of this letter, so your real locations stay private. Ask them to restore the practice wallet on the spare device, following only the letter. Don't help unless they are stuck.
+- Note every place they hesitate, and improve the letter.
+- Afterwards, send the tiny amount back, reset the spare device and destroy the practice card, so it can never be mistaken for your real backup.

@@ -14,6 +14,9 @@ Complete the blank lines by hand after printing. Do not add the seed words, the 
 
 My name is [Your full name]. I hold Bitcoin in self-custody. This letter is for [Name of trusted person]. It is not the backup itself.
 
+This letter was written on [[blank:date]]. Checked and still correct on:
+[[blank:date]] [[blank:date]] [[blank:date]]
+
 ### Who to call first
 
 Before you do anything with the wallet, call [[blank:name of person to call first]] on [[blank:their phone number]]. I have told them this letter exists. They can help you through it, but they should never ask to see the recovery words.
@@ -65,6 +68,7 @@ Tell [Name of trusted person] that this letter exists and where it is stored. Do
 - Fill in this letter, leave the seed words out of it, and store it at [Location of sealed letter].
 - Tell [Name of trusted person] that this letter exists and that it is stored at [Location of sealed letter]. Do not give them the seed.
 - Tell the person under 'Who to call first' that they're named in this letter, and check the phone number is still right each year.
+- Each year, check the whole letter is still correct and write the date under 'Checked and still correct on'.
 - Your family will not need your PIN. Don't write it down with anything else.
 
 ## US wills
@@ -74,3 +78,13 @@ In the United States a will is usually filed with the probate court and can beco
 ## Test your backup
 
 Check your backup without wiping anything. Trezor devices have a **Check backup** feature in Trezor Suite that confirms the words match, without resetting the device. For other wallets, restore the backup onto a **second, spare device** and check the same balance appears. Never wipe your only device until you've confirmed the backup works. If the restore fails, fix the backup now, while you can still read it.
+
+## Practice run with your heir (optional)
+
+The best way to find gaps in this letter is to watch someone follow it. Use a practice wallet, never your real one.
+
+- Set up a spare hardware wallet with brand-new practice words. Never use your main device or your real recovery words for this.
+- Write the practice words on a card clearly marked PRACTICE. Send the practice wallet a tiny amount of Bitcoin, then reset the spare device.
+- Give your heir the practice card and an unfilled printout of this letter, so your real locations stay private. Ask them to restore the practice wallet on the spare device, following only the letter. Don't help unless they are stuck.
+- Note every place they hesitate, and improve the letter.
+- Afterwards, send the tiny amount back, reset the spare device and destroy the practice card, so it can never be mistaken for your real backup.

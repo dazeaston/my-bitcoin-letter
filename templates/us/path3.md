@@ -14,6 +14,9 @@ Complete the blank lines by hand after printing. Do not type share data into thi
 
 My name is [Your full name]. This letter is for [Name of trusted person]. My Bitcoin backup is a Shamir backup on a Trezor, not a single seed plate.
 
+This letter was written on [[blank:date]]. Checked and still correct on:
+[[blank:date]] [[blank:date]] [[blank:date]]
+
 ### Who to call first
 
 Before you do anything with the wallet, call [[blank:name of person to call first]] on [[blank:their phone number]]. I have told them this letter exists. They can help you through it, but they should never ask to see the shares.
@@ -105,6 +108,7 @@ Tell [Name of trusted person] that this letter exists and where it is stored. Do
 - Fill in this sealed letter with who holds each share, but not the share data, and keep it at [Location of sealed letter].
 - Tell [Name of trusted person] that this letter exists and that it is stored at [Location of sealed letter]. Do not give them a share.
 - Tell the person under 'Who to call first' that they're named in this letter, and check the phone number is still right each year.
+- Each year, check the whole letter is still correct and write the date under 'Checked and still correct on'.
 - Tell [Name of trusted person] how many shares are needed and who to contact for each share.
 - Leave a pointer to the official recovery steps for [Recovery method], so your heir is not inventing a process.
 
@@ -115,3 +119,13 @@ In the United States a will can become a public record once it is filed in proba
 ## Test your backup
 
 Move a small amount of Bitcoin into this setup. Recover it using only the required number of shares, without looking at the ones you meant to leave unused. Send that small amount back once you have confirmed the recovery works. Repeat the test if you later change the threshold or replace a share.
+
+## Practice run with your heir (optional)
+
+The best way to find gaps in this letter is to watch someone follow it. Use a practice wallet, never your real one.
+
+- Set up a spare Trezor with brand-new practice shares. Never use your main device or your real shares for this. Create practice shares the same way, so your heir practises combining them.
+- Write the practice shares on cards clearly marked PRACTICE. Send the practice wallet a tiny amount of Bitcoin, then reset the spare device.
+- Give your heir the practice cards and an unfilled printout of this letter, so your real locations stay private. Ask them to restore the practice wallet on the spare Trezor, following only the letter. Don't help unless they are stuck.
+- Note every place they hesitate, and improve the letter.
+- Afterwards, send the tiny amount back, reset the spare device and destroy the practice cards, so they can never be mistaken for your real backup.

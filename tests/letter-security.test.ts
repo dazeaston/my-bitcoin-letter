@@ -438,6 +438,85 @@ describe("heir instructions and backup tests", () => {
     expect(readFileSync(docxPath).length).toBeGreaterThan(1000);
   });
 
+  it("adds date lines once and a practice run after Test your backup", async () => {
+    for (const region of ["uk", "us"] as const) {
+      for (const pathId of ["path1", "path2", "path3"] as const) {
+        const document = buildLetter(template(region, pathId), { ...DEFAULT_CHOICES, wallet: "Trezor" }, {
+          jurisdiction: region === "us" ? "us" : "england-wales",
+          checklist: "- Check.",
+          answers: { hardwareWallet: "Trezor", backupWords: "12 or 24 words" },
+        });
+        const body = paragraphText(document);
+        expect(body.split("This letter was written on").length - 1).toBe(1);
+        expect(body).toContain(
+          "Each year, check the whole letter is still correct and write the date under 'Checked and still correct on'",
+        );
+
+        const dateNodes = document.sections
+          .flatMap((section) => section.nodes)
+          .filter(
+            (node) =>
+              node.type === "p" && partsText(node.parts).includes("This letter was written on"),
+          );
+        expect(dateNodes).toHaveLength(1);
+        const dateNode = dateNodes[0];
+        if (dateNode?.type !== "p") throw new Error("expected date paragraph");
+        expect(partsText(dateNode.parts)).toContain("Checked and still correct on");
+        const dateBlanks = dateNode.parts.filter((part) => part.type === "blank" && part.label === "date");
+        expect(dateBlanks).toHaveLength(4);
+
+        const sectionTitles = document.sections.map((section) => section.title);
+        const testIndex = sectionTitles.findIndex((title) => title.toLowerCase().includes("test your backup"));
+        const practiceIndex = sectionTitles.findIndex((title) =>
+          title.toLowerCase().includes("practice run with your heir"),
+        );
+        expect(testIndex).toBeGreaterThanOrEqual(0);
+        expect(practiceIndex).toBe(testIndex + 1);
+        expect(sectionTitles.filter((title) => title.toLowerCase().includes("practice run with your heir"))).toHaveLength(
+          1,
+        );
+        expect(body).toContain("never your real one");
+        expect(document.sections.every((section) => section.part !== "letter" || !section.title.toLowerCase().includes("practice"))).toBe(
+          true,
+        );
+        expect(document.sections.find((section) => section.title.toLowerCase().includes("practice"))?.part).toBe(
+          "notes",
+        );
+        expect(document.sections.flatMap((section) => section.nodes).every((node) => node.type !== "handwrite")).toBe(
+          true,
+        );
+
+        if (pathId === "path2") {
+          expect(body).toContain(
+            "Give the practice wallet its own practice passphrase too, so your heir sees the wallet look empty without it",
+          );
+        }
+        if (pathId === "path3") {
+          expect(body).toContain("spare Trezor");
+          expect(body).toContain("Create practice shares the same way, so your heir practises combining them");
+        }
+      }
+    }
+
+    const document = buildLetter(template("uk", "path1"), { ...DEFAULT_CHOICES, wallet: "Trezor" }, {
+      jurisdiction: "england-wales",
+      checklist: "- Check.",
+    });
+    const { writeFileSync, mkdtempSync } = await import("node:fs");
+    const { tmpdir } = await import("node:os");
+    const { join } = await import("node:path");
+    const { execFileSync } = await import("node:child_process");
+    const blob = await buildLetterDocx(document);
+    const dir = mkdtempSync(join(tmpdir(), "letter-docx-practice-"));
+    const docxPath = join(dir, "letter.docx");
+    writeFileSync(docxPath, Buffer.from(await blob.arrayBuffer()));
+    const xml = execFileSync("unzip", ["-p", docxPath, "word/document.xml"], { encoding: "utf8" });
+    expect(xml).toContain("This letter was written on");
+    expect(xml).toContain("Checked and still correct on");
+    expect(xml).toContain("Practice run with your heir (optional)");
+    expect(xml).toContain("never your real one");
+  });
+
   it("adds the passphrase Important box exactly once and drops the duplicate warning", () => {
     for (const region of ["uk", "us"] as const) {
       const document = buildLetter(template(region, "path2"), { ...DEFAULT_CHOICES, wallet: "BitBox02" }, {
