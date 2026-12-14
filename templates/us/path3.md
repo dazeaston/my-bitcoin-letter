@@ -15,7 +15,7 @@ Complete the blank lines by hand after printing. Do not type share data into thi
 My name is [Your full name]. This letter is for [Name of trusted person]. My Bitcoin backup is a Shamir backup on a Trezor, not a single seed plate.
 
 This letter was written on [[blank:date]]. Checked and still correct on:
-[[blank:date]] [[blank:date]] [[blank:date]]
+[[blank]] [[blank]] [[blank]]
 
 ### Who to call first
 
@@ -124,7 +124,7 @@ Move a small amount of Bitcoin into this setup. Recover it using only the requir
 
 The best way to find gaps in this letter is to watch someone follow it. Use a practice wallet, never your real one.
 
-- Set up a spare Trezor with brand-new practice shares. Never use your main device or your real shares for this. Create practice shares the same way, so your heir practises combining them.
+- Set up a spare Trezor with brand-new practice shares, so your heir practises combining them. Never use your main device or your real shares for this.
 - Write the practice shares on cards clearly marked PRACTICE. Send the practice wallet a tiny amount of Bitcoin, then reset the spare device.
 - Give your heir the practice cards and an unfilled printout of this letter, so your real locations stay private. Ask them to restore the practice wallet on the spare Trezor, following only the letter. Don't help unless they are stuck.
 - Note every place they hesitate, and improve the letter.

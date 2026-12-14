@@ -17,7 +17,7 @@ Note A (the sealed letter for the heir), stored at [Location of sealed letter]:
 My name is [Your full name]. This letter is for [Name of trusted person]. The Bitcoin needs the metal seed and a separate passphrase. The passphrase is not written here. The metal seed plate is stored at [Location of metal seed backup]. Ask [Name of second person] for the passphrase, in person, after my death. Do not ask them where they keep it. The wallet is a [Wallet type]. Buy a new one only from the manufacturer's own website, not from a shop or an online marketplace. My backup has [[blank:how many backup words]].
 
 This letter was written on [[blank:date]]. Checked and still correct on:
-[[blank:date]] [[blank:date]] [[blank:date]]
+[[blank]] [[blank]] [[blank]]
 
 ### Who to call first
 
@@ -93,7 +93,7 @@ Send a small amount of Bitcoin to this wallet. Restore on a spare device. Check 
 The best way to find gaps in this letter is to watch someone follow it. Use a practice wallet, never your real one.
 
 - Set up a spare hardware wallet with brand-new practice words. Never use your main device or your real recovery words for this.
-- Give the practice wallet its own practice passphrase too, so your heir sees the wallet look empty without it.
+- Give the practice wallet its own practice passphrase, written on a separate card marked PRACTICE, so your heir sees the wallet look empty without it.
 - Write the practice words on a card clearly marked PRACTICE. Send the practice wallet a tiny amount of Bitcoin, then reset the spare device.
 - Give your heir the practice card and an unfilled printout of this letter, so your real locations stay private. Ask them to restore the practice wallet on the spare device, following only the letter. Don't help unless they are stuck.
 - Note every place they hesitate, and improve the letter.

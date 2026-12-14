@@ -4,10 +4,12 @@ import { describe, expect, it } from "vitest";
 import {
   buildLetter,
   calloutCount,
+  isShortBlank,
   letterTables,
   neverDoCalloutCount,
   paragraphText,
   partsText,
+  splitParts,
 } from "@/lib/letterTemplate";
 import {
   DONT_RUSH_ITEM,
@@ -462,8 +464,12 @@ describe("heir instructions and backup tests", () => {
         const dateNode = dateNodes[0];
         if (dateNode?.type !== "p") throw new Error("expected date paragraph");
         expect(partsText(dateNode.parts)).toContain("Checked and still correct on");
-        const dateBlanks = dateNode.parts.filter((part) => part.type === "blank" && part.label === "date");
-        expect(dateBlanks).toHaveLength(4);
+        const blanks = dateNode.parts.filter((part) => part.type === "blank");
+        expect(blanks).toHaveLength(4);
+        expect(blanks[0]).toMatchObject({ type: "blank", label: "date", suffix: "." });
+        expect(blanks.slice(1).every((part) => part.type === "blank" && !part.label)).toBe(true);
+        expect(blanks.every((part) => part.type === "blank" && isShortBlank(part))).toBe(true);
+        expect(dateNode.parts.filter((part) => part.type === "blank" && part.label === "date")).toHaveLength(1);
 
         const sectionTitles = document.sections.map((section) => section.title);
         const testIndex = sectionTitles.findIndex((title) => title.toLowerCase().includes("test your backup"));
@@ -488,12 +494,13 @@ describe("heir instructions and backup tests", () => {
 
         if (pathId === "path2") {
           expect(body).toContain(
-            "Give the practice wallet its own practice passphrase too, so your heir sees the wallet look empty without it",
+            "Give the practice wallet its own practice passphrase, written on a separate card marked PRACTICE, so your heir sees the wallet look empty without it",
           );
         }
         if (pathId === "path3") {
-          expect(body).toContain("spare Trezor");
-          expect(body).toContain("Create practice shares the same way, so your heir practises combining them");
+          expect(body).toContain(
+            "Set up a spare Trezor with brand-new practice shares, so your heir practises combining them. Never use your main device or your real shares for this.",
+          );
         }
       }
     }
@@ -515,6 +522,24 @@ describe("heir instructions and backup tests", () => {
     expect(xml).toContain("Checked and still correct on");
     expect(xml).toContain("Practice run with your heir (optional)");
     expect(xml).toContain("never your real one");
+    expect(xml).toContain("(write date)");
+    expect(xml.split("(write date)").length - 1).toBe(1);
+  });
+
+  it("keeps trailing punctuation on blanks and supports unlabeled blanks", () => {
+    const parts = splitParts("written on [[blank:date]]. Checked on: [[blank]] [[blank]]");
+    expect(parts).toEqual([
+      { type: "text", text: "written on " },
+      { type: "blank", label: "date", suffix: "." },
+      { type: "text", text: " Checked on: " },
+      { type: "blank", label: undefined },
+      { type: "text", text: " " },
+      { type: "blank", label: undefined },
+    ]);
+    expect(partsText(parts)).toBe("written on ______. Checked on: ______ ______");
+    expect(isShortBlank({ type: "blank", label: "date" })).toBe(true);
+    expect(isShortBlank({ type: "blank" })).toBe(true);
+    expect(isShortBlank({ type: "blank", label: "your full name" })).toBe(false);
   });
 
   it("adds the passphrase Important box exactly once and drops the duplicate warning", () => {

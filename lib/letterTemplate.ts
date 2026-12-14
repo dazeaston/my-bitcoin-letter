@@ -20,8 +20,13 @@ export type HandwriteBlock = {
 
 export type InlinePart =
   | { type: "text"; text: string }
-  | { type: "blank"; label: string }
+  | { type: "blank"; label?: string; suffix?: string }
   | { type: "bold"; text: string };
+
+/** Date blanks (labelled "date" or unlabeled) render shorter so check dates fit one line. */
+export function isShortBlank(part: { type: "blank"; label?: string }): boolean {
+  return !part.label || part.label === "date";
+}
 
 export type LetterNode =
   | { type: "h1" | "h2"; text: string }
@@ -311,7 +316,8 @@ function sectionId(title: string): string {
   return lower.replace(/[^a-z0-9]+/g, "-");
 }
 
-const BLANK = /\[\[blank:([^\]]+)\]\]/g;
+const BLANK = /\[\[blank(?::([^\]]*))?\]\]/g;
+const TRAILING_PUNCT = /^[.,;:!?)]+/;
 const BOLD = /\*\*([^*]+)\*\*/g;
 
 function splitBold(text: string): InlinePart[] {
@@ -333,8 +339,16 @@ export function splitParts(text: string): InlinePart[] {
   for (const match of text.matchAll(BLANK)) {
     const index = match.index ?? 0;
     if (index > last) parts.push(...splitBold(text.slice(last, index)));
-    parts.push({ type: "blank", label: match[1] });
     last = index + match[0].length;
+    const rawLabel = match[1];
+    const label = rawLabel && rawLabel.length > 0 ? rawLabel : undefined;
+    let suffix: string | undefined;
+    const punct = text.slice(last).match(TRAILING_PUNCT);
+    if (punct) {
+      suffix = punct[0];
+      last += punct[0].length;
+    }
+    parts.push(suffix ? { type: "blank", label, suffix } : { type: "blank", label });
   }
   if (last < text.length) parts.push(...splitBold(text.slice(last)));
   if (parts.length === 0) parts.push({ type: "text", text: "" });
@@ -358,7 +372,7 @@ function toNode(block: LetterBlock): LetterNode {
 export function partsText(parts: InlinePart[], blank = "______"): string {
   return parts
     .map((part) => {
-      if (part.type === "blank") return blank;
+      if (part.type === "blank") return `${blank}${part.suffix ?? ""}`;
       return part.text;
     })
     .join("");

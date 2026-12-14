@@ -16,12 +16,17 @@ import {
   needsChildRecipientPick,
   recipientOptionsForAnswers,
 } from "@/lib/initialLetterChoices";
-import { buildLetter, type InlinePart, type LetterDocument, type LetterNode } from "@/lib/letterTemplate";
+import {
+  buildLetter,
+  isShortBlank,
+  type InlinePart,
+  type LetterDocument,
+  type LetterNode,
+} from "@/lib/letterTemplate";
 import { jurisdictionNote, type Jurisdiction } from "@/lib/jurisdictions";
 import { getRecommendationReasons } from "@/lib/reasons";
 import { track } from "@/lib/track";
 import { getShamirFallbackNote, recommendPath, type Answers } from "@/lib/pathLogic";
-import { panelTopBelowHeader } from "@/lib/layout";
 import { primaryButtonClass, secondaryButtonClass, textLinkClass } from "@/lib/ui";
 
 const LETTER_FILENAME = "bitcoin-letter-of-instruction.docx";
@@ -64,7 +69,6 @@ export default function LetterStudio({
   const [showNext, setShowNext] = useState(false);
   const [flash, setFlash] = useState(false);
   const [footerInView, setFooterInView] = useState(false);
-  const [desktopPanelTop, setDesktopPanelTop] = useState<number | null>(null);
   const seen = useRef(new Set<string>());
   const reasons = getRecommendationReasons(answers);
   const note = jurisdictionNote(jurisdiction);
@@ -80,32 +84,6 @@ export default function LetterStudio({
     });
     observer.observe(footer);
     return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const header = document.getElementById("site-header");
-    const desktop = window.matchMedia("(min-width: 1024px)");
-
-    function updateTop() {
-      if (!desktop.matches || !header) {
-        setDesktopPanelTop(null);
-        return;
-      }
-      setDesktopPanelTop(panelTopBelowHeader(header.getBoundingClientRect().bottom));
-    }
-
-    updateTop();
-    const ro = header ? new ResizeObserver(updateTop) : null;
-    if (header && ro) ro.observe(header);
-    desktop.addEventListener("change", updateTop);
-    window.addEventListener("resize", updateTop);
-    window.addEventListener("scroll", updateTop, { passive: true });
-    return () => {
-      ro?.disconnect();
-      desktop.removeEventListener("change", updateTop);
-      window.removeEventListener("resize", updateTop);
-      window.removeEventListener("scroll", updateTop);
-    };
   }, []);
   const recipientOptions = recipientOptionsForAnswers(answers);
 
@@ -156,30 +134,35 @@ export default function LetterStudio({
 
   const floatingVisible = !footerInView;
 
+  const downloadActions = (
+    <>
+      <div className="flex flex-col gap-2">
+        <button type="button" className={primaryButtonClass} disabled={disabled} title={hint} onClick={() => download(false)}>
+          {status === "working" ? "Preparing Word document..." : "Download Word"}
+        </button>
+        <button type="button" className={secondaryButtonClass} disabled={disabled} title={hint} onClick={() => printLetter("pdf")}>
+          Download PDF
+        </button>
+        <button type="button" className={secondaryButtonClass} disabled={disabled} title={hint} onClick={() => printLetter("print")}>
+          Print
+        </button>
+      </div>
+      {!acknowledged ? <p className="mt-2 text-xs leading-5 text-zinc-400">{hint}</p> : null}
+      {status === "print" ? (
+        <p className="mt-2 text-xs leading-5 text-zinc-300">In the print dialog, choose Save as PDF if you want a PDF file.</p>
+      ) : null}
+    </>
+  );
+
   return (
     <div className="pb-[calc(11rem+env(safe-area-inset-bottom))] lg:pb-0">
       <div
         id="download-panel"
-        style={desktopPanelTop != null ? { top: desktopPanelTop } : undefined}
-        className={`no-print fixed inset-x-0 bottom-0 z-30 border-t border-zinc-800 bg-[#0c0c0c]/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-opacity duration-200 motion-reduce:transition-none lg:inset-x-auto lg:bottom-auto lg:right-6 lg:w-72 lg:rounded-2xl lg:border lg:pb-3 lg:opacity-100 ${
-          floatingVisible ? "opacity-100" : "pointer-events-none opacity-0 lg:pointer-events-auto lg:opacity-100"
+        className={`no-print fixed inset-x-0 bottom-0 z-30 border-t border-zinc-800 bg-[#0c0c0c]/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-opacity duration-200 motion-reduce:transition-none lg:hidden ${
+          floatingVisible ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
-        <div className="flex flex-col gap-2">
-          <button type="button" className={primaryButtonClass} disabled={disabled} title={hint} onClick={() => download(false)}>
-            {status === "working" ? "Preparing Word document..." : "Download Word"}
-          </button>
-          <button type="button" className={secondaryButtonClass} disabled={disabled} title={hint} onClick={() => printLetter("pdf")}>
-            Download PDF
-          </button>
-          <button type="button" className={secondaryButtonClass} disabled={disabled} title={hint} onClick={() => printLetter("print")}>
-            Print
-          </button>
-        </div>
-        {!acknowledged ? <p className="mt-2 text-xs leading-5 text-zinc-400">{hint}</p> : null}
-        {status === "print" ? (
-          <p className="mt-2 text-xs leading-5 text-zinc-300">In the print dialog, choose Save as PDF if you want a PDF file.</p>
-        ) : null}
+        {downloadActions}
       </div>
 
       <p className="text-sm text-zinc-400">Recommendation</p>
@@ -221,35 +204,43 @@ export default function LetterStudio({
       </div>
 
       <div className="mt-4 grid gap-6 lg:grid-cols-2">
-        <form className={`no-print flex flex-col gap-5 rounded-2xl border border-zinc-700 bg-zinc-900 p-5 ${pane === "preview" ? "hidden lg:block" : ""}`}>
-          <h3 className="text-lg font-semibold text-zinc-50">Tailor your letter</h3>
-          <ChoiceGroup
-            legend="Who is the letter for?"
-            name="recipient"
-            value={choices.recipient ?? ""}
-            options={recipientOptions.map((item) => ({ value: item.id, label: item.label }))}
-            onChange={(value) => choose("recipient", value as RecipientId)}
-          />
-          {needChildPick ? (
-            <p className="text-sm leading-6 text-amber-200">Tap My son or My daughter so the letter names the right person.</p>
-          ) : null}
-          <ChoiceGroup legend="Hardware wallet" name="wallet" value={choices.wallet} options={WALLET_CHOICES.map((label) => ({ value: label, label }))} onChange={(value) => choose("wallet", value)} />
-          <ChoiceGroup legend="Where the sealed letter will be kept" name="letterKeep" value={choices.letterKeep} options={LETTER_KEEPS.map((item) => ({ value: item.id, label: item.label }))} onChange={(value) => choose("letterKeep", value)} />
-          <ChoiceGroup legend="Who else knows the letter exists" name="whoKnows" value={choices.whoKnows} options={WHO_KNOWS.map((item) => ({ value: item.id, label: item.label }))} onChange={(value) => choose("whoKnows", value)} />
-          <ChoiceGroup legend="Tone" name="tone" value={choices.tone} options={TONES.map((item) => ({ value: item.id, label: item.label }))} onChange={(value) => choose("tone", value)} />
-          <button type="button" className={secondaryButtonClass} disabled={disabled} title={hint} onClick={() => download(true)}>
-            Prefer to do everything offline? Download the blank letter.
-          </button>
-          <details className="text-sm leading-6 text-zinc-300">
-            <summary className="cursor-pointer font-medium text-zinc-100">Why we don&apos;t ask for names or locations</summary>
-            <p className="mt-3">Anything typed into a website could in theory be read by a browser extension or kept by the browser.</p>
-            <p className="mt-2">A name, the fact that someone holds Bitcoin, and a backup location are exactly what a thief would want together.</p>
-            <p className="mt-2">This tool keeps those details on paper. You write them by hand after printing.</p>
-            <p className="mt-2">
-              <Link href="/faq" className={textLinkClass}>How can I check this tool doesn&apos;t send my data?</Link>
-            </p>
-          </details>
-        </form>
+        <div className={`no-print flex flex-col gap-5 ${pane === "preview" ? "hidden lg:flex" : ""}`}>
+          <form className="flex flex-col gap-5 rounded-2xl border border-zinc-700 bg-zinc-900 p-5">
+            <h3 className="text-lg font-semibold text-zinc-50">Tailor your letter</h3>
+            <ChoiceGroup
+              legend="Who is the letter for?"
+              name="recipient"
+              value={choices.recipient ?? ""}
+              options={recipientOptions.map((item) => ({ value: item.id, label: item.label }))}
+              onChange={(value) => choose("recipient", value as RecipientId)}
+            />
+            {needChildPick ? (
+              <p className="text-sm leading-6 text-amber-200">Tap My son or My daughter so the letter names the right person.</p>
+            ) : null}
+            <ChoiceGroup legend="Hardware wallet" name="wallet" value={choices.wallet} options={WALLET_CHOICES.map((label) => ({ value: label, label }))} onChange={(value) => choose("wallet", value)} />
+            <ChoiceGroup legend="Where the sealed letter will be kept" name="letterKeep" value={choices.letterKeep} options={LETTER_KEEPS.map((item) => ({ value: item.id, label: item.label }))} onChange={(value) => choose("letterKeep", value)} />
+            <ChoiceGroup legend="Who else knows the letter exists" name="whoKnows" value={choices.whoKnows} options={WHO_KNOWS.map((item) => ({ value: item.id, label: item.label }))} onChange={(value) => choose("whoKnows", value)} />
+            <ChoiceGroup legend="Tone" name="tone" value={choices.tone} options={TONES.map((item) => ({ value: item.id, label: item.label }))} onChange={(value) => choose("tone", value)} />
+            <button type="button" className={secondaryButtonClass} disabled={disabled} title={hint} onClick={() => download(true)}>
+              Prefer to do everything offline? Download the blank letter.
+            </button>
+            <details className="text-sm leading-6 text-zinc-300">
+              <summary className="cursor-pointer font-medium text-zinc-100">Why we don&apos;t ask for names or locations</summary>
+              <p className="mt-3">Anything typed into a website could in theory be read by a browser extension or kept by the browser.</p>
+              <p className="mt-2">A name, the fact that someone holds Bitcoin, and a backup location are exactly what a thief would want together.</p>
+              <p className="mt-2">This tool keeps those details on paper. You write them by hand after printing.</p>
+              <p className="mt-2">
+                <Link href="/faq" className={textLinkClass}>How can I check this tool doesn&apos;t send my data?</Link>
+              </p>
+            </details>
+          </form>
+          <div
+            id="download-panel-desktop"
+            className="hidden rounded-2xl border border-zinc-700 bg-[#0c0c0c]/95 p-3 lg:sticky lg:top-20 lg:block"
+          >
+            {downloadActions}
+          </div>
+        </div>
 
         <article id="section-letter" className={`rounded-2xl bg-stone-100 p-6 text-stone-900 shadow-xl motion-safe:transition-shadow ${pane === "choices" ? "hidden lg:block" : ""} ${flash ? "ring-2 ring-[#f7931a]" : ""}`}>
           <LetterView document={letter} />
@@ -322,10 +313,19 @@ function Parts({ parts }: { parts: InlinePart[] }) {
   return parts.map((part, index) => {
     if (part.type === "text") return <span key={index}>{part.text}</span>;
     if (part.type === "bold") return <strong key={index}>{part.text}</strong>;
+    const short = isShortBlank(part);
+    const label = part.label ? (
+      <sub className="ml-1 text-[0.7rem] text-stone-500">(write {part.label})</sub>
+    ) : null;
     return (
-      <span key={index} className="inline-block px-1 align-baseline">
-        <span className="inline-block min-w-36 border-b border-dotted border-stone-600">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-        <sub className="ml-1 text-[0.7rem] text-stone-500">(write {part.label})</sub>
+      <span
+        key={index}
+        className={`inline-flex max-w-full items-baseline whitespace-nowrap align-baseline ${short ? "px-0.5" : "px-1"}`}
+      >
+        <span className={`inline-block border-b border-dotted border-stone-600 ${short ? "min-w-14" : "min-w-36"}`}>
+          &nbsp;&nbsp;&nbsp;&nbsp;{short ? null : <>&nbsp;&nbsp;&nbsp;&nbsp;</>}
+        </span>
+        <>{label}{part.suffix ?? null}</>
       </span>
     );
   });

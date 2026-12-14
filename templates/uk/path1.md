@@ -15,7 +15,7 @@ Complete the blank lines by hand after printing. Do not add the seed words, the 
 My name is [Your full name]. I hold Bitcoin in self-custody. This letter is for [Name of trusted person]. It is not the backup itself.
 
 This letter was written on [[blank:date]]. Checked and still correct on:
-[[blank:date]] [[blank:date]] [[blank:date]]
+[[blank]] [[blank]] [[blank]]
 
 ### Who to call first
 

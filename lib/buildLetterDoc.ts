@@ -17,7 +17,13 @@ import {
 } from "docx";
 import { parseLetter, SHORT_DISCLAIMER } from "@/lib/letterContent";
 import type { ExchangeListDocument } from "@/lib/exchangeList";
-import { splitParts, type InlinePart, type LetterDocument, type LetterNode } from "@/lib/letterTemplate";
+import {
+  isShortBlank,
+  splitParts,
+  type InlinePart,
+  type LetterDocument,
+  type LetterNode,
+} from "@/lib/letterTemplate";
 
 const FONT = "Calibri";
 const BODY = 22;
@@ -29,21 +35,29 @@ function partRuns(parts: InlinePart[], size = BODY) {
     if (part.type === "bold") {
       return [new TextRun({ text: part.text, font: FONT, size, bold: true })];
     }
-    return [
+    const runs: TextRun[] = [
       new TextRun({
-        text: "                    ",
+        text: isShortBlank(part) ? "          " : "                    ",
         font: FONT,
         size,
         underline: { type: UnderlineType.DOTTED },
       }),
-      new TextRun({
-        text: ` (write ${part.label})`,
-        font: FONT,
-        size: 16,
-        italics: true,
-        color: "57534E",
-      }),
     ];
+    if (part.label) {
+      runs.push(
+        new TextRun({
+          text: ` (write ${part.label})`,
+          font: FONT,
+          size: 16,
+          italics: true,
+          color: "57534E",
+        }),
+      );
+    }
+    if (part.suffix) {
+      runs.push(new TextRun({ text: part.suffix, font: FONT, size }));
+    }
+    return runs;
   });
 }
 
