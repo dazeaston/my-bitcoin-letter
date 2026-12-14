@@ -21,6 +21,7 @@ import { jurisdictionNote, type Jurisdiction } from "@/lib/jurisdictions";
 import { getRecommendationReasons } from "@/lib/reasons";
 import { track } from "@/lib/track";
 import { getShamirFallbackNote, recommendPath, type Answers } from "@/lib/pathLogic";
+import { panelTopBelowHeader } from "@/lib/layout";
 import { primaryButtonClass, secondaryButtonClass, textLinkClass } from "@/lib/ui";
 
 const LETTER_FILENAME = "bitcoin-letter-of-instruction.docx";
@@ -63,6 +64,7 @@ export default function LetterStudio({
   const [showNext, setShowNext] = useState(false);
   const [flash, setFlash] = useState(false);
   const [footerInView, setFooterInView] = useState(false);
+  const [desktopPanelTop, setDesktopPanelTop] = useState<number | null>(null);
   const seen = useRef(new Set<string>());
   const reasons = getRecommendationReasons(answers);
   const note = jurisdictionNote(jurisdiction);
@@ -78,6 +80,32 @@ export default function LetterStudio({
     });
     observer.observe(footer);
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const header = document.getElementById("site-header");
+    const desktop = window.matchMedia("(min-width: 1024px)");
+
+    function updateTop() {
+      if (!desktop.matches || !header) {
+        setDesktopPanelTop(null);
+        return;
+      }
+      setDesktopPanelTop(panelTopBelowHeader(header.getBoundingClientRect().bottom));
+    }
+
+    updateTop();
+    const ro = header ? new ResizeObserver(updateTop) : null;
+    if (header && ro) ro.observe(header);
+    desktop.addEventListener("change", updateTop);
+    window.addEventListener("resize", updateTop);
+    window.addEventListener("scroll", updateTop, { passive: true });
+    return () => {
+      ro?.disconnect();
+      desktop.removeEventListener("change", updateTop);
+      window.removeEventListener("resize", updateTop);
+      window.removeEventListener("scroll", updateTop);
+    };
   }, []);
   const recipientOptions = recipientOptionsForAnswers(answers);
 
@@ -131,7 +159,9 @@ export default function LetterStudio({
   return (
     <div className="pb-[calc(11rem+env(safe-area-inset-bottom))] lg:pb-0">
       <div
-        className={`no-print fixed inset-x-0 bottom-0 z-30 border-t border-zinc-800 bg-[#0c0c0c]/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-opacity duration-200 motion-reduce:transition-none lg:inset-x-auto lg:bottom-auto lg:right-6 lg:top-4 lg:w-72 lg:rounded-2xl lg:border lg:pb-3 lg:opacity-100 ${
+        id="download-panel"
+        style={desktopPanelTop != null ? { top: desktopPanelTop } : undefined}
+        className={`no-print fixed inset-x-0 bottom-0 z-30 border-t border-zinc-800 bg-[#0c0c0c]/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-opacity duration-200 motion-reduce:transition-none lg:inset-x-auto lg:bottom-auto lg:right-6 lg:w-72 lg:rounded-2xl lg:border lg:pb-3 lg:opacity-100 ${
           floatingVisible ? "opacity-100" : "pointer-events-none opacity-0 lg:pointer-events-auto lg:opacity-100"
         }`}
       >
@@ -178,7 +208,7 @@ export default function LetterStudio({
         <a href="#section-store" className={textLinkClass}>Where to store it</a>
         <a href="#section-checklist" className={textLinkClass}>Checklist</a>
         <a href="#section-wills" className={textLinkClass}>Wills note</a>
-        <a href="#section-test" className={textLinkClass}>Test with a small amount</a>
+        <a href="#section-test" className={textLinkClass}>Test your backup</a>
       </nav>
 
       <div className="no-print mt-4 flex gap-2 lg:hidden">
@@ -236,7 +266,7 @@ export default function LetterStudio({
         <Section id="section-wills" title="Wills note">
           <p className="text-sm leading-6 text-zinc-300">{note ?? "Do not put seed words, PINs, or the precise hiding place in a will. A will can become public."}</p>
         </Section>
-        <Section id="section-test" title="Test with a small amount">
+        <Section id="section-test" title="Test your backup">
           <p className="text-sm leading-6 text-zinc-300">Before you rely on the backup, restore a small amount and confirm you can send it back.</p>
         </Section>
       </div>
@@ -324,14 +354,49 @@ function NodeView({ node }: { node: LetterNode }) {
     return (
       <aside className="letter-callout mt-4 rounded-md border-2 border-stone-800 bg-stone-100 px-4 py-3 text-stone-900">
         <p className="text-base font-bold tracking-tight">{node.title}</p>
-        <ol className="mt-2 list-decimal space-y-2 pl-5 text-[0.95em] leading-7">
-          {node.items.map((item, index) => (
-            <li key={index}>
-              <Parts parts={item} />
-            </li>
-          ))}
-        </ol>
+        {node.items?.length ? (
+          <ol className="mt-2 list-decimal space-y-2 pl-5 text-[0.95em] leading-7">
+            {node.items.map((item, index) => (
+              <li key={index}>
+                <Parts parts={item} />
+              </li>
+            ))}
+          </ol>
+        ) : null}
+        {node.paragraphs?.map((parts, index) => (
+          <p key={index} className="mt-2 text-[0.95em] leading-7">
+            <Parts parts={parts} />
+          </p>
+        ))}
       </aside>
+    );
+  }
+  if (node.type === "table") {
+    return (
+      <div className="mt-4 overflow-x-auto">
+        <table className="w-full border-collapse text-left text-[0.95em]">
+          <thead>
+            <tr>
+              {node.headers.map((header) => (
+                <th key={header} className="border border-stone-500 bg-stone-100 px-3 py-2 font-semibold text-stone-900">
+                  {header}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {node.rows.map((row, rowIndex) => (
+              <tr key={rowIndex}>
+                {row.map((cell, cellIndex) => (
+                  <td key={cellIndex} className="border border-stone-400 px-3 py-2 align-top">
+                    <Parts parts={cell} />
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     );
   }
   if (node.type === "h1" || node.type === "h2") return <h5 className="mt-4 text-lg font-semibold">{node.text}</h5>;

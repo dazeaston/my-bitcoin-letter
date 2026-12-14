@@ -1,7 +1,15 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildLetter, neverDoCalloutCount, paragraphText } from "@/lib/letterTemplate";
+import {
+  buildLetter,
+  calloutCount,
+  letterTables,
+  neverDoCalloutCount,
+  paragraphText,
+} from "@/lib/letterTemplate";
+import { PASSPHRASE_IMPORTANT_BODY, PASSPHRASE_IMPORTANT_HEADING } from "@/lib/letterContent";
+import { panelTopBelowHeader } from "@/lib/layout";
 import { DEFAULT_CHOICES } from "@/lib/letterChoices";
 import { recommendPath } from "@/lib/pathLogic";
 import {
@@ -49,7 +57,7 @@ describe("passphrase path notes", () => {
     expect(body).toContain(
       "Write two notes. The sealed letter (Note A) never contains the passphrase. The passphrase note (Note B) never says where the seed or this letter is kept.",
     );
-    expect(body).toContain("wallet will open but show");
+    expect(body).toContain("it will open but look empty");
     expect(body).toContain("empty wallet appears without it");
   });
 
@@ -79,6 +87,8 @@ describe("Shamir path", () => {
       expect(body).toContain("Never type the shares into any website, app, email or message");
       expect(body).toContain("It is useless on its own");
       expect(body).toContain("Give each share-holder only their own short note");
+      expect(body).toContain("This is share");
+      expect(body).toContain("Cross out any rows you don't use");
     }
   });
 
@@ -90,6 +100,7 @@ describe("Shamir path", () => {
     expect(notes).not.toMatch(/stored (at|here)|sealed letter is|where share|Location of/i);
     expect(notes).not.toContain("where this letter is kept");
     expect(notes).toContain("give it only to");
+    expect(notes).toContain("This is share");
   });
 
   it("requires Trezor restore wording for 20-word backups", () => {
@@ -333,6 +344,54 @@ describe("heir instructions and backup tests", () => {
         }
       }
     }
+  });
+
+  it("adds the passphrase Important box exactly once and drops the duplicate warning", () => {
+    for (const region of ["uk", "us"] as const) {
+      const document = buildLetter(template(region, "path2"), { ...DEFAULT_CHOICES, wallet: "BitBox02" }, {
+        jurisdiction: region === "us" ? "us" : "england-wales",
+        checklist: "- Check.",
+        answers: { hardwareWallet: "BitBox02", backupWords: "12 or 24 words" },
+      });
+      expect(calloutCount(document, PASSPHRASE_IMPORTANT_HEADING)).toBe(1);
+      const body = paragraphText(document);
+      expect(body).toContain(PASSPHRASE_IMPORTANT_BODY);
+      expect(body).not.toContain("If you get it even slightly wrong");
+      expect(body.split(PASSPHRASE_IMPORTANT_BODY).length - 1).toBe(1);
+    }
+  });
+
+  it("mentions the Yes-ticked passphrase note on the simple path", () => {
+    const body = letterBody("uk", "path1");
+    expect(body).toContain("If 'Yes' is ticked, you will also need the passphrase");
+    expect(body).toContain("Without it, the wallet will look empty, but the Bitcoin is not lost");
+  });
+
+  it("uses a five-row Shamir share table with no location column", () => {
+    const document = buildLetter(template("uk", "path3"), { ...DEFAULT_CHOICES, wallet: "Trezor" }, {
+      jurisdiction: "england-wales",
+      checklist: "- Check.",
+      answers: { hardwareWallet: "Trezor", backupWords: "Several 20-word cards (shares)" },
+    });
+    const tables = letterTables(document);
+    expect(tables).toHaveLength(1);
+    const table = tables[0];
+    if (table.type !== "table") throw new Error("expected table");
+    expect(table.headers).toEqual(["Share", "Held by"]);
+    expect(table.headers.join(" ").toLowerCase()).not.toContain("location");
+    expect(table.rows).toHaveLength(5);
+    const body = paragraphText(document);
+    expect(body).toContain("You need");
+    expect(body).toContain("of these");
+    expect(body).toContain("Cross out any rows you don't use");
+    expect(body).toContain("This is share");
+    expect(body).not.toMatch(/where share \d is kept/i);
+    expect(body).not.toContain("The number of shares required is written here");
+  });
+
+  it("places the download panel below the header by measured height", () => {
+    expect(panelTopBelowHeader(64, 16)).toBe(80);
+    expect(panelTopBelowHeader(72, 16)).toBe(88);
   });
 });
 

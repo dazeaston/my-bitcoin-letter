@@ -62,9 +62,14 @@ function textRuns(text: string, size = BODY) {
     );
 }
 
+type DocChild = Paragraph | Table;
+
+const thin = { style: BorderStyle.SINGLE, size: 4, color: "A8A29E" };
+const cellBorders = { top: thin, bottom: thin, left: thin, right: thin };
+
 export async function buildLetterDocx(letter: LetterDocument): Promise<Blob> {
   const title = letter.title;
-  const children: Paragraph[] = [
+  const children: DocChild[] = [
     new Paragraph({
       spacing: { after: 200 },
       children: [new TextRun({ text: letter.handNote, bold: true, font: FONT, size: 22 })],
@@ -116,7 +121,7 @@ export async function buildLetterDocx(letter: LetterDocument): Promise<Blob> {
         children: textRuns(section.title, 26),
       }),
     );
-    for (const node of section.nodes) children.push(...nodeParagraphs(node));
+    for (const node of section.nodes) children.push(...nodeChildren(node));
   }
   children.push(
     new Paragraph({
@@ -127,7 +132,7 @@ export async function buildLetterDocx(letter: LetterDocument): Promise<Blob> {
   );
   for (const node of parseLetter(letter.checklist)) {
     children.push(
-      ...nodeParagraphs(
+      ...nodeChildren(
         node.type === "h1" || node.type === "h2" ? { type: "p", parts: splitParts(node.text) } : toLetterNode(node),
       ),
     );
@@ -207,7 +212,7 @@ function toLetterNode(node: { type: string; text?: string; items?: string[] }): 
   return { type: "p", parts: splitParts(node.text ?? "") };
 }
 
-function nodeParagraphs(node: LetterNode): Paragraph[] {
+function nodeChildren(node: LetterNode): DocChild[] {
   if (node.type === "p") {
     return [new Paragraph({ spacing: { after: 160 }, children: partRuns(node.parts) })];
   }
@@ -229,6 +234,9 @@ function nodeParagraphs(node: LetterNode): Paragraph[] {
       right: { style: BorderStyle.SINGLE, size: 12, color: "1C1917", space: 10 },
     };
     const shade = { type: ShadingType.CLEAR, fill: "F5F5F4" as const };
+    const items = node.items ?? [];
+    const paragraphs = node.paragraphs ?? [];
+    const bodyCount = items.length + paragraphs.length;
     return [
       new Paragraph({
         shading: shade,
@@ -236,24 +244,77 @@ function nodeParagraphs(node: LetterNode): Paragraph[] {
         spacing: { before: 200, after: 60 },
         children: [new TextRun({ text: node.title, bold: true, font: FONT, size: 24 })],
       }),
-      ...node.items.map(
-        (item, index) =>
-          new Paragraph({
-            shading: shade,
-            border: {
-              left: border.left,
-              right: border.right,
-              bottom: index === node.items.length - 1 ? border.bottom : { style: BorderStyle.NIL, size: 0, color: "FFFFFF", space: 0 },
-              top: { style: BorderStyle.NIL, size: 0, color: "FFFFFF", space: 0 },
-            },
-            spacing: { after: index === node.items.length - 1 ? 200 : 40 },
-            indent: { left: 288 },
-            children: [
-              new TextRun({ text: `${index + 1}. `, bold: true, font: FONT, size: BODY }),
-              ...partRuns(item),
-            ],
+      ...items.map((item, index) => {
+        const isLast = index === bodyCount - 1 && paragraphs.length === 0;
+        return new Paragraph({
+          shading: shade,
+          border: {
+            left: border.left,
+            right: border.right,
+            bottom: isLast ? border.bottom : { style: BorderStyle.NIL, size: 0, color: "FFFFFF", space: 0 },
+            top: { style: BorderStyle.NIL, size: 0, color: "FFFFFF", space: 0 },
+          },
+          spacing: { after: isLast ? 200 : 40 },
+          indent: { left: 288 },
+          children: [
+            new TextRun({ text: `${index + 1}. `, bold: true, font: FONT, size: BODY }),
+            ...partRuns(item),
+          ],
+        });
+      }),
+      ...paragraphs.map((parts, index) => {
+        const isLast = index === paragraphs.length - 1;
+        return new Paragraph({
+          shading: shade,
+          border: {
+            left: border.left,
+            right: border.right,
+            bottom: isLast ? border.bottom : { style: BorderStyle.NIL, size: 0, color: "FFFFFF", space: 0 },
+            top: { style: BorderStyle.NIL, size: 0, color: "FFFFFF", space: 0 },
+          },
+          spacing: { after: isLast ? 200 : 80 },
+          children: partRuns(parts),
+        });
+      }),
+    ];
+  }
+  if (node.type === "table") {
+    const colWidth = Math.floor(9000 / Math.max(node.headers.length, 1));
+    return [
+      new Table({
+        width: { size: 9000, type: WidthType.DXA },
+        rows: [
+          new TableRow({
+            tableHeader: true,
+            children: node.headers.map(
+              (header) =>
+                new TableCell({
+                  borders: cellBorders,
+                  width: { size: colWidth, type: WidthType.DXA },
+                  children: [
+                    new Paragraph({
+                      children: [new TextRun({ text: header, bold: true, font: FONT, size: BODY })],
+                    }),
+                  ],
+                }),
+            ),
           }),
-      ),
+          ...node.rows.map(
+            (row) =>
+              new TableRow({
+                children: row.map(
+                  (cell) =>
+                    new TableCell({
+                      borders: cellBorders,
+                      width: { size: colWidth, type: WidthType.DXA },
+                      children: [new Paragraph({ children: partRuns(cell) })],
+                    }),
+                ),
+              }),
+          ),
+        ],
+      }),
+      new Paragraph({ spacing: { after: 160 }, children: [] }),
     ];
   }
   if (node.type === "h1" || node.type === "h2") {
@@ -291,9 +352,6 @@ function nodeParagraphs(node: LetterNode): Paragraph[] {
   }
   return paragraphs;
 }
-
-const thin = { style: BorderStyle.SINGLE, size: 4, color: "A8A29E" };
-const cellBorders = { top: thin, bottom: thin, left: thin, right: thin };
 
 export async function buildExchangeListDocx(list: ExchangeListDocument): Promise<Blob> {
   const header = new TableRow({

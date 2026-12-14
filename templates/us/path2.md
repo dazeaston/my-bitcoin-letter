@@ -26,7 +26,11 @@ My name is [Your full name]. This letter is for [Name of trusted person]. The Bi
 - Never use a hardware wallet that arrives already set up, comes with words already printed on a card, or was bought second-hand.
 - Don't rush. Nothing needs to happen quickly, and anyone pushing you to hurry is a warning sign.
 
-After my death, [[restore-device-instruction]]. Restore the wallet with the seed words. Then enter the passphrase exactly as written: capital letters, spaces and spelling must match. If you get it even slightly wrong, the wallet will open but show **zero**, with no error message. If you see zero, do not send anything. Stop and check the passphrase. **Speak to my executor before moving the Bitcoin.** It is part of my estate.
+### Important
+
+If you restore the wallet with the seed words alone, it will open but look empty. That is expected. The Bitcoin is not lost. It only appears once you also enter the passphrase, exactly as written. A passphrase with even one wrong letter, space or capital also shows an empty wallet, with no error message. If you see zero, don't send anything. Stop and check the passphrase.
+
+After my death, [[restore-device-instruction]]. Restore the wallet with the seed words. Then enter the passphrase exactly as written: capital letters, spaces and spelling must match. **Speak to my executor before moving the Bitcoin.** It is part of my estate.
 
 Once you have successfully restored the wallet on a new hardware wallet and confirmed the Bitcoin is there, it is good practice to move the Bitcoin to a second new hardware wallet that has a brand-new seed phrase that only you control. Buy that second wallet the same way, only from the manufacturer. This means you are no longer relying on the original seed phrase or passphrase. Write down the new seed and keep it safe, because it is now your backup. Even if the original metal plate, passphrase note, or old device is later found, the Bitcoin will already have been moved.
 
@@ -71,6 +75,6 @@ Tell [Name of trusted person] that Note A exists and where it is stored. Do not 
 
 In the United States a will is usually filed with the probate court, so it is a poor place for secrets. You may say that Bitcoin, and any other crypto assets held in self-custody, form part of your estate, and that your executor may deal with them. Do not write the seed, the passphrase, the PIN, or the exact locations in the will. Refer only to a sealed letter stored separately.
 
-## Test with a small amount
+## Test your backup
 
 Send a small amount of Bitcoin to this wallet. Restore on a spare device. Check that the coins appear only when you enter the passphrase, and that an empty wallet appears without it. Then send the small amount back. If you can open it with the seed alone, the passphrase was not saved, and the backup is not the one you meant to leave.

@@ -27,7 +27,8 @@ export type LetterNode =
   | { type: "h1" | "h2"; text: string }
   | { type: "p"; parts: InlinePart[] }
   | { type: "ul"; items: InlinePart[][] }
-  | { type: "callout"; title: string; items: InlinePart[][] }
+  | { type: "callout"; title: string; items?: InlinePart[][]; paragraphs?: InlinePart[][] }
+  | { type: "table"; headers: string[]; rows: InlinePart[][][] }
   | HandwriteBlock;
 
 export type LetterSection = {
@@ -111,10 +112,6 @@ export function buildLetter(
     .replaceAll("[Location of share 2]", "[[blank:where share 2 is kept]]")
     .replaceAll("[Location of share 3]", "[[blank:where share 3 is kept]]")
     .replaceAll(
-      "Shares required: [[blank:how many shares are required]]. Share 1 is held by [[blank:who holds share 1]]. Share 2 is held by [[blank:who holds share 2]]. Share 3 is held by [[blank:who holds share 3]].",
-      "The number of shares required is written here: [[blank:how many shares are required]]. Share 1 is held by the person named here: [[blank:who holds share 1]]. Share 2 is held by the person named here: [[blank:who holds share 2]]. Share 3 is held by the person named here: [[blank:who holds share 3]].",
-    )
-    .replaceAll(
       "This share belongs to [[blank:your full name]].",
       "This share belongs to the owner named here: [[blank:your full name]].",
     )
@@ -157,10 +154,6 @@ export function buildLetter(
     .replaceAll(
       "- Store each share at a different place: [[blank:where share 1 is kept]], [[blank:where share 2 is kept]], and [[blank:where share 3 is kept]].",
       "- Store each share in a different place. Share 1 is stored here: [[blank:where share 1 is kept]]. Share 2 is stored here: [[blank:where share 2 is kept]]. Share 3 is stored here: [[blank:where share 3 is kept]].",
-    )
-    .replaceAll(
-      "Share 1 is held by [[blank:who holds share 1]]. Share 2 is held by [[blank:who holds share 2]]. Share 3 is held by [[blank:who holds share 3]].",
-      "Share 1 is held by the person named here: [[blank:who holds share 1]]. Share 2 is held by the person named here: [[blank:who holds share 2]]. Share 3 is held by the person named here: [[blank:who holds share 3]].",
     )
     .replaceAll(
       "- Give Note B, with the passphrase filled in by hand, to [[blank:the second person's name]].",
@@ -275,6 +268,15 @@ function toSections(blocks: LetterBlock[]): LetterSection[] {
       pendingCallout = null;
       continue;
     }
+    if (block.type === "p" && pendingCallout) {
+      current.nodes.push({
+        type: "callout",
+        title: pendingCallout,
+        paragraphs: [splitParts(block.text)],
+      });
+      pendingCallout = null;
+      continue;
+    }
     flushPendingCalloutAsHeading();
     if (block.type === "p" && !block.text.trim()) continue;
     current.nodes.push(toNode(block));
@@ -342,6 +344,13 @@ export function splitParts(text: string): InlinePart[] {
 function toNode(block: LetterBlock): LetterNode {
   if (block.type === "p") return { type: "p", parts: splitParts(block.text) };
   if (block.type === "ul") return { type: "ul", items: block.items.map((item) => splitParts(item)) };
+  if (block.type === "table") {
+    return {
+      type: "table",
+      headers: block.headers,
+      rows: block.rows.map((row) => row.map((cell) => splitParts(cell))),
+    };
+  }
   if (block.type === "h3") return { type: "h2", text: block.text };
   return block;
 }
@@ -358,11 +367,18 @@ export function partsText(parts: InlinePart[], blank = "______"): string {
 export function paragraphText(document: LetterDocument): string {
   return document.sections
     .flatMap((section) => section.nodes)
-    .filter((node) => node.type === "p" || node.type === "ul" || node.type === "callout")
+    .filter((node) => node.type === "p" || node.type === "ul" || node.type === "callout" || node.type === "table")
     .map((node) => {
       if (node.type === "p") return partsText(node.parts);
       if (node.type === "ul") return node.items.map((item) => partsText(item)).join(" ");
-      return `${node.title}\n${node.items.map((item) => partsText(item)).join("\n")}`;
+      if (node.type === "table") {
+        const header = node.headers.join(" | ");
+        const rows = node.rows.map((row) => row.map((cell) => partsText(cell)).join(" | ")).join("\n");
+        return `${header}\n${rows}`;
+      }
+      const items = node.items?.map((item) => partsText(item)).join("\n") ?? "";
+      const paragraphs = node.paragraphs?.map((parts) => partsText(parts)).join("\n") ?? "";
+      return `${node.title}\n${[items, paragraphs].filter(Boolean).join("\n")}`;
     })
     .join("\n");
 }
@@ -372,6 +388,16 @@ export function neverDoCalloutCount(document: LetterDocument): number {
   return document.sections
     .flatMap((section) => section.nodes)
     .filter((node) => node.type === "callout" && node.title === "Never do these things").length;
+}
+
+export function calloutCount(document: LetterDocument, title: string): number {
+  return document.sections
+    .flatMap((section) => section.nodes)
+    .filter((node) => node.type === "callout" && node.title === title).length;
+}
+
+export function letterTables(document: LetterDocument) {
+  return document.sections.flatMap((section) => section.nodes).filter((node) => node.type === "table");
 }
 
 /** Readable markdown for review packs: notes vs letter, preserved breaks, long blanks. */
@@ -398,8 +424,21 @@ export function formatLetterReviewMarkdown(document: LetterDocument, blank = "__
       }
       if (node.type === "callout") {
         lines.push("", `#### ${node.title}`, "");
-        for (const item of node.items) {
+        for (const item of node.items ?? []) {
           lines.push(`- ${partsText(item, blank)}`);
+        }
+        for (const parts of node.paragraphs ?? []) {
+          const text = partsText(parts, blank).trim();
+          if (text) lines.push(text, "");
+        }
+        lines.push("");
+        continue;
+      }
+      if (node.type === "table") {
+        lines.push(`| ${node.headers.join(" | ")} |`);
+        lines.push(`| ${node.headers.map(() => "---").join(" | ")} |`);
+        for (const row of node.rows) {
+          lines.push(`| ${row.map((cell) => partsText(cell, blank)).join(" | ")} |`);
         }
         lines.push("");
       }

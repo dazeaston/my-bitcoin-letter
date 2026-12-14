@@ -24,7 +24,19 @@ My name is [Your full name]. This letter is for [Name of trusted person]. My Bit
 - Never use a hardware wallet that arrives already set up, comes with words already printed on a card, or was bought second-hand.
 - Don't rush. Nothing needs to happen quickly, and anyone pushing you to hurry is a warning sign.
 
-Shares required: [Shares required, for example 2 of 3]. Share 1 is held by [Name of share-holder 1]. Share 2 is held by [Name of share-holder 2]. Share 3 is held by [Name of share-holder 3]. The shares themselves are not written in this letter. This letter is stored at [Location of sealed letter].
+You need [[blank:shares needed]] of these [[blank:shares in total]] shares to recover the Bitcoin.
+
+| Share | Held by |
+| --- | --- |
+| 1 | [[blank:who holds share 1]] |
+| 2 | [[blank:who holds share 2]] |
+| 3 | [[blank:who holds share 3]] |
+| 4 | [[blank:who holds share 4]] |
+| 5 | [[blank:who holds share 5]] |
+
+Cross out any rows you don't use.
+
+The shares themselves are not written in this letter. This letter is stored at [Location of sealed letter].
 
 To recover the Bitcoin, collect the required number of shares from the people named above. Buy a new Trezor directly from trezor.io. Only a device that supports Shamir backups can restore these shares. You can enter the shares one at a time on that new device. Check that the Bitcoin is there. **Speak to my executor before moving the Bitcoin.** It is part of my estate.
 
@@ -44,17 +56,23 @@ Share-holder notes (give each person only their own note, with their share writt
 
 Note for share-holder 1:
 
+This is share [[blank:share number]] of [[blank:shares in total]].
+
 Write this share on this note only, by hand. Do not copy it into the sealed letter or into any other document.
 
 This share belongs to [Your full name]. It is useless on its own. After my death, give it only to [Name of trusted person] or my executor, in person.
 
 Note for share-holder 2:
 
+This is share [[blank:share number]] of [[blank:shares in total]].
+
 Write this share on this note only, by hand. Do not copy it into the sealed letter or into any other document.
 
 This share belongs to [Your full name]. It is useless on its own. After my death, give it only to [Name of trusted person] or my executor, in person.
 
 Note for share-holder 3:
+
+This is share [[blank:share number]] of [[blank:shares in total]].
 
 Write this share on this note only, by hand. Do not copy it into the sealed letter or into any other document.
 
@@ -79,7 +97,7 @@ Tell [Name of trusted person] that this letter exists and where it is stored. Do
 - Use a Trezor that supports Shamir backups, bought only from trezor.io.
 - Choose how many shares you will create and write that number in [Shares required, for example 2 of 3].
 - Create the shares with the Trezor's Shamir backup, using Trezor's own guide.
-- Give each share-holder only their own short note and their share. Share 1 is held by [Name of share-holder 1]. Share 2 is held by [Name of share-holder 2]. Share 3 is held by [Name of share-holder 3].
+- Give each share-holder only their own short note and their share. Fill in who holds each share in the table in this letter.
 - Fill in this sealed letter with who holds each share, but not the share data, and keep it at [Location of sealed letter].
 - Tell [Name of trusted person] that this letter exists and that it is stored at [Location of sealed letter]. Do not give them a share.
 - Tell [Name of trusted person] how many shares are needed and who to contact for each share.
@@ -89,6 +107,6 @@ Tell [Name of trusted person] that this letter exists and where it is stored. Do
 
 In the United States a will can become a public record once it is filed in probate court. It is fine to say that Bitcoin, and any other crypto assets held in self-custody, form part of your estate, and that your executor may deal with them. Do not list shares, keys, PINs, or the exact places they are hidden. The will can mention that a sealed letter of instruction exists and who is allowed to read it.
 
-## Test with a small amount
+## Test your backup
 
 Move a small amount of Bitcoin into this setup. Recover it using only the required number of shares, without looking at the ones you meant to leave unused. Send that small amount back once you have confirmed the recovery works. Repeat the test if you later change the threshold or replace a share.

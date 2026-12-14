@@ -6,6 +6,11 @@ export const SHORT_DISCLAIMER =
 
 export const NEVER_DO_HEADING = "Never do these things";
 
+export const PASSPHRASE_IMPORTANT_HEADING = "Important";
+
+export const PASSPHRASE_IMPORTANT_BODY =
+  "If you restore the wallet with the seed words alone, it will open but look empty. That is expected. The Bitcoin is not lost. It only appears once you also enter the passphrase, exactly as written. A passphrase with even one wrong letter, space or capital also shows an empty wallet, with no error message. If you see zero, don't send anything. Stop and check the passphrase.";
+
 export type NeverDoKind = "words" | "passphrase" | "shares";
 
 /** Heir warnings shared by the letter callout and the FAQ. */
@@ -40,12 +45,23 @@ export type LetterBlock =
   | { type: "h2"; text: string }
   | { type: "h3"; text: string }
   | { type: "p"; text: string }
-  | { type: "ul"; items: string[] };
+  | { type: "ul"; items: string[] }
+  | { type: "table"; headers: string[]; rows: string[][] };
+
+function parseTableRow(line: string): string[] {
+  const trimmed = line.trim().replace(/^\|/, "").replace(/\|$/, "");
+  return trimmed.split("|").map((cell) => cell.trim());
+}
+
+function isTableSeparator(cells: string[]): boolean {
+  return cells.length > 0 && cells.every((cell) => /^:?-{3,}:?$/.test(cell));
+}
 
 export function parseLetter(markdown: string): LetterBlock[] {
   const blocks: LetterBlock[] = [];
   let paragraph: string[] = [];
   let list: string[] = [];
+  let tableLines: string[] = [];
 
   function flushParagraph() {
     if (paragraph.length === 0) return;
@@ -59,13 +75,33 @@ export function parseLetter(markdown: string): LetterBlock[] {
     list = [];
   }
 
+  function flushTable() {
+    if (tableLines.length === 0) return;
+    const rows = tableLines.map(parseTableRow);
+    tableLines = [];
+    if (rows.length < 2) return;
+    const headers = rows[0];
+    const bodyStart = isTableSeparator(rows[1]) ? 2 : 1;
+    const body = rows.slice(bodyStart).filter((row) => row.some((cell) => cell.length > 0));
+    if (headers.length === 0) return;
+    blocks.push({ type: "table", headers, rows: body });
+  }
+
   for (const rawLine of markdown.replace(/\r\n/g, "\n").split("\n")) {
     const line = rawLine.trim();
     if (!line) {
       flushParagraph();
       flushList();
+      flushTable();
       continue;
     }
+    if (line.startsWith("|")) {
+      flushParagraph();
+      flushList();
+      tableLines.push(line);
+      continue;
+    }
+    flushTable();
     if (line.startsWith("# ")) {
       flushParagraph();
       flushList();
@@ -95,6 +131,7 @@ export function parseLetter(markdown: string): LetterBlock[] {
 
   flushParagraph();
   flushList();
+  flushTable();
   return blocks;
 }
 

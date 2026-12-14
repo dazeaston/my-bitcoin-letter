@@ -18,6 +18,7 @@ export default function SiteHeader() {
 
   return (
     <header
+      id="site-header"
       className={`no-print sticky top-0 z-40 h-16 border-b transition-colors ${
         scrolled ? "border-zinc-800 bg-[#0c0c0c]/95" : "border-transparent bg-transparent"
       }`}

@@ -24,7 +24,7 @@ My name is [Your full name]. I hold Bitcoin in self-custody. This letter is for 
 - Never use a hardware wallet that arrives already set up, comes with words already printed on a card, or was bought second-hand.
 - Don't rush. Nothing needs to happen quickly, and anyone pushing you to hurry is a warning sign.
 
-The recovery words are stamped on a metal plate. That plate is stored at [Location of metal seed backup]. This letter is stored at [Location of sealed letter]. The wallet is a [Wallet type]. Buy a new one only from the manufacturer's own website, not from a shop or an online marketplace. My backup has [[blank:how many backup words]]. I use a passphrase: ☐ Yes ☐ No. The PIN is not written in this document.
+The recovery words are stamped on a metal plate. That plate is stored at [Location of metal seed backup]. This letter is stored at [Location of sealed letter]. The wallet is a [Wallet type]. Buy a new one only from the manufacturer's own website, not from a shop or an online marketplace. My backup has [[blank:how many backup words]]. I use a passphrase: ☐ Yes ☐ No. If 'Yes' is ticked, you will also need the passphrase. Without it, the wallet will look empty, but the Bitcoin is not lost. The PIN is not written in this document.
 
 After my death, [[restore-device-instruction]]. Install the manufacturer's official app, downloaded only from their own website. The app I use is written here: [[blank:the official app I use]]. In a quiet place, restore the wallet onto that new device using the words on the metal plate. Follow the manufacturer's own restore steps. Check that the Bitcoin is there. **If the balance shows zero, don't panic and don't send anything.** It usually means a passphrase is needed, or the wrong app or account is open. Stop and ask my executor or someone I trusted. **Speak to my executor before moving the Bitcoin.** It is part of my estate.
 
@@ -66,6 +66,6 @@ Tell [Name of trusted person] that this letter exists and where it is stored. Do
 
 In the United States a will is usually filed with the probate court and can become a public record. Say in the will that Bitcoin, and any other crypto assets held in self-custody, form part of your estate, and that your executor may locate, access, and transfer them. Do not write seed words, PINs, passwords, or the precise hiding place in the will. The sealed letter stays outside the will.
 
-## Test with a small amount
+## Test your backup
 
 Check your backup without wiping anything. Trezor devices have a **Check backup** feature in Trezor Suite that confirms the words match, without resetting the device. For other wallets, restore the backup onto a **second, spare device** and check the same balance appears. Never wipe your only device until you've confirmed the backup works. If the restore fails, fix the backup now, while you can still read it.
