@@ -6,6 +6,14 @@ export const SHORT_DISCLAIMER =
 
 export const NEVER_DO_HEADING = "Never do these things";
 
+export const WHO_TO_CALL_FIRST_HEADING = "Who to call first";
+
+export const DONT_RUSH_ITEM =
+  "Don't rush. Waiting a few weeks loses nothing. Anyone pushing you to hurry is a warning sign.";
+
+export const WHO_TO_CALL_FIRST_CHECKLIST_ITEM =
+  "Tell the person under 'Who to call first' that they're named in this letter, and check the phone number is still right each year.";
+
 export const PASSPHRASE_IMPORTANT_HEADING = "Important";
 
 export const PASSPHRASE_IMPORTANT_BODY =
@@ -13,10 +21,22 @@ export const PASSPHRASE_IMPORTANT_BODY =
 
 export type NeverDoKind = "words" | "passphrase" | "shares";
 
+/** Same secret wording as the Never box opening line, for the Who to call first section. */
+export function neverDoSecret(kind: NeverDoKind = "words"): string {
+  return kind === "passphrase" ? "recovery words or passphrase" : kind === "shares" ? "shares" : "recovery words";
+}
+
+export function whoToCallFirstBody(kind: NeverDoKind = "words"): string {
+  return `Before you do anything with the wallet, call [[blank:name of person to call first]] on [[blank:their phone number]]. I have told them this letter exists. They can help you through it, but they should never ask to see the ${neverDoSecret(kind)}.`;
+}
+
+export function whoToCallFirstMarkdown(kind: NeverDoKind): string {
+  return [`### ${WHO_TO_CALL_FIRST_HEADING}`, "", whoToCallFirstBody(kind)].join("\n");
+}
+
 /** Heir warnings shared by the letter callout and the FAQ. */
 export function neverDoItems(kind: NeverDoKind = "words"): string[] {
-  const secret =
-    kind === "passphrase" ? "recovery words or passphrase" : kind === "shares" ? "shares" : "recovery words";
+  const secret = neverDoSecret(kind);
   const askFor =
     kind === "passphrase"
       ? "recovery words or a passphrase"
@@ -24,13 +44,13 @@ export function neverDoItems(kind: NeverDoKind = "words"): string[] {
         ? "shares"
         : "recovery words";
   return [
+    DONT_RUSH_ITEM,
     `Never type the ${secret} into any website, app, email or message. The only place they should ever be entered is the new hardware wallet itself.`,
     `Never photograph or scan them, or store them on a phone, computer or cloud service.`,
     `Never trust anyone who contacts you offering help, including people claiming to be from the wallet maker, an exchange, the police or a "recovery" service. Genuine companies never ask for ${askFor}.`,
     `Services that promise to "recover" Bitcoin for a fee are a common scam.`,
     `Never download a wallet app from a link someone sends you, an advert or a search result. Type the manufacturer's website address yourself.`,
     `Never use a hardware wallet that arrives already set up, comes with words already printed on a card, or was bought second-hand.`,
-    `Don't rush. Nothing needs to happen quickly, and anyone pushing you to hurry is a warning sign.`,
   ];
 }
 

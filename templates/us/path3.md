@@ -14,15 +14,19 @@ Complete the blank lines by hand after printing. Do not type share data into thi
 
 My name is [Your full name]. This letter is for [Name of trusted person]. My Bitcoin backup is a Shamir backup on a Trezor, not a single seed plate.
 
+### Who to call first
+
+Before you do anything with the wallet, call [[blank:name of person to call first]] on [[blank:their phone number]]. I have told them this letter exists. They can help you through it, but they should never ask to see the shares.
+
 ### Never do these things
 
+- Don't rush. Waiting a few weeks loses nothing. Anyone pushing you to hurry is a warning sign.
 - Never type the shares into any website, app, email or message. The only place they should ever be entered is the new hardware wallet itself.
 - Never photograph or scan them, or store them on a phone, computer or cloud service.
 - Never trust anyone who contacts you offering help, including people claiming to be from the wallet maker, an exchange, the police or a "recovery" service. Genuine companies never ask for shares.
 - Services that promise to "recover" Bitcoin for a fee are a common scam.
 - Never download a wallet app from a link someone sends you, an advert or a search result. Type the manufacturer's website address yourself.
 - Never use a hardware wallet that arrives already set up, comes with words already printed on a card, or was bought second-hand.
-- Don't rush. Nothing needs to happen quickly, and anyone pushing you to hurry is a warning sign.
 
 You need [[blank:shares needed]] of these [[blank:shares in total]] shares to recover the Bitcoin.
 
@@ -100,6 +104,7 @@ Tell [Name of trusted person] that this letter exists and where it is stored. Do
 - Give each share-holder only their own short note and their share. Fill in who holds each share in the table in this letter.
 - Fill in this sealed letter with who holds each share, but not the share data, and keep it at [Location of sealed letter].
 - Tell [Name of trusted person] that this letter exists and that it is stored at [Location of sealed letter]. Do not give them a share.
+- Tell the person under 'Who to call first' that they're named in this letter, and check the phone number is still right each year.
 - Tell [Name of trusted person] how many shares are needed and who to contact for each share.
 - Leave a pointer to the official recovery steps for [Recovery method], so your heir is not inventing a process.
 

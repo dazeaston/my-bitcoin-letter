@@ -16,15 +16,19 @@ Note A (the sealed letter for the heir), stored at [Location of sealed letter]:
 
 My name is [Your full name]. This letter is for [Name of trusted person]. The Bitcoin needs the metal seed and a separate passphrase. The passphrase is not written here. The metal seed plate is stored at [Location of metal seed backup]. Ask [Name of second person] for the passphrase, in person, after my death. Do not ask them where they keep it. The wallet is a [Wallet type]. Buy a new one only from the manufacturer's own website, not from a shop or an online marketplace. My backup has [[blank:how many backup words]].
 
+### Who to call first
+
+Before you do anything with the wallet, call [[blank:name of person to call first]] on [[blank:their phone number]]. I have told them this letter exists. They can help you through it, but they should never ask to see the recovery words or passphrase.
+
 ### Never do these things
 
+- Don't rush. Waiting a few weeks loses nothing. Anyone pushing you to hurry is a warning sign.
 - Never type the recovery words or passphrase into any website, app, email or message. The only place they should ever be entered is the new hardware wallet itself.
 - Never photograph or scan them, or store them on a phone, computer or cloud service.
 - Never trust anyone who contacts you offering help, including people claiming to be from the wallet maker, an exchange, the police or a "recovery" service. Genuine companies never ask for recovery words or a passphrase.
 - Services that promise to "recover" Bitcoin for a fee are a common scam.
 - Never download a wallet app from a link someone sends you, an advert or a search result. Type the manufacturer's website address yourself.
 - Never use a hardware wallet that arrives already set up, comes with words already printed on a card, or was bought second-hand.
-- Don't rush. Nothing needs to happen quickly, and anyone pushing you to hurry is a warning sign.
 
 ### Important
 
@@ -69,6 +73,7 @@ Tell [Name of trusted person] that Note A exists and where it is stored. Do not 
 - Fill in Note A so it names who holds the passphrase, without saying where they keep it.
 - Buy the hardware wallet only from the manufacturer's website.
 - Tell [Name of trusted person] that Note A exists and that it is stored at [Location of sealed letter]. Do not give them the seed.
+- Tell the person under 'Who to call first' that they're named in this letter, and check the phone number is still right each year.
 - Agree that [Name of trusted person] and [Name of second person] will meet in person after your death so the passphrase can be handed over safely.
 
 ## UK wills

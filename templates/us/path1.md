@@ -14,15 +14,19 @@ Complete the blank lines by hand after printing. Do not add the seed words, the 
 
 My name is [Your full name]. I hold Bitcoin in self-custody. This letter is for [Name of trusted person]. It is not the backup itself.
 
+### Who to call first
+
+Before you do anything with the wallet, call [[blank:name of person to call first]] on [[blank:their phone number]]. I have told them this letter exists. They can help you through it, but they should never ask to see the recovery words.
+
 ### Never do these things
 
+- Don't rush. Waiting a few weeks loses nothing. Anyone pushing you to hurry is a warning sign.
 - Never type the recovery words into any website, app, email or message. The only place they should ever be entered is the new hardware wallet itself.
 - Never photograph or scan them, or store them on a phone, computer or cloud service.
 - Never trust anyone who contacts you offering help, including people claiming to be from the wallet maker, an exchange, the police or a "recovery" service. Genuine companies never ask for recovery words.
 - Services that promise to "recover" Bitcoin for a fee are a common scam.
 - Never download a wallet app from a link someone sends you, an advert or a search result. Type the manufacturer's website address yourself.
 - Never use a hardware wallet that arrives already set up, comes with words already printed on a card, or was bought second-hand.
-- Don't rush. Nothing needs to happen quickly, and anyone pushing you to hurry is a warning sign.
 
 The recovery words are stamped on a metal plate. That plate is stored at [Location of metal seed backup]. This letter is stored at [Location of sealed letter]. The wallet is a [Wallet type]. Buy a new one only from the manufacturer's own website, not from a shop or an online marketplace. My backup has [[blank:how many backup words]]. I use a passphrase: ☐ Yes ☐ No. If 'Yes' is ticked, you will also need the passphrase. Without it, the wallet will look empty, but the Bitcoin is not lost. The PIN is not written in this document.
 
@@ -60,6 +64,7 @@ Tell [Name of trusted person] that this letter exists and where it is stored. Do
 - Store the plate at [Location of metal seed backup], where only you can reach it while you are alive.
 - Fill in this letter, leave the seed words out of it, and store it at [Location of sealed letter].
 - Tell [Name of trusted person] that this letter exists and that it is stored at [Location of sealed letter]. Do not give them the seed.
+- Tell the person under 'Who to call first' that they're named in this letter, and check the phone number is still right each year.
 - Your family will not need your PIN. Don't write it down with anything else.
 
 ## US wills

@@ -7,8 +7,19 @@ import {
   letterTables,
   neverDoCalloutCount,
   paragraphText,
+  partsText,
 } from "@/lib/letterTemplate";
-import { PASSPHRASE_IMPORTANT_BODY, PASSPHRASE_IMPORTANT_HEADING } from "@/lib/letterContent";
+import {
+  DONT_RUSH_ITEM,
+  NEVER_DO_HEADING,
+  PASSPHRASE_IMPORTANT_BODY,
+  PASSPHRASE_IMPORTANT_HEADING,
+  WHO_TO_CALL_FIRST_CHECKLIST_ITEM,
+  WHO_TO_CALL_FIRST_HEADING,
+  neverDoItems,
+  neverDoSecret,
+  whoToCallFirstBody,
+} from "@/lib/letterContent";
 import { panelTopBelowHeader } from "@/lib/layout";
 import { DEFAULT_CHOICES } from "@/lib/letterChoices";
 import { recommendPath } from "@/lib/pathLogic";
@@ -18,6 +29,7 @@ import {
   recipientFromHeir,
 } from "@/lib/initialLetterChoices";
 import { reasonsMatchPath } from "@/lib/reasons";
+import { buildLetterDocx } from "@/lib/buildLetterDoc";
 
 function template(region: "uk" | "us", pathId: "path1" | "path2" | "path3") {
   return readFileSync(path.join(process.cwd(), "templates", region, `${pathId}.md`), "utf8");
@@ -344,6 +356,86 @@ describe("heir instructions and backup tests", () => {
         }
       }
     }
+  });
+
+  it("puts Who to call first once before Never, with Don't rush first and no text inputs", () => {
+    expect(neverDoItems("words")[0]).toBe(DONT_RUSH_ITEM);
+    expect(neverDoItems("passphrase")[0]).toBe(DONT_RUSH_ITEM);
+    expect(neverDoItems("shares")[0]).toBe(DONT_RUSH_ITEM);
+
+    for (const region of ["uk", "us"] as const) {
+      for (const pathId of ["path1", "path2", "path3"] as const) {
+        const kind = pathId === "path2" ? "passphrase" : pathId === "path3" ? "shares" : "words";
+        const document = buildLetter(template(region, pathId), { ...DEFAULT_CHOICES, wallet: "Trezor" }, {
+          jurisdiction: region === "us" ? "us" : "england-wales",
+          checklist: "- Check.",
+          answers: { hardwareWallet: "Trezor", backupWords: "12 or 24 words" },
+        });
+        expect(calloutCount(document, WHO_TO_CALL_FIRST_HEADING)).toBe(1);
+        expect(neverDoCalloutCount(document)).toBe(1);
+
+        const nodes = document.sections.flatMap((section) => section.nodes);
+        const whoIndex = nodes.findIndex(
+          (node) => node.type === "callout" && node.title === WHO_TO_CALL_FIRST_HEADING,
+        );
+        const neverIndex = nodes.findIndex(
+          (node) => node.type === "callout" && node.title === NEVER_DO_HEADING,
+        );
+        expect(whoIndex).toBeGreaterThanOrEqual(0);
+        expect(neverIndex).toBeGreaterThan(whoIndex);
+
+        const who = nodes[whoIndex];
+        if (who.type !== "callout") throw new Error("expected Who to call first callout");
+        const whoParts = who.paragraphs?.[0] ?? [];
+        expect(whoParts.some((part) => part.type === "blank" && part.label === "name of person to call first")).toBe(
+          true,
+        );
+        expect(whoParts.some((part) => part.type === "blank" && part.label === "their phone number")).toBe(true);
+        expect(whoParts.every((part) => part.type === "text" || part.type === "blank" || part.type === "bold")).toBe(
+          true,
+        );
+        expect(partsText(whoParts)).toContain(`never ask to see the ${neverDoSecret(kind)}`);
+        expect(partsText(whoParts)).toBe(
+          whoToCallFirstBody(kind).replaceAll(/\[\[blank:[^\]]+\]\]/g, "______"),
+        );
+
+        const never = nodes[neverIndex];
+        if (never.type !== "callout" || !never.items) throw new Error("expected Never callout with items");
+        expect(partsText(never.items[0])).toBe(DONT_RUSH_ITEM);
+        expect(partsText(never.items[0])).toContain("Waiting a few weeks loses nothing");
+        expect(partsText(never.items[0])).not.toContain("Nothing needs to happen quickly");
+
+        const body = paragraphText(document);
+        expect(body).toContain(WHO_TO_CALL_FIRST_CHECKLIST_ITEM);
+        expect(nodes.filter((node) => node.type === "callout" && node.title === WHO_TO_CALL_FIRST_HEADING)).toHaveLength(
+          1,
+        );
+        expect(nodes.every((node) => node.type !== "handwrite")).toBe(true);
+      }
+    }
+  });
+
+  it("includes Who to call first in the Word export", async () => {
+    const { writeFileSync, mkdtempSync, readFileSync } = await import("node:fs");
+    const { tmpdir } = await import("node:os");
+    const { join } = await import("node:path");
+    const { execFileSync } = await import("node:child_process");
+    const document = buildLetter(template("uk", "path1"), { ...DEFAULT_CHOICES, wallet: "Trezor" }, {
+      jurisdiction: "england-wales",
+      checklist: "- Check.",
+    });
+    const blob = await buildLetterDocx(document);
+    expect(blob.size).toBeGreaterThan(1000);
+    const dir = mkdtempSync(join(tmpdir(), "letter-docx-"));
+    const docxPath = join(dir, "letter.docx");
+    writeFileSync(docxPath, Buffer.from(await blob.arrayBuffer()));
+    const xml = execFileSync("unzip", ["-p", docxPath, "word/document.xml"], { encoding: "utf8" });
+    expect(xml).toContain(WHO_TO_CALL_FIRST_HEADING);
+    expect(xml).toContain("name of person to call first");
+    expect(xml).toContain("Waiting a few weeks loses nothing");
+    // Preview, PDF and print all render the same LetterDocument via LetterView.
+    expect(calloutCount(document, WHO_TO_CALL_FIRST_HEADING)).toBe(1);
+    expect(readFileSync(docxPath).length).toBeGreaterThan(1000);
   });
 
   it("adds the passphrase Important box exactly once and drops the duplicate warning", () => {
