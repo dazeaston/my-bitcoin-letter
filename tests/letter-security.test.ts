@@ -117,6 +117,39 @@ describe("Shamir path", () => {
     expect(notes).toContain("This is share");
   });
 
+  it("adds If a share goes missing after Test your backup and tightens share wording", () => {
+    for (const region of ["uk", "us"] as const) {
+      const document = buildLetter(template(region, "path3"), { ...DEFAULT_CHOICES, wallet: "Trezor" }, {
+        jurisdiction: region === "us" ? "us" : "england-wales",
+        checklist: "- Check.",
+        answers: { hardwareWallet: "Trezor", backupWords: "Several 20-word cards (shares)" },
+      });
+      const sectionTitles = document.sections.map((section) => section.title);
+      const testIndex = sectionTitles.findIndex((title) => title.toLowerCase().includes("test your backup"));
+      const missingIndex = sectionTitles.findIndex((title) => title.toLowerCase() === "if a share goes missing");
+      const practiceIndex = sectionTitles.findIndex((title) =>
+        title.toLowerCase().includes("practice run with your heir"),
+      );
+      expect(testIndex).toBeGreaterThanOrEqual(0);
+      expect(missingIndex).toBe(testIndex + 1);
+      expect(practiceIndex).toBe(missingIndex + 1);
+      expect(sectionTitles.filter((title) => title.toLowerCase() === "if a share goes missing")).toHaveLength(1);
+      expect(document.sections.find((section) => section.title.toLowerCase() === "if a share goes missing")?.part).toBe(
+        "notes",
+      );
+
+      const body = paragraphText(document);
+      expect(body).toContain("Creating new shares in Trezor Suite does not cancel the old ones");
+      expect(body).toContain("Repeat the test whenever you create a new set of shares");
+      expect(body).not.toContain("replace a share");
+      expect(body).toContain("Nobody can recreate a missing share, so ignore anyone who offers to");
+      expect(body.split("If you lose it, or think someone else has seen it, tell me straight away").length - 1).toBe(3);
+      expect(document.sections.flatMap((section) => section.nodes).every((node) => node.type !== "handwrite")).toBe(
+        true,
+      );
+    }
+  });
+
   it("requires Trezor restore wording for 20-word backups", () => {
     const document = buildLetter(template("uk", "path1"), { ...DEFAULT_CHOICES, wallet: "Trezor" }, {
       jurisdiction: "england-wales",
@@ -477,7 +510,13 @@ describe("heir instructions and backup tests", () => {
           title.toLowerCase().includes("practice run with your heir"),
         );
         expect(testIndex).toBeGreaterThanOrEqual(0);
-        expect(practiceIndex).toBe(testIndex + 1);
+        expect(practiceIndex).toBeGreaterThan(testIndex);
+        if (pathId === "path3") {
+          expect(sectionTitles[testIndex + 1]?.toLowerCase()).toBe("if a share goes missing");
+          expect(practiceIndex).toBe(testIndex + 2);
+        } else {
+          expect(practiceIndex).toBe(testIndex + 1);
+        }
         expect(sectionTitles.filter((title) => title.toLowerCase().includes("practice run with your heir"))).toHaveLength(
           1,
         );

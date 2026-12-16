@@ -51,7 +51,7 @@ Once you have successfully restored the wallet on a new hardware wallet and conf
 
 After the Bitcoin has been moved to a new wallet, reset the old device to factory settings using the manufacturer's app.
 
-If a share is missing and you still have enough of the others, you can continue. If you do not have enough shares, stop. Guessing will not work.
+If a share is missing and you still have enough of the others, you can continue. If you do not have enough shares, stop. Guessing will not work. Nobody can recreate a missing share, so ignore anyone who offers to.
 
 If you need help restoring the wallet, only work with someone you already know and trust, or with the official support channels of the hardware wallet manufacturer (Trezor).
 
@@ -67,7 +67,7 @@ This is share [[blank:share number]] of [[blank:shares in total]].
 
 Write this share on this note only, by hand. Do not copy it into the sealed letter or into any other document.
 
-This share belongs to [Your full name]. It is useless on its own. After my death, give it only to [Name of trusted person] or my executor, in person.
+This share belongs to [Your full name]. It is useless on its own. If you lose it, or think someone else has seen it, tell me straight away. After my death, give it only to [Name of trusted person] or my executor, in person.
 
 Note for share-holder 2:
 
@@ -75,7 +75,7 @@ This is share [[blank:share number]] of [[blank:shares in total]].
 
 Write this share on this note only, by hand. Do not copy it into the sealed letter or into any other document.
 
-This share belongs to [Your full name]. It is useless on its own. After my death, give it only to [Name of trusted person] or my executor, in person.
+This share belongs to [Your full name]. It is useless on its own. If you lose it, or think someone else has seen it, tell me straight away. After my death, give it only to [Name of trusted person] or my executor, in person.
 
 Note for share-holder 3:
 
@@ -83,7 +83,7 @@ This is share [[blank:share number]] of [[blank:shares in total]].
 
 Write this share on this note only, by hand. Do not copy it into the sealed letter or into any other document.
 
-This share belongs to [Your full name]. It is useless on its own. After my death, give it only to [Name of trusted person] or my executor, in person.
+This share belongs to [Your full name]. It is useless on its own. If you lose it, or think someone else has seen it, tell me straight away. After my death, give it only to [Name of trusted person] or my executor, in person.
 
 ## Where to store this letter
 
@@ -118,7 +118,16 @@ In the United States a will can become a public record once it is filed in proba
 
 ## Test your backup
 
-Move a small amount of Bitcoin into this setup. Recover it using only the required number of shares, without looking at the ones you meant to leave unused. Send that small amount back once you have confirmed the recovery works. Repeat the test if you later change the threshold or replace a share.
+Move a small amount of Bitcoin into this setup. Recover it using only the required number of shares, without looking at the ones you meant to leave unused. Send that small amount back once you have confirmed the recovery works. Repeat the test whenever you create a new set of shares.
+
+## If a share goes missing
+
+Act straight away, because you now have less room for error. Creating new shares in Trezor Suite does not cancel the old ones: every old share, including the missing one, can still be used to open this wallet.
+
+- If you are certain the share was destroyed (for example, in a fire), create a new set of shares in Trezor Suite, give them out, collect and destroy the old ones.
+- If it may have been lost, stolen or seen by someone else, set up a new wallet with brand-new shares and move the Bitcoin to it. Then reset the old device and destroy the old shares.
+
+Either way, write a new letter with the new share holders and destroy the old one.
 
 ## Practice run with your heir (optional)
 
