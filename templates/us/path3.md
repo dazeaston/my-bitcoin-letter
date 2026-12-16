@@ -102,7 +102,7 @@ Tell [Name of trusted person] that this letter exists and where it is stored. Do
 ## Checklist
 
 - Use a Trezor that supports Shamir backups, bought only from trezor.io.
-- Choose how many shares you will create and write that number in [Shares required, for example 2 of 3].
+- Choose how many shares to create and how many are needed to recover, and fill in the 'You need __ of __ shares' line in the letter.
 - Create the shares with the Trezor's Shamir backup, using Trezor's own guide.
 - Give each share-holder only their own short note and their share. Fill in who holds each share in the table in this letter.
 - Fill in this sealed letter with who holds each share, but not the share data, and keep it at [Location of sealed letter].
@@ -110,7 +110,7 @@ Tell [Name of trusted person] that this letter exists and where it is stored. Do
 - Tell the person under 'Who to call first' that they're named in this letter, and check the phone number is still right each year.
 - Each year, check the whole letter is still correct and write the date under 'Checked and still correct on'.
 - Tell [Name of trusted person] how many shares are needed and who to contact for each share.
-- Leave a pointer to the official recovery steps for [Recovery method], so your heir is not inventing a process.
+- Tell your heir that Trezor's official recovery guide is on trezor.io, so they are not inventing a process.
 
 ## US wills
 
@@ -118,16 +118,16 @@ In the United States a will can become a public record once it is filed in proba
 
 ## Test your backup
 
-Move a small amount of Bitcoin into this setup. Recover it using only the required number of shares, without looking at the ones you meant to leave unused. Send that small amount back once you have confirmed the recovery works. Repeat the test whenever you create a new set of shares.
+Check your backup without wiping anything. Either use Check backup in Trezor Suite, which asks for every share and confirms each one is correct, or restore using only the required number of shares on a second, spare Trezor and check the same balance appears. Never wipe your only device to test. Repeat the check whenever you create a new set of shares.
 
 ## If a share goes missing
 
 Act straight away, because you now have less room for error. Creating new shares in Trezor Suite does not cancel the old ones: every old share, including the missing one, can still be used to open this wallet.
 
 - If you are certain the share was destroyed (for example, in a fire), create a new set of shares in Trezor Suite, give them out, collect and destroy the old ones.
-- If it may have been lost, stolen or seen by someone else, set up a new wallet with brand-new shares and move the Bitcoin to it. Then reset the old device and destroy the old shares.
+- If it may have been lost, stolen or seen by someone else, set up a new wallet with brand-new shares on a second Trezor bought from trezor.io and move the Bitcoin to it. Then reset the old device and destroy the old shares.
 
-Either way, write a new letter with the new share holders and destroy the old one.
+Either way, write a new letter with the new share-holders and destroy the old one.
 
 ## Practice run with your heir (optional)
 

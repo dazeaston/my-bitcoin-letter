@@ -140,10 +140,41 @@ describe("Shamir path", () => {
 
       const body = paragraphText(document);
       expect(body).toContain("Creating new shares in Trezor Suite does not cancel the old ones");
-      expect(body).toContain("Repeat the test whenever you create a new set of shares");
+      expect(body).toContain(
+        "Check your backup without wiping anything. Either use Check backup in Trezor Suite, which asks for every share and confirms each one is correct, or restore using only the required number of shares on a second, spare Trezor and check the same balance appears. Never wipe your only device to test. Repeat the check whenever you create a new set of shares.",
+      );
       expect(body).not.toContain("replace a share");
+      expect(body).not.toContain("Move a small amount of Bitcoin into this setup");
+      expect(body).toContain(
+        "set up a new wallet with brand-new shares on a second Trezor bought from trezor.io",
+      );
+      expect(body).toContain("write a new letter with the new share-holders and destroy the old one");
+      expect(body).not.toContain("new share holders");
+      expect(body).toContain(
+        "Choose how many shares to create and how many are needed to recover, and fill in the 'You need __ of __ shares' line in the letter.",
+      );
+      expect(body).toContain(
+        "Tell your heir that Trezor's official recovery guide is on trezor.io, so they are not inventing a process.",
+      );
+      expect(body).not.toContain("Leave a pointer to the official recovery steps");
+      expect(body).not.toContain("how many shares are required");
+      expect(body).not.toContain("the recovery method");
       expect(body).toContain("Nobody can recreate a missing share, so ignore anyone who offers to");
       expect(body.split("If you lose it, or think someone else has seen it, tell me straight away").length - 1).toBe(3);
+
+      const blankLabels = document.sections
+        .flatMap((section) => section.nodes)
+        .flatMap((node) => {
+          if (node.type === "p") return node.parts;
+          if (node.type === "ul") return node.items.flat();
+          if (node.type === "callout") return [...(node.items ?? []).flat(), ...(node.paragraphs ?? []).flat()];
+          if (node.type === "table") return node.rows.flat().flat();
+          return [];
+        })
+        .filter((part) => part.type === "blank")
+        .map((part) => (part.type === "blank" ? part.label : undefined));
+      expect(blankLabels).not.toContain("how many shares are required");
+      expect(blankLabels).not.toContain("the recovery method");
       expect(document.sections.flatMap((section) => section.nodes).every((node) => node.type !== "handwrite")).toBe(
         true,
       );
